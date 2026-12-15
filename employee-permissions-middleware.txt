@@ -1,0 +1,71 @@
+﻿async function requireEmployeePermissions(req, res, next) {
+    try {
+        // مدیر دسترسی کامل دارد
+        if (req.session.user.role === 'admin') {
+            return next();
+        }
+
+        const path = req.path;
+        const method = req.method;
+
+        // مسیرهای مدیریت کاربران و تنظیمات فقط مخصوص مدیر هستند
+        if (
+            path.startsWith('/users') ||
+            path.startsWith('/permissions') ||
+            path.startsWith('/manager')
+        ) {
+            return res.status(403).send('Access denied.');
+        }
+
+        // تعیین مجوز موردنیاز برای هر مسیر
+        let permission = null;
+
+        if (path === '/' || path === '/shipments') {
+            permission = 'CanViewShipments';
+        } else if (/^\/shipments\/new\/?$/.test(path)) {
+            permission = 'CanCreateShipments';
+        } else if (/^\/shipments\/\d+\/edit\/?$/.test(path)) {
+            permission = 'CanEditShipments';
+        } else if (/^\/shipments\/\d+\/delete\/?$/.test(path)) {
+            permission = 'CanDeleteShipments';
+        } else if (/^\/shipments\/\d+\/status\/?$/.test(path)) {
+            permission = 'CanEditShipments';
+        } else if (path.startsWith('/customers')) {
+            permission = 'CanManageCustomers';
+        } else if (path.startsWith('/branches')) {
+            permission = 'CanManageBranches';
+        } else if (path.startsWith('/services')) {
+            permission = 'CanManageServices';
+        } else if (path.startsWith('/reports')) {
+            permission = 'CanViewReports';
+        }
+
+        // مسیر ناشناخته به صورت پیش‌فرض ممنوع است
+        if (!permission) {
+            return res.status(403).send('Access denied.');
+        }
+
+        let db;
+
+        try {
+            db = await connectDB();
+
+            const result = await db.query(`
+                SELECT ${permission} AS Allowed
+                FROM UserPermissions
+                WHERE UserID = ?
+            `, [req.session.user.id]);
+
+            if (!result.length || result[0].Allowed !== true && result[0].Allowed !== 1) {
+                return res.status(403).send('Access denied.');
+            }
+
+            return next();
+        } finally {
+            if (db) await db.close();
+        }
+    } catch (error) {
+        console.error('Permission Check Error:', error.message);
+        return res.status(500).send('Permission check failed.');
+    }
+}
