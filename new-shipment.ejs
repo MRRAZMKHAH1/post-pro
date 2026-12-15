@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت مرسوله جدید | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f1f5fb;
+            color: #26364a;
+            line-height: 1.9;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #002b55, #07569b);
+            color: white;
+            padding: 16px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            padding: 9px 17px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.13);
+        }
+
+        .back-link:hover {
+            background: #ffcc00;
+            color: #003366;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            color: #003366;
+            font-size: 29px;
+        }
+
+        .page-title p {
+            color: #7b899b;
+            margin-top: 5px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,40,90,.07);
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            color: #07569b;
+            font-size: 19px;
+            border-bottom: 1px solid #e8edf4;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce3ec;
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fff;
+            color: #26364a;
+            transition: .25s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #0874c4;
+            box-shadow: 0 0 0 3px rgba(8,116,196,.10);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        .hint {
+            color: #8290a2;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .cancel {
+            border: none;
+            border-radius: 11px;
+            padding: 13px 25px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .submit {
+            background: #07569b;
+            color: white;
+            flex: 1;
+        }
+
+        .submit:hover {
+            background: #003366;
+        }
+
+        .cancel {
+            background: #edf1f6;
+            color: #40516a;
+        }
+
+        .cancel:hover {
+            background: #dfe6ef;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8b98a8;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media(max-width:650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .page-title h1 {
+                font-size: 23px;
+            }
+
+            .header {
+                padding: 14px 4%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .back-link {
+                font-size: 12px;
+                padding: 7px 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<header class="header">
+    <div class="logo">📦 پست پرو</div>
+    <a href="/admin" class="back-link">بازگشت به پنل مدیریت</a>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <h1>ثبت مرسوله جدید</h1>
+        <p>اطلاعات فرستنده، گیرنده و مشخصات بسته را وارد کنید.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form action="/admin/shipments/new"
+              method="POST"
+              accept-charset="UTF-8">
+
+            <!-- اطلاعات فرستنده -->
+            <section class="section">
+
+                <h3>👤 اطلاعات فرستنده</h3>
+
+                <div class="form-group">
+                    <label for="senderID">انتخاب فرستنده</label>
+
+                    <select id="senderID" name="senderID" required>
+                        <option value="">انتخاب فرستنده</option>
+
+                        <% customers.forEach(customer => { %>
+                            <option value="<%= customer.CustomerID %>">
+                                <%= customer.FullName %> - <%= customer.Phone %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+            </section>
+
+            <!-- اطلاعات گیرنده -->
+            <section class="section">
+
+                <h3>👥 اطلاعات گیرنده</h3>
+
+                <div class="form-group">
+                    <label for="receiverID">انتخاب گیرنده</label>
+
+                    <select id="receiverID" name="receiverID" required>
+                        <option value="">انتخاب گیرنده</option>
+
+                        <% customers.forEach(customer => { %>
+                            <option value="<%= customer.CustomerID %>">
+                                <%= customer.FullName %> - <%= customer.Phone %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+            </section>
+
+            <!-- مشخصات مرسوله -->
+            <section class="section">
+
+                <h3>📦 مشخصات مرسوله</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="weight">وزن مرسوله (کیلوگرم)</label>
+
+                        <input
+                            type="number"
+                            id="weight"
+                            name="weight"
+                            placeholder="مثلاً 2.5"
+                            min="0.1"
+                            step="0.1"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceID">نوع سرویس پستی</label>
+
+                        <select id="serviceID" name="serviceID" required>
+                            <option value="">انتخاب سرویس</option>
+
+                            <% services.forEach(service => { %>
+                                <option
+                                    value="<%= service.ServiceID %>"
+                                    data-price="<%= service.BasePrice %>">
+                                    <%= service.ServiceName %>
+                                </option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shippingCost">هزینه ارسال (تومان)</label>
+
+                        <input
+                            type="number"
+                            id="shippingCost"
+                            name="shippingCost"
+                            min="0"
+                            step="1000"
+                            value="0"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branchID">شعبه ثبت‌کننده</label>
+
+                        <select id="branchID" name="branchID" required>
+                            <option value="">انتخاب شعبه</option>
+
+                            <% branches.forEach(branch => { %>
+                                <option value="<%= branch.BranchID %>">
+                                    <%= branch.BranchName %> - <%= branch.City %>
+                                </option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p class="hint">
+                    با انتخاب سرویس، هزینه پایه آن به صورت خودکار وارد می‌شود.
+                    می‌توانی هزینه را تغییر بدهی.
+                </p>
+
+            </section>
+
+            <!-- آدرس‌ها -->
+            <section class="section">
+
+                <h3>🚚 اطلاعات مسیر ارسال مرسوله</h3>
+
+                <div class="form-group">
+                    <label for="originAddress">آدرس مبدأ</label>
+
+                    <textarea
+                        id="originAddress"
+                        name="originAddress"
+                        placeholder="آدرس کامل فرستنده را وارد کنید"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="destinationAddress">آدرس مقصد</label>
+
+                    <textarea
+                        id="destinationAddress"
+                        name="destinationAddress"
+                        placeholder="آدرس کامل گیرنده را وارد کنید"
+                        required></textarea>
+                </div>
+
+            </section>
+
+            <!-- دکمه‌ها -->
+            <div class="actions">
+
+                <button type="submit" class="submit">
+                    ثبت مرسوله و دریافت کد رهگیری
+                </button>
+
+                <a href="/admin" class="cancel">
+                    انصراف
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    © پست پرو - سامانه مدیریت مرسولات پستی
+</footer>
+
+<script>
+    const serviceSelect = document.getElementById('serviceID');
+    const costInput = document.getElementById('shippingCost');
+
+    serviceSelect.addEventListener('change', function () {
+        const option = this.options[this.selectedIndex];
+
+        if (option.dataset.price !== undefined &&
+            option.dataset.price !== '') {
+            costInput.value = option.dataset.price;
+        }
+    });
+</script>
+
+</body>
+</html>

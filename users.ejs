@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت کاربران | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366, #0066aa);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px #00336625;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .btn-add {
+            background: #eab308;
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .badge {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .admin {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .employee {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .action {
+            color: #0369a1;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        .delete-btn {
+            border: none;
+            background: none;
+            color: #dc2626;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>👥 مدیریت کاربران سامانه</h1>
+        <p>مدیریت حساب‌های کاربری، نقش‌ها و سطح دسترسی کارکنان اداره پست</p>
+    </div>
+
+    <div class="toolbar">
+        <a href="/admin/users/new" class="btn btn-add">
+            + افزودن کاربر جدید
+        </a>
+
+        <a href="/admin" class="btn btn-back">
+            بازگشت به پنل مدیریت
+        </a>
+    </div>
+
+    <div class="table-box">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>شناسه</th>
+                    <th>نام و نام خانوادگی</th>
+                    <th>نام کاربری</th>
+                    <th>نقش</th>
+                    <th>وضعیت حساب</th>
+                    <th>تاریخ ایجاد</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% if (users && users.length > 0) { %>
+
+                    <% users.forEach(user => { %>
+
+                        <tr>
+                            <td><%= user.UserID %></td>
+                            <td><%= user.FullName %></td>
+                            <td><%= user.Username %></td>
+
+                            <td>
+                                <% if (user.Role === 'admin') { %>
+                                    <span class="badge admin">مدیر</span>
+                                <% } else { %>
+                                    <span class="badge employee">کارمند</span>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <% if (user.IsActive) { %>
+                                    <span class="badge active">فعال</span>
+                                <% } else { %>
+                                    <span class="badge inactive">غیرفعال</span>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <%= user.CreatedAt
+                                    ? new Date(user.CreatedAt).toLocaleDateString('fa-IR')
+                                    : '-' %>
+                            </td>
+
+                            <td>
+                                <a class="action"
+                                   href="/admin/users/<%= user.UserID %>/edit">
+                                    ویرایش
+                                </a>
+
+                                <form
+                                    action="/admin/users/<%= user.UserID %>/delete"
+                                    method="POST"
+                                    style="display:inline"
+                                    onsubmit="return confirm('آیا از حذف این کاربر مطمئن هستید؟')">
+
+                                    <button type="submit" class="delete-btn">
+                                        حذف
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            هنوز هیچ کاربری ثبت نشده است.
+                        </td>
+                    </tr>
+
+                <% } %>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

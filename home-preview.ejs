@@ -1,0 +1,2665 @@
+﻿<!DOCTYPE html>
+<!-- saved from url=(0140)#home -->
+<html lang="fa" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061a35">
+
+    <meta name="description" content="POST PRO سامانه مدرن ارسال، مدیریت و رهگیری بسته‌های پستی">
+
+    <title>POST PRO | سامانه هوشمند خدمات پستی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+
+
+<style>
+body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+
+        :root {
+            --primary-color: #06366d;
+            --secondary-color: #ffcc00;
+            --accent-color: #00d4ff;
+            --dark-bg: #061a35;
+        }
+
+        /* HEADER */
+
+        .navbar {
+            padding: 16px 7%;
+            background: rgba(4, 25, 54, .94);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            gap: 28px;
+        }
+
+        .nav-links li {
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: #e4efff;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* HERO */
+
+        .hero {
+            height: 680px;
+            min-height: 580px;
+            clip-path: none;
+            position: relative;
+            background:
+                linear-gradient(90deg,
+                rgba(2, 15, 38, .75),
+                rgba(0, 45, 95, .55)),
+                url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85")
+                center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(0,212,255,.3);
+            border-radius: 50%;
+            top: 10%;
+            left: 8%;
+            box-shadow: 0 0 70px rgba(0,212,255,.15);
+            animation: heroFloat 8s infinite ease-in-out;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 25px;
+            animation: heroShow 1s ease both;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid rgba(0,212,255,.5);
+            border-radius: 50px;
+            background: rgba(0,212,255,.1);
+            color: #75eaff;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 65px);
+            font-weight: 900;
+            line-height: 1.5;
+        }
+
+        .hero h1 span {
+            color: var(--secondary-color);
+            text-shadow: 0 0 25px rgba(255,204,0,.3);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #e2efff;
+            margin: 15px 0 35px;
+        }
+
+        .cta-buttons .btn {
+            padding: 15px 32px;
+            border-radius: 12px;
+            margin: 7px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg,#ffdc48,#ffb800);
+            color: #06254c;
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,.1);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes heroFloat {
+            50% { transform: translateY(-25px) rotate(15deg); }
+        }
+
+        @keyframes heroShow {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TRACKING */
+
+        .quick-track {
+            max-width: 950px;
+            margin: -65px auto 70px;
+            position: relative;
+            z-index: 20;
+            padding: 35px;
+            border-radius: 22px;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0,30,70,.15);
+            border: 1px solid white;
+        }
+
+        .track-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .track-heading .icon {
+            font-size: 35px;
+        }
+
+        .track-heading h2 {
+            color: #06366d;
+            font-size: 23px;
+        }
+
+        .track-heading p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .track-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .track-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 17px;
+            border: 2px solid #e5edf5;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .track-form input:focus {
+            border-color: #00aaff;
+            box-shadow: 0 0 15px rgba(0,170,255,.15);
+        }
+
+        .track-form button {
+            background: linear-gradient(135deg,#00509e,#008be8);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .track-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px #007bff44;
+        }
+
+        .track-hint {
+            color: #888;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        /* STATS */
+
+        .stats-bar {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+            padding: 35px 20px;
+            border: 1px solid #e8f1fa;
+        }
+
+        .stat-item {
+            padding: 15px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            margin: 90px 0 45px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            color: #777;
+            margin-top: 12px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 25px 70px;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+        }
+
+        .feature-card {
+            height: 100%;
+            min-height: 260px;
+            border: 1px solid #eaf1f8;
+            padding: 35px 25px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card h3 {
+            color: #07386d;
+            margin: 18px 0 12px;
+            font-size: 19px;
+        }
+
+        .feature-card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .feature-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0088dc;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+        }
+
+        /* PROCESS */
+
+        .process-section {
+            padding: 70px 8%;
+            background: linear-gradient(135deg,#061a35,#073c76);
+            color: white;
+            text-align: center;
+        }
+
+        .process-section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .process-section > p {
+            color: #b9d5ef;
+            margin-bottom: 50px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .process-card {
+            padding: 30px 15px;
+            border: 1px solid rgba(255,255,255,.15);
+            background: rgba(255,255,255,.07);
+            border-radius: 18px;
+            transition: .4s;
+        }
+
+        .process-card:hover {
+            transform: translateY(-10px);
+            background: rgba(0,212,255,.12);
+            border-color: #00d4ff;
+        }
+
+        .process-icon {
+            display: block;
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .process-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .process-card p {
+            color: #c5d8ed;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .process-number {
+            display: inline-block;
+            color: #ffcc00;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* WHY US */
+
+        .why-section {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .why-grid {
+            max-width: 1100px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .why-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,40,90,.07);
+            transition: .3s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .why-card span {
+            font-size: 35px;
+        }
+
+        .why-card h3 {
+            margin: 15px 0;
+            color: #06366d;
+        }
+
+        .why-card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* FAQ */
+
+        .faq {
+            max-width: 1050px;
+            margin: 50px auto;
+            border-radius: 20px;
+        }
+
+        .faq-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            font-size: 15px;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: right;
+            color: #06366d;
+            cursor: pointer;
+        }
+
+        .faq-question::after {
+            content: "+";
+            font-size: 23px;
+            color: #00a8e8;
+        }
+
+        .faq-question[aria-expanded="true"]::after {
+            content: "−";
+        }
+
+        .faq-answer {
+            color: #666;
+            line-height: 2.2;
+            padding: 12px 5px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 70px;
+            background: #03142c;
+            border-top: 3px solid #00bce8;
+            padding: 55px 8% 25px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 35px;
+            text-align: right;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #a9bfd5;
+            font-size: 13px;
+            line-height: 2.5;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-column a:hover {
+            color: #00d4ff;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #ffffff20;
+            text-align: center;
+            color: #8fa5bc;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:850px) {
+            .stats-bar {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .hero {
+                min-height: 580px;
+                height: auto;
+                padding: 70px 10px;
+            }
+
+            .hero::before {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .quick-track {
+                margin: 25px 15px 50px;
+                padding: 22px;
+            }
+
+            .track-form {
+                flex-direction: column;
+            }
+
+            .track-form button {
+                padding: 15px;
+            }
+
+            .stats-bar {
+                margin: 20px 15px;
+            }
+
+            .section-title {
+                margin: 55px 0 30px;
+                padding: 0 15px;
+            }
+
+            .features {
+                padding: 0 15px 45px;
+            }
+
+            .process-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-section {
+                padding: 50px 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .stats-bar {
+                padding: 15px 5px;
+            }
+
+            .stat-number {
+                font-size: 23px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ===== POST PRO UPGRADE PACK ===== */
+        html { scroll-behavior: smooth; }
+        body { overflow-x: hidden; background: #f5f8fc; }
+        a, button { -webkit-tap-highlight-color: transparent; }
+        .topbar { background:#020f22; color:#c7d9ed; font-size:12px; padding:9px 7%; }
+        .topbar-inner { max-width:1300px; margin:auto; display:flex; justify-content:space-between; gap:15px; }
+        .topbar-note { display:flex; align-items:center; gap:8px; }
+        .status-dot,.support-pulse { width:8px;height:8px;border-radius:50%;background:#35d49a;display:inline-block;box-shadow:0 0 0 5px #35d49a20; }
+        .navbar { display:flex; align-items:center; justify-content:space-between; gap:25px; position:sticky; top:0; z-index:100; }
+        .nav-links { display:flex; align-items:center; list-style:none; padding:0; }
+        .nav-cta { background:linear-gradient(135deg,#ffdc48,#ffb800); color:#09294e!important; padding:10px 17px; border-radius:10px; font-weight:800!important; }
+        .nav-cta span { margin-right:8px; }
+        .hero { isolation:isolate; }
+        .hero::after { content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 45%,transparent 0 18%,rgba(1,13,32,.2) 65%),linear-gradient(0deg,rgba(2,15,38,.35),transparent 45%);pointer-events:none; }
+        .hero-highlights { display:flex;flex-wrap:wrap;gap:12px;margin-top:42px; }
+        .hero-chip { display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff12;backdrop-filter:blur(12px);color:#fff; }
+        .hero-chip>span { font-size:23px; }
+        .hero-chip strong,.hero-chip small { display:block; }
+        .hero-chip strong { font-size:12px; }
+        .hero-chip small { color:#c4d8ec;font-size:10px;margin-top:3px; }
+        .quick-track { width:min(950px,calc(100% - 32px)); }
+        .stats-bar { background:#fff;border-radius:20px;box-shadow:0 15px 45px #082b5010;position:relative; }
+        .stat-item { text-align:center; }
+        .stat-number { display:block;color:#06366d;font-weight:900; }
+        .stat-label { color:#77879a;font-size:13px; }
+        .stats-disclaimer { grid-column:1/-1;text-align:center;color:#9aa7b5;font-size:10px;margin:8px 0 0; }
+        .section-title { text-align:center; }
+        .eyebrow { display:inline-block;color:#009bd8;font-size:11px;font-weight:900;letter-spacing:1.8px;margin-bottom:12px; }
+        .features { display:grid; }
+        .feature-card { background:#fff;box-shadow:0 12px 35px #082b500c;transition:transform .35s,box-shadow .35s,border-color .35s; }
+        .feature-card::before { content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#00bce810;left:-55px;bottom:-65px;transition:transform .4s; }
+        .feature-card:hover { box-shadow:0 22px 45px #06366d1c;border-color:#bcecff; }
+        .feature-card:hover::before { transform:scale(1.7); }
+        .feature-icon { display:inline-grid;place-items:center;width:65px;height:65px;border-radius:19px;background:linear-gradient(145deg,#e6f8ff,#f2f6ff);font-size:32px;box-shadow:inset 4px 4px 10px #fff,5px 8px 18px #0b4a7912; }
+        .quick-tools { padding:35px 6% 85px;background:linear-gradient(180deg,#f5f8fc,#edf5fc); }
+        .tools-grid { max-width:1250px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px; }
+        .tool-card { background:#fff;border:1px solid #e7eef6;border-radius:22px;padding:27px;box-shadow:0 15px 40px #0b31500b;transition:.35s;position:relative;overflow:hidden; }
+        .tool-card:hover { transform:translateY(-8px);box-shadow:0 22px 48px #0b315019; }
+        .tool-card-head { display:flex;justify-content:space-between;align-items:center;margin-bottom:18px; }
+        .tool-icon { width:53px;height:53px;display:grid;place-items:center;background:#eaf8ff;border-radius:16px;font-size:26px; }
+        .tool-tag { background:#eff8ff;color:#078ac7;border-radius:30px;padding:7px 11px;font-size:10px;font-weight:800; }
+        .tool-card h3 { color:#082f5d;font-size:19px;margin:0 0 10px; }
+        .tool-card>p { color:#78889a;font-size:13px;line-height:2;margin:0 0 20px; }
+        .calculator-form { display:grid;gap:9px; }
+        .calculator-form label { color:#40566d;font-size:12px;font-weight:700;margin-top:5px; }
+        .calculator-form input,.calculator-form select { width:100%;border:1px solid #dce7f1;background:#fbfdff;border-radius:11px;padding:13px;font:inherit;color:#183b5e;outline:none; }
+        .calculator-form input:focus,.calculator-form select:focus { border-color:#00a8e8;box-shadow:0 0 0 4px #00a8e814; }
+        .input-with-unit { position:relative; }
+        .input-with-unit input { padding-left:75px; }
+        .input-with-unit span { position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:11px;color:#8a9aab; }
+        .tool-button { border:0;background:linear-gradient(135deg,#07549a,#008bd5);color:#fff;border-radius:11px;padding:13px 17px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;transition:.25s;margin-top:7px; }
+        .tool-button:hover { transform:translateY(-2px);box-shadow:0 10px 22px #007ac533; }
+        .price-result { display:block;background:#f0f9ff;color:#07558b;border:1px dashed #a9dff6;border-radius:11px;padding:13px;font-size:12px;line-height:1.9;min-height:48px; }
+        .tool-disclaimer { color:#a0aab6;font-size:10px;line-height:1.8;display:block;margin-top:10px; }
+        .check-list { list-style:none;padding:0;margin:15px 0 22px;display:grid;gap:13px; }
+        .check-list li { color:#52677c;font-size:12px;display:flex;align-items:center;gap:9px; }
+        .check-list li span { display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#e7faf2;color:#10a66b;font-weight:900; }
+        .text-link { color:#008bd5;text-decoration:none;font-size:12px;font-weight:800; }
+        .text-link b { margin-right:6px; }
+        .support-hours { display:flex;align-items:center;gap:12px;background:#f5f9fd;border-radius:13px;padding:14px;margin:22px 0; }
+        .support-hours strong,.support-hours small { display:block; }
+        .support-hours strong { color:#16446d;font-size:12px; }
+        .support-hours small { color:#8a9aab;font-size:10px;margin-top:5px; }
+        .link-button { display:block; }
+        .service-showcase { max-width:1250px;margin:30px auto 90px;padding:55px 6%;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:#fff;border-radius:28px;box-shadow:0 20px 60px #06284a0d;overflow:hidden; }
+        .showcase-copy h2 { color:#082f5d;font-size:clamp(27px,3vw,39px);line-height:1.6;margin:0 0 14px; }
+        .showcase-copy>p { color:#75869a;font-size:14px;line-height:2.2;max-width:520px; }
+        .showcase-points { display:grid;gap:17px;margin:28px 0; }
+        .showcase-points>div { display:flex;align-items:center;gap:14px; }
+        .showcase-points b { color:#00a4df;background:#eaf8ff;border-radius:12px;padding:11px;font-size:13px; }
+        .showcase-points strong,.showcase-points small { display:block; }
+        .showcase-points strong { color:#183d61;font-size:13px; }
+        .showcase-points small { color:#91a0ae;font-size:11px;margin-top:4px; }
+        .showcase-button { display:inline-flex;gap:18px;align-items:center;text-decoration:none;background:#073b70;color:#fff;padding:13px 20px;border-radius:12px;font-size:13px;font-weight:800; }
+        .showcase-visual { min-height:390px;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#dff7ff 0,#eff8ff 42%,#f8fbff 70%);border-radius:25px;overflow:hidden; }
+        .orbit { position:absolute;border:1px dashed #63c8e8;border-radius:50%;transform:rotate(-25deg); }
+        .orbit-one { width:310px;height:170px; }
+        .orbit-two { width:390px;height:245px;transform:rotate(35deg); }
+        .package-3d { width:145px;height:145px;display:grid;place-items:center;border-radius:35px;background:linear-gradient(145deg,#fff,#d8edfa);font-size:75px;box-shadow:18px 25px 45px #12517b25,inset 5px 5px 15px #fff;transform:rotate(-8deg);animation:packageFloat 4s ease-in-out infinite;z-index:2; }
+        .floating-label { position:absolute;z-index:3;background:#fff;padding:12px 16px;border-radius:13px;box-shadow:0 12px 30px #16466c20;color:#31536f;font-size:11px;font-weight:800; }
+        .floating-label span { color:#00a7df;margin-left:7px; }
+        .label-top { top:23%;right:7%; }
+        .label-bottom { bottom:21%;left:5%; }
+        .visual-glow { position:absolute;width:210px;height:210px;border-radius:50%;background:#75ddff55;filter:blur(35px); }
+        @keyframes packageFloat { 50% { transform:translateY(-13px) rotate(3deg); } }
+        .info-strip { max-width:1180px;margin:0 auto 90px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px; }
+        .info-strip-item { display:flex;align-items:center;gap:14px;padding:20px;background:#fff;border:1px solid #e8f0f7;border-radius:16px; }
+        .info-strip-item>span { font-size:28px; }
+        .info-strip-item strong,.info-strip-item small { display:block; }
+        .info-strip-item strong { color:#173f66;font-size:13px; }
+        .info-strip-item small { color:#8a9aaa;font-size:10px;line-height:1.8;margin-top:5px; }
+        .final-cta { margin:0 6% 85px;padding:42px 5%;border-radius:25px;background:linear-gradient(115deg,#041b38,#07508b);display:flex;justify-content:space-between;align-items:center;gap:30px;position:relative;overflow:hidden; }
+        .final-cta::after { content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff16;border-radius:50%;left:15%;top:-150px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05; }
+        .final-cta h2 { color:#fff;font-size:clamp(22px,3vw,32px);margin:0 0 10px; }
+        .final-cta p { color:#c0d5e8;font-size:13px;line-height:2;margin:0; }
+        .final-cta-actions { display:flex;gap:12px;flex-wrap:wrap;z-index:1; }
+        .cta-light,.cta-ghost { text-decoration:none;padding:13px 18px;border-radius:11px;font-size:12px;font-weight:800; }
+        .cta-light { background:#ffcc00;color:#08284b; }
+        .cta-ghost { color:#fff;border:1px solid #ffffff60; }
+        .footer-socials { display:flex;gap:9px;margin-top:15px; }
+        .footer-socials a { display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff25;border-radius:10px;color:#d9eafa;text-decoration:none;font-weight:800; }
+        .footer-socials a:hover { background:#00a8df;color:#fff; }
+        .faq-item { background:#fff;border-radius:12px;margin-bottom:10px;border:1px solid #edf2f7; }
+        .faq-question { padding:12px 5px; }
+        .faq-answer { line-height:2.2; }
+        .back-to-top { position:fixed;bottom:22px;left:22px;width:45px;height:45px;border:0;border-radius:14px;background:#063b70;color:#fff;font-size:20px;box-shadow:0 10px 25px #06294a35;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:90; }
+        .back-to-top.visible { opacity:1;visibility:visible;transform:translateY(0); }
+        .reveal { opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease; }
+        .reveal.is-visible { opacity:1;transform:translateY(0); }
+        @media(max-width:950px) {
+            .tools-grid { grid-template-columns:1fr 1fr; }
+            .service-showcase { margin-left:18px;margin-right:18px; }
+            .final-cta { flex-direction:column;align-items:flex-start; }
+        }
+        @media(max-width:700px) {
+            .topbar-inner { justify-content:center;text-align:center; }
+            .topbar-note { display:none; }
+            .navbar { flex-wrap:wrap; }
+            .nav-links { width:100%;justify-content:center;gap:13px;flex-wrap:wrap; }
+            .nav-links a { font-size:12px; }
+            .nav-cta { padding:7px 10px; }
+            .hero-highlights { justify-content:center; }
+            .tools-grid,.service-showcase,.info-strip { grid-template-columns:1fr; }
+            .service-showcase { padding:30px 20px;gap:25px; }
+            .showcase-visual { min-height:290px; }
+            .orbit-one { width:230px;height:130px; }
+            .orbit-two { width:290px;height:190px; }
+            .package-3d { width:110px;height:110px;font-size:58px; }
+            .info-strip { margin-bottom:55px; }
+            .final-cta { margin-left:15px;margin-right:15px;padding:30px 22px; }
+        }
+        @media(max-width:480px) {
+            .hero-chip { flex:1 1 100%;justify-content:center; }
+            .tools-grid { grid-template-columns:1fr; }
+            .tool-card { padding:22px; }
+            .stats-bar { grid-template-columns:1fr 1fr; }
+            .stats-disclaimer { font-size:9px; }
+            .final-cta-actions { width:100%; }
+            .cta-light,.cta-ghost { flex:1;text-align:center; }
+        }
+
+
+        /* ===== ULTRA 3D / FUTURE INTERFACE ===== */
+        :root { --electric:#19d9ff; --violet:#7568ff; --ink:#061a35; }
+        body { background:radial-gradient(ellipse at 8% 18%,#dff7ff 0,transparent 27%),radial-gradient(ellipse at 92% 56%,#e7eaff 0,transparent 25%),#f3f7fc; }
+        .hero { display:flex;align-items:center;overflow:hidden;isolation:isolate; }
+        .hero-content { position:relative;z-index:5;width:54%;max-width:760px; }
+        .hero-3d-stage { position:absolute;left:2%;top:4%;width:48%;height:90%;display:grid;place-items:center;perspective:1100px;z-index:2;pointer-events:none; }
+        .hero-grid-floor { position:absolute;width:115%;height:50%;bottom:2%;left:-5%;transform:rotateX(68deg) rotateZ(-13deg);background-image:linear-gradient(#18cfff26 1px,transparent 1px),linear-gradient(90deg,#18cfff26 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(transparent,#000 30%,transparent); }
+        .hero-glow-ball { position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#00d9ff45,transparent 68%);filter:blur(12px); }
+        .hero-orbit { position:absolute;border:1px solid #47dfff70;border-radius:50%;box-shadow:0 0 22px #00d9ff25; }
+        .hero-orbit-a { width:390px;height:170px;transform:rotate(-27deg) rotateX(58deg);animation:orbitSpin 13s linear infinite; }
+        .hero-orbit-b { width:330px;height:270px;transform:rotate(45deg) rotateY(62deg);border-color:#a79bff80;animation:orbitSpin 17s linear infinite reverse; }
+        .hero-package { position:relative;width:170px;height:155px;transform-style:preserve-3d;transform:rotateX(-17deg) rotateY(-32deg) rotateZ(-7deg);animation:heroBoxFloat 5s ease-in-out infinite;filter:drop-shadow(25px 35px 22px #00152c70);z-index:3; }
+        .package-front { position:absolute;width:130px;height:112px;left:0;top:30px;background:linear-gradient(145deg,#ffdf83,#c77b28);transform:translateZ(20px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;color:#63350c;font-size:21px;font-weight:1000;line-height:1.1;text-align:center;text-shadow:0 1px #fff8;box-shadow:inset 8px 0 16px #fff5; }
+        .package-front i { position:absolute;right:12px;top:8px;font-style:normal;font-size:16px; }
+        .package-top { position:absolute;left:0;top:0;width:130px;height:42px;background:linear-gradient(135deg,#fff0b9,#d99a45);transform:rotateX(58deg) translateY(1px) translateZ(39px);transform-origin:bottom;clip-path:polygon(0 0,100% 0,100% 100%,0 100%); }
+        .package-side { position:absolute;top:30px;left:130px;width:42px;height:112px;background:linear-gradient(90deg,#a85c1b,#e6a44d);transform:skewY(-32deg);transform-origin:left; }
+        .hero-float-card { position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid #ffffff55;border-radius:16px;background:linear-gradient(145deg,#ffffffed,#e8f7ffcf);box-shadow:0 18px 40px #00172d45,inset 1px 1px 0 #fff;backdrop-filter:blur(16px);color:#123b61;animation:floatCard 5s ease-in-out infinite; }
+        .hero-float-card b,.hero-float-card small { display:block;white-space:nowrap; }.hero-float-card b{font-size:11px}.hero-float-card small{font-size:9px;color:#7a8fa4;margin-top:4px}
+        .float-card-icon { display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#d9faff,#fff);color:#008fc9;font-size:19px;box-shadow:4px 5px 12px #0a4b7920; }
+        .float-card-one { top:17%;right:2%; }.float-card-two { bottom:21%;right:0;animation-delay:-1.7s }.float-card-three { bottom:9%;left:8%;animation-delay:-3s }
+        .hero-spark { position:absolute;color:#6beaff;font-size:32px;text-shadow:0 0 20px #00dfff;animation:sparkPulse 2s ease-in-out infinite; }.spark-one{top:23%;left:18%}.spark-two{top:63%;right:15%;animation-delay:.6s}.spark-three{top:12%;right:32%;font-size:50px;animation-delay:1s}
+        @keyframes heroBoxFloat { 0%,100%{transform:translateY(0) rotateX(-17deg) rotateY(-32deg) rotateZ(-7deg)}50%{transform:translateY(-20px) rotateX(-9deg) rotateY(-20deg) rotateZ(2deg)} }
+        @keyframes floatCard { 0%,100%{translate:0 0}50%{translate:0 -12px} }
+        @keyframes orbitSpin { to{rotate:360deg} } @keyframes sparkPulse{50%{opacity:.35;scale:.7}}
+        .tech-marquee { overflow:hidden;background:linear-gradient(90deg,#062344,#07518a,#062344);padding:16px 0;border-top:1px solid #24d8ff55;border-bottom:1px solid #24d8ff55;box-shadow:0 15px 35px #06274b22; }
+        .marquee-track { display:flex;align-items:center;justify-content:space-around;gap:55px;width:max-content;min-width:200%;animation:marqueeMove 32s linear infinite;color:#dffaff;font-size:12px;font-weight:800;letter-spacing:.3px; }
+        .marquee-track span{white-space:nowrap;text-shadow:0 0 14px #00dfff55}@keyframes marqueeMove{to{transform:translateX(50%)}}
+        .quick-track,.stats-bar,.tool-card,.feature-card,.process-card,.why-card,.faq-item { transform-style:preserve-3d; }
+        .quick-track { position:relative;z-index:8;margin-top:-38px;border:1px solid #ffffff;border-radius:24px;background:linear-gradient(145deg,#fff,#eaf6ff);box-shadow:0 28px 60px #06345b20, inset 0 2px 0 #fff; }
+        .stats-bar { border:1px solid #fff;background:linear-gradient(145deg,#fff,#edf6ff);box-shadow:0 18px 45px #092c4b12,inset 0 1px 0 white; }
+        .stat-item { padding:14px 8px;position:relative; }.stat-item:not(:last-of-type)::after{content:"";position:absolute;left:0;top:20%;height:60%;border-left:1px solid #e2edf6}
+        .feature-card { position:relative;isolation:isolate;border:1px solid #e6eff7;border-radius:22px;box-shadow:0 12px 0 #dce8f3,0 20px 35px #082d5015,inset 0 1px 0 #fff;transform:perspective(900px) rotateX(2deg);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s; }
+        .feature-card:hover { transform:perspective(900px) rotateX(7deg) rotateY(-5deg) translateY(-12px) scale(1.025);box-shadow:0 5px 0 #c7d9e8,0 35px 50px #082d5025,inset 0 1px 0 #fff; }
+        .feature-icon { transform:translateZ(25px);box-shadow:0 9px 0 #cfe5f4,0 16px 24px #0b4a7920,inset 4px 4px 10px #fff; }
+        .tool-card { border:1px solid #fff;box-shadow:0 9px 0 #e0eaf4,0 25px 40px #0b315014,inset 0 1px 0 #fff;transform:perspective(1000px) rotateY(-1deg); }
+        .tool-card:hover { transform:perspective(1000px) rotateY(3deg) rotateX(3deg) translateY(-12px);box-shadow:0 4px 0 #d5e3ef,0 34px 55px #0b315022; }
+        .tool-icon { box-shadow:0 7px 0 #d8edf8,0 13px 20px #0b4a7918,inset 3px 3px 8px white; }
+        .service-showcase { border:1px solid white;box-shadow:0 12px 0 #e1eaf3,0 30px 60px #06284a12,inset 0 1px 0 white; }
+        .showcase-visual { perspective:900px;box-shadow:inset 0 0 50px #c7eaff80; }
+        .package-3d { transform-style:preserve-3d;box-shadow:18px 25px 0 #c8deed,18px 40px 55px #12517b35,inset 5px 5px 15px #fff; }
+        .control-center-section { padding:75px 5% 95px;background:radial-gradient(ellipse at 50% 55%,#d9f5ff 0,transparent 56%),linear-gradient(180deg,#edf5fc,#f8fbff);overflow:hidden; }
+        .control-center-heading{text-align:center;margin-bottom:42px}.control-center-heading h2{font-size:clamp(25px,3.4vw,42px);color:#092d54;margin:0 0 10px}.control-center-heading h2 em{font-style:normal;color:#00a2dc;text-shadow:0 5px 18px #00bce52a}.control-center-heading p{color:#8192a4;font-size:13px}
+        .dashboard-3d-wrap{max-width:1000px;margin:auto;position:relative;perspective:1400px;padding:30px 35px 50px}.dashboard-glow{position:absolute;inset:15% 10%;background:#2acfff55;filter:blur(75px);border-radius:50%}
+        .dashboard-panel{position:relative;z-index:2;padding:25px;border-radius:22px;background:linear-gradient(145deg,#0c2b4e,#06172f);border:1px solid #61dfff55;box-shadow:0 25px 0 #031329,0 45px 70px #00172d45,inset 0 1px 0 #ffffff35;transform:rotateX(7deg) rotateY(-7deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+        .dashboard-3d-wrap:hover .dashboard-panel{transform:rotateX(1deg) rotateY(0deg) translateY(-7px)}
+        .dash-top,.dash-welcome{display:flex;justify-content:space-between;align-items:center;gap:15px}.dash-brand{color:#fff;font-weight:900;letter-spacing:1px}.dash-brand>span{color:#25dfff;font-size:24px}.dash-brand small{display:block;color:#8caecb;font-size:8px;letter-spacing:2px;margin-right:30px}.dash-user{font-size:10px;color:#c8e8ff;background:#ffffff12;padding:9px 13px;border:1px solid #ffffff20;border-radius:30px}.dash-user i,.dash-date b{display:inline-block;width:7px;height:7px;background:#39e6a5;border-radius:50%;margin-left:7px;box-shadow:0 0 12px #39e6a5}
+        .dash-welcome{margin:32px 0 20px}.dash-welcome small{color:#36d7ff;font-size:10px}.dash-welcome h3{color:#fff;font-size:20px;margin:5px 0}.dash-welcome p{color:#91abc4;font-size:10px;margin:0}.dash-date{color:#9ab5cf;font-size:9px;letter-spacing:1px}.dash-date b{background:#39e6a5}
+        .dash-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.dash-metrics>div{background:linear-gradient(145deg,#173d62,#102b49);border:1px solid #ffffff16;border-radius:14px;padding:15px;box-shadow:0 8px 18px #00132645,inset 0 1px 0 #ffffff15}.dash-metrics span{font-size:21px;display:block}.dash-metrics small{display:block;color:#9bb5ce;font-size:10px;margin:8px 0}.dash-metrics b{color:#fff;font-size:21px}.dash-metrics em{font-style:normal;color:#4be6ac;font-size:9px;margin-right:9px}
+        .dash-lower{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}.dash-chart,.dash-route{background:#ffffff0b;border:1px solid #ffffff15;border-radius:14px;padding:16px}.dash-chart-title{color:#e8f6ff;font-size:11px;font-weight:800;display:flex;justify-content:space-between}.dash-chart-title small{color:#789ab8;font-size:8px;font-weight:400}.chart-bars{height:105px;display:flex;align-items:end;justify-content:space-around;gap:9px;padding:12px 5px 0;border-bottom:1px solid #ffffff25;background:repeating-linear-gradient(to bottom,transparent 0 25px,#ffffff0d 26px)}.chart-bars i{flex:1;max-width:24px;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,#078bcb,#43e4ff);box-shadow:0 0 15px #13caff35;animation:barPulse 3s ease-in-out infinite alternate}.chart-bars i:nth-child(even){animation-delay:.5s}.chart-days{display:flex;justify-content:space-around;color:#7797b5;font-size:8px;margin-top:7px}@keyframes barPulse{to{filter:brightness(1.4);transform:scaleY(.88);transform-origin:bottom}}
+        .route-line{display:flex;align-items:center;margin:34px 4px 13px}.route-line span{color:#35ddff;text-shadow:0 0 12px #35ddff;font-size:20px}.route-line i{height:2px;flex:1;background:linear-gradient(90deg,#35ddff,#9d8aff);position:relative}.route-line i:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;top:-3px;left:45%;box-shadow:0 0 10px #fff}.route-labels{display:flex;justify-content:space-between;color:#9bb5ce;font-size:8px}
+        .dash-float{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;background:linear-gradient(145deg,#fff,#e7f8ff);padding:12px 15px;border-radius:14px;box-shadow:0 15px 35px #082b4b30;border:1px solid white;color:#163f64}.dash-float span{font-size:22px}.dash-float b,.dash-float small{display:block}.dash-float b{font-size:10px}.dash-float small{font-size:8px;color:#8094a8;margin-top:4px}.dash-float-left{left:-5px;top:19%;transform:translateZ(70px)}.dash-float-right{right:-5px;bottom:15%;transform:translateZ(80px)}.demo-note{text-align:center;color:#9aa9b8;font-size:10px;margin-top:12px}
+        .quick-dock{position:fixed;right:18px;top:48%;z-index:95;display:grid;gap:8px;padding:9px;background:#061d38d9;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 15px 35px #00172d35;backdrop-filter:blur(15px)}.quick-dock a{width:48px;height:48px;display:grid;place-items:center;text-decoration:none;color:#dff8ff;border-radius:12px;transition:.25s}.quick-dock a:hover{background:#08a8dc;transform:translateX(-5px)}.quick-dock span{font-size:20px}.quick-dock small{font-size:8px}
+        .info-strip-item{box-shadow:0 7px 0 #e0eaf2,0 16px 28px #092c4b0c;transition:transform .3s}.info-strip-item:hover{transform:translateY(-7px) rotateX(5deg)}
+        .final-cta{box-shadow:0 15px 0 #dce8f2,0 30px 50px #06294a20;border:1px solid #ffffff35}
+        @media(max-width:900px){.hero-content{width:65%}.hero-3d-stage{left:-8%;width:45%;opacity:.8}.dash-float-left{left:-20px}.dash-float-right{right:-20px}}
+        @media(max-width:700px){.hero{min-height:760px;height:auto;align-items:flex-start}.hero-content{width:100%;padding:65px 22px 300px}.hero-3d-stage{width:100%;height:330px;top:auto;bottom:0;left:0;opacity:.95;transform:scale(.78)}.hero-package{scale:.9}.quick-dock{right:8px;top:auto;bottom:10px;display:flex;padding:5px}.quick-dock a{width:42px;height:42px}.dashboard-3d-wrap{padding:20px 8px 40px}.dashboard-panel{transform:none;padding:16px}.dash-float-left{left:-5px;top:5%}.dash-float-right{right:-5px;bottom:3%}.dash-float{padding:8px}.dash-metrics{gap:7px}.dash-metrics>div{padding:10px}.dash-metrics b{font-size:16px}.dash-lower{grid-template-columns:1fr}.dash-route{min-height:110px}.control-center-section{padding:55px 15px 70px}}
+        @media(max-width:420px){.hero-content{padding-bottom:270px}.hero-3d-stage{transform:scale(.68);transform-origin:center bottom}.dash-welcome h3{font-size:16px}.dash-user{font-size:8px}.dash-metrics small{font-size:8px}.dash-metrics b{font-size:14px}.dash-float small{display:none}.marquee-track{gap:30px}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* ===== تعاملات سه‌بعدی و پویاسازی تکمیلی ===== */
+:root {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+}
+.feature-card,
+.tool-card,
+.why-card,
+.process-card,
+.info-strip-item {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+.feature-card,
+.tool-card,
+.why-card,
+.process-card {
+    transition:
+        transform .22s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+.feature-card:focus-within,
+.tool-card:focus-within,
+.why-card:focus-within,
+.process-card:focus-within {
+    outline: 2px solid #19bde9;
+    outline-offset: 4px;
+}
+.feature-card::after,
+.tool-card::after,
+.why-card::after,
+.process-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(125deg, #ffffff55, transparent 38%, #19d9ff12 70%, transparent);
+    transition: opacity .25s ease;
+}
+.feature-card:hover::after,
+.tool-card:hover::after,
+.why-card:hover::after,
+.process-card:hover::after {
+    opacity: 1;
+}
+.stat-number {
+    font-variant-numeric: tabular-nums;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #19bde9;
+    outline-offset: 3px;
+}
+@media (hover: none), (pointer: coarse) {
+    .feature-card,
+    .tool-card,
+    .why-card,
+    .process-card {
+        transform: none !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-package,
+    .hero-orbit,
+    .hero-float-card,
+    .hero-spark,
+    .marquee-track,
+    .package-3d {
+        animation: none !important;
+    }
+}
+
+
+/* ===== منوی گسترده و چندبخشی ===== */
+.nav-links { gap: clamp(12px, 1.8vw, 25px); }
+.nav-links > li { position: relative; }
+.nav-links > li > a { display: inline-flex; align-items: center; gap: 7px; padding: 12px 2px; text-decoration: none; transition: color .25s, transform .25s; }
+.nav-links > li > a:hover { transform: translateY(-2px); }
+.nav-arrow { font-size: 16px; color: #19d9ff; transition: transform .25s; }
+.dropdown-menu {
+    position: absolute; top: calc(100% + 13px); right: -18px; z-index: 500;
+    width: 265px; padding: 9px; margin: 0; list-style: none;
+    background: rgba(5, 27, 55, .97); border: 1px solid rgba(80, 205, 255, .25);
+    border-radius: 17px; box-shadow: 0 22px 55px rgba(0, 10, 30, .35), inset 0 1px rgba(255,255,255,.08);
+    backdrop-filter: blur(20px); opacity: 0; visibility: hidden;
+    transform: translateY(12px) scale(.97); transform-origin: top right;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+.dropdown-menu::before { content:""; position:absolute; top:-7px; right:28px; width:13px; height:13px; background:#071d3a; border-top:1px solid #50cdff55; border-right:1px solid #50cdff55; transform:rotate(-45deg); }
+.nav-dropdown:hover > .dropdown-menu,
+.nav-dropdown:focus-within > .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+.nav-dropdown:hover > .nav-parent .nav-arrow,
+.nav-dropdown:focus-within > .nav-parent .nav-arrow { transform:rotate(180deg); }
+.dropdown-menu li { margin:0; }
+.dropdown-menu li a { display:flex; align-items:center; gap:12px; padding:12px 11px; border-radius:11px; color:#e9f5ff; text-decoration:none; transition:background .2s, transform .2s; }
+.dropdown-menu li a:hover, .dropdown-menu li a:focus-visible { background:linear-gradient(100deg,rgba(0,190,255,.18),rgba(255,255,255,.06)); transform:translateX(-3px); outline:none; }
+.dropdown-menu li a > span:first-child { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border-radius:11px; color:#65e6ff; background:rgba(0,190,255,.12); font-size:19px; }
+.dropdown-menu strong, .dropdown-menu small { display:block; }
+.dropdown-menu strong { font-size:12px; color:#fff; }
+.dropdown-menu small { margin-top:4px; color:#9bb5ce; font-size:10px; }
+.dropdown-left { right:auto; left:-18px; transform-origin:top left; }
+.dropdown-left::before { right:auto; left:28px; }
+.nav-cta { padding:10px 17px !important; }
+@media (max-width:700px) {
+    .navbar { align-items:center; }
+    .nav-links { gap:7px 14px; }
+    .nav-links > li > a { padding:9px 1px; }
+    .dropdown-menu, .dropdown-left { right:50%; left:auto; width:min(270px, calc(100vw - 30px)); transform:translate(50%, 12px) scale(.97); transform-origin:top center; }
+    .nav-dropdown:hover > .dropdown-menu,
+    .nav-dropdown:focus-within > .dropdown-menu { transform:translate(50%, 0) scale(1); }
+    .dropdown-menu::before, .dropdown-left::before { right:50%; left:auto; margin-right:-6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dropdown-menu, .dropdown-menu li a, .nav-arrow { transition:none !important; }
+}
+
+</style>
+<link rel="stylesheet" href="/index_files/style.css">
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+
+    <script src="/js/theme-runtime.js" defer></script>
+</head>
+
+<body id="home">
+<div class="page-progress" aria-hidden="true"><span id="pageProgressBar" style="width: 0%;"></span></div>
+
+
+    <!-- نوار اطلاع‌رسانی -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <span>✦ POST PRO؛ تجربه‌ای تازه در مدیریت مرسولات</span>
+            <span class="topbar-note"><i class="status-dot"></i> سامانه در دسترس است</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <div class="logo">
+            POST <span>PRO</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home" class="active">خانه</a></li>
+
+            <li class="nav-dropdown">
+                <a href="#tracking-section" class="nav-parent">رهگیری <span class="nav-arrow">⌄</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#tracking-section"><span>⌕</span><span><strong>رهگیری مرسوله</strong><small>بررسی آخرین وضعیت بسته</small></span></a></li>
+                    <li><a href="#process-section"><span>⇢</span><span><strong>مراحل ارسال</strong><small>از ثبت تا تحویل مرسوله</small></span></a></li>
+                    <li><a href="#faq-section"><span>؟</span><span><strong>راهنمای رهگیری</strong><small>پاسخ پرسش‌های متداول</small></span></a></li>
+                </ul>
+            </li>
+
+            <li class="nav-dropdown">
+                <a href="#services-section" class="nav-parent">خدمات <span class="nav-arrow">⌄</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#services-section"><span>▦</span><span><strong>همه خدمات</strong><small>آشنایی با سرویس‌های پستی</small></span></a></li>
+                    <li><a href="#quick-tools"><span>＄</span><span><strong>محاسبه هزینه</strong><small>برآورد هزینه ارسال بسته</small></span></a></li>
+                    <li><a href="#service-showcase"><span>📦</span><span><strong>بسته‌بندی و ارسال</strong><small>نکات آماده‌سازی مرسوله</small></span></a></li>
+                </ul>
+            </li>
+
+            <li class="nav-dropdown">
+                <a href="#contact-section" class="nav-parent">تماس با ما <span class="nav-arrow">⌄</span></a>
+                <ul class="dropdown-menu dropdown-left">
+                    <li><a href="#contact-section"><span>✉</span><span><strong>راه‌های ارتباطی</strong><small>اطلاعات تماس و نشانی</small></span></a></li>
+                    <li><a href="#faq-section"><span>؟</span><span><strong>پشتیبانی و سوالات</strong><small>پاسخ به سوال‌های شما</small></span></a></li>
+                    <li><a href="mailto:info@example.com"><span>＠</span><span><strong>ارسال ایمیل</strong><small>ارتباط از طریق ایمیل</small></span></a></li>
+                </ul>
+            </li>
+
+            <li><a href="#faq-section">راهنما</a></li>
+            <li><a class="nav-cta" href="#quick-tools">محاسبه هزینه <span>↗</span></a></li>
+            <li><a class="nav-cta" href="/login">ورود کاربران <span>↗</span></a></li>
+        </ul>
+
+    <button class="mobile-menu-btn" type="button" aria-expanded="false" aria-label="باز کردن منوی اصلی">☰ منو</button></header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content hero-glass-panel">
+
+                <span class="hero-label">
+                    ✦ نسل جدید خدمات هوشمند پستی
+                </span>
+
+                <h1>
+                    ارسال سریع،
+                    <span>رسیدن مطمئن</span>
+                </h1>
+
+                <p>
+                    تجربه‌ای متفاوت از ارسال و مدیریت بسته‌ها
+                    با سامانه مدرن POST PRO
+                </p>
+
+                <div class="cta-buttons">
+
+                    <a href="#tracking-section" class="btn btn-primary">
+                        🔍 رهگیری بسته
+                    </a>
+
+                    <a href="#services-section" class="btn btn-outline">
+                        مشاهده خدمات
+                    </a>
+
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="hero-chip"><span>⚡</span><div><strong>ارسال سریع</strong><small>برای زمان‌های مهم</small></div></div>
+                    <div class="hero-chip"><span>📍</span><div><strong>رهگیری آسان</strong><small>پیگیری مرحله‌به‌مرحله</small></div></div>
+                    <div class="hero-chip"><span>🔒</span><div><strong>توجه به امنیت</strong><small>محافظت از مرسوله</small></div></div>
+                </div>
+
+            </div>
+
+            
+            
+            <div class="hero-3d-stage hero-logistics-stage signature-scene" aria-hidden="true" aria-label="نقشه سه‌بعدی شبکه جهانی POST PRO با مراکز و شعب نورانی">
+                <div class="world-map-frame">
+                    <img class="world-map-art" src="/index_files/post-pro-global-4k.png" alt="نقشه جهانی شبکه حمل‌ونقل و ارسال مرسولات POST PRO">
+                    <div class="world-map-beacons" aria-hidden="true">
+                        <span class="branch-beacon" style="--x: 23%; --y: 32%; --delay: 0.00s; animation-duration: 2.2s;"></span>
+                        <span class="branch-beacon" style="--x: 39%; --y: 24%; --delay: 0.37s; animation-duration: 3.53s;"></span>
+                        <span class="branch-beacon" style="--x: 55%; --y: 29%; --delay: 0.74s; animation-duration: 3.15s;"></span>
+                        <span class="branch-beacon" style="--x: 69%; --y: 36%; --delay: 1.11s; animation-duration: 2.77s;"></span>
+                        <span class="branch-beacon" style="--x: 77%; --y: 55%; --delay: 1.48s; animation-duration: 2.39s;"></span>
+                        <span class="branch-beacon" style="--x: 49%; --y: 56%; --delay: 1.85s; animation-duration: 3.72s;"></span>
+                        <span class="branch-beacon" style="--x: 32%; --y: 61%; --delay: 2.22s; animation-duration: 3.34s;"></span>
+                        <span class="branch-beacon" style="--x: 61%; --y: 69%; --delay: 2.59s; animation-duration: 2.96s;"></span>
+                        <span class="branch-beacon" style="--x: 15%; --y: 53%; --delay: 0.06s; animation-duration: 2.58s;"></span>
+                        <span class="branch-beacon branch-beacon-gold" style="--x: 86%; --y: 29%; --delay: 0.43s; animation-duration: 2.2s;"></span>
+                        <span class="branch-beacon branch-beacon-gold" style="--x: 43%; --y: 73%; --delay: 0.80s; animation-duration: 3.53s;"></span>
+                        <span class="branch-beacon branch-beacon-gold" style="--x: 9%; --y: 27%; --delay: 1.17s; animation-duration: 3.15s;"></span>
+                    </div>
+                    <div class="world-map-vignette"></div>
+                    <div class="world-map-caption">
+                        <span class="world-map-live-dot"></span>
+                        <div>
+                            <b>POST PRO · GLOBAL NETWORK</b>
+                            <small>شبکه جهانی ارسال هوشمند مرسولات</small>
+                        </div>
+                        <span class="world-map-tag">LIVE MAP</span>
+                    </div>
+                </div>
+</div>
+
+
+        </section>
+
+        <div class="tech-marquee" aria-label="ویژگی‌های POST PRO"><div class="marquee-track"><span>✦ رهگیری هوشمند</span><span>✦ ارسال سریع</span><span>✦ بسته‌بندی حرفه‌ای</span><span>✦ مدیریت مرسوله</span><span>✦ تجربه دیجیتال</span><span>✦ رهگیری هوشمند</span><span>✦ ارسال سریع</span><span>✦ بسته‌بندی حرفه‌ای</span><span>✦ مدیریت مرسوله</span><span>✦ تجربه دیجیتال</span></div></div>
+
+        <!-- QUICK TRACKING -->
+        <section class="quick-track reveal-on-scroll is-visible" id="tracking-section">
+
+            <div class="track-heading">
+
+                <span class="icon">📦</span>
+
+                <div>
+                    <h2>بسته خود را پیدا کنید</h2>
+                    <p>کد رهگیری مرسوله خود را وارد کنید</p>
+                </div>
+
+            </div>
+
+            <form class="track-form" action="/tracking" id="trackingForm" method="get">
+
+                <input type="text" name="code" placeholder="مثلاً 1234567890" maxlength="30" inputmode="numeric" aria-label="کد رهگیری بسته" required="">
+
+                <button type="submit">
+                    رهگیری مرسوله ←
+                </button>
+
+            </form>
+
+            <p class="track-hint">
+                کد رهگیری مرسوله خود را از رسید ارسال وارد کنید.
+            </p>
+
+        </section>
+
+        <!-- STATS -->
+        <section class="stats-bar reveal-on-scroll is-visible">
+
+            <div class="stat-item">
+                <span class="stat-number" data-counted="true">+۱ میلیون</span>
+                <span class="stat-label">ارسال ماهانه</span>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-number" data-counted="true">۱۰۰٪</span>
+                <span class="stat-label">رضایت مشتریان</span>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-number" data-counted="true">۲۴/۷</span>
+                <span class="stat-label">پشتیبانی آنلاین</span>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-number" data-counted="true">+۵۰۰</span>
+                <span class="stat-label">نقطه تحویل</span>
+            </div>
+
+            <p class="stats-disclaimer">* اعداد بالا نمونه نمایشی برای طراحی رابط کاربری هستند و باید با آمار واقعی سامانه جایگزین شوند.</p>
+        </section>
+
+        <!-- SERVICES -->
+        <div class="section-title reveal-on-scroll is-visible">
+
+            <h2>خدمات ویژه POST PRO</h2>
+
+            <p>
+                راهکارهای هوشمند برای ارسال آسان‌تر و مطمئن‌تر
+            </p>
+
+            <div class="underline"></div>
+
+        </div>
+
+        <section class="features" id="services-section">
+
+            <a href="express.html"
+   style="text-decoration:none;color:inherit;">
+
+                <div class="feature-card reveal reveal-on-scroll is-visible" id="express-service">
+
+                    <span class="feature-icon">🚀</span>
+
+                    <h3>ارسال اکسپرس</h3>
+
+                    <p>
+                        ارسال سریع و ویژه برای بسته‌های مهم و حساس شما.
+                    </p>
+
+                    <span class="feature-link">
+                        مشاهده جزئیات ←
+                    </span>
+
+                </div>
+
+            </a>
+
+<a href="security.html"
+   style="text-decoration:none;color:inherit;">
+
+                <div class="feature-card reveal reveal-on-scroll is-visible" id="security-service">
+
+                    <span class="feature-icon">🛡️</span>
+
+                    <h3>امنیت و بیمه</h3>
+
+                    <p>
+                        محافظت از مرسولات با بسته‌بندی مناسب و خدمات بیمه.
+                    </p>
+
+                    <span class="feature-link">
+                        مشاهده جزئیات ←
+                    </span>
+
+                </div>
+
+            </a>
+
+<a href="smart-tracking.html"
+   style="text-decoration:none;color:inherit;">
+
+                <div class="feature-card reveal reveal-on-scroll is-visible" id="smart-tracking-service">
+
+                    <span class="feature-icon">🔍</span>
+
+                    <h3>رهگیری هوشمند</h3>
+
+                    <p>
+                        مشاهده وضعیت مرسوله از طریق کد رهگیری.
+                    </p>
+
+                    <span class="feature-link">
+                        مشاهده جزئیات ←
+                    </span>
+
+                </div>
+
+            </a>
+
+<a href="professional-packaging.html"
+   style="text-decoration:none;color:inherit;">
+
+                <div class="feature-card reveal reveal-on-scroll is-visible" id="packaging-service">
+
+                    <span class="feature-icon">🎁</span>
+
+                    <h3>بسته‌بندی حرفه‌ای</h3>
+
+                    <p>
+                        بسته‌بندی استاندارد برای محافظت بهتر از کالاها.
+                    </p>
+
+                    <span class="feature-link">
+                        مشاهده جزئیات ←
+                    </span>
+
+                </div>
+
+            </a>
+
+        </section>
+
+
+        <!-- ابزارهای کاربردی -->
+        <section class="quick-tools" id="quick-tools">
+            <div class="section-title reveal-on-scroll is-visible">
+                <span class="eyebrow">SMART TOOLS</span>
+                <h2>ابزارهای کاربردی ارسال</h2>
+                <p>قبل از ثبت مرسوله، اطلاعات اولیه ارسال خود را بررسی کنید.</p>
+                <div class="underline"></div>
+            </div>
+
+            <div class="tools-grid">
+                <article class="tool-card calculator-card reveal is-visible reveal-on-scroll">
+                    <div class="tool-card-head">
+                        <span class="tool-icon">🧮</span>
+                        <span class="tool-tag">محاسبه آزمایشی</span>
+                    </div>
+                    <h3>برآورد هزینه ارسال</h3>
+                    <p>وزن و نوع سرویس را انتخاب کنید تا یک برآورد نمونه ببینید.</p>
+                    <form id="priceCalculator" class="calculator-form">
+                        <label for="parcelWeight">وزن مرسوله</label>
+                        <div class="input-with-unit">
+                            <input id="parcelWeight" type="number" min="0.1" max="30" step="0.1" value="1" required="">
+                            <span>کیلوگرم</span>
+                        </div>
+                        <label for="parcelType">نوع سرویس</label>
+                        <select id="parcelType">
+                            <option value="standard">ارسال عادی</option>
+                            <option value="express">ارسال اکسپرس</option>
+                            <option value="insured">ارسال با بیمه</option>
+                        </select>
+                        <button type="submit" class="tool-button">محاسبه برآورد</button>
+                        <output id="priceResult" class="price-result" aria-live="polite">برای مشاهده برآورد، اطلاعات را وارد کنید.</output>
+                    </form>
+                    <small class="tool-disclaimer">این محاسبه صرفاً نمایشی است و تعرفه واقعی یا قیمت قطعی POST PRO نیست.</small>
+                </article>
+
+                <article class="tool-card reveal is-visible reveal-on-scroll">
+                    <div class="tool-card-head">
+                        <span class="tool-icon">📦</span>
+                        <span class="tool-tag">راهنمای ارسال</span>
+                    </div>
+                    <h3>قبل از تحویل بسته</h3>
+                    <p>با چند بررسی ساده، بسته را برای جابه‌جایی آماده‌تر کنید.</p>
+                    <ul class="check-list">
+                        <li><span>✓</span> انتخاب جعبه متناسب با اندازه کالا</li>
+                        <li><span>✓</span> استفاده از ضربه‌گیر برای کالای حساس</li>
+                        <li><span>✓</span> درج نشانی و شماره تماس خوانا</li>
+                        <li><span>✓</span> محکم‌کردن درزها و لبه‌های بسته</li>
+                    </ul>
+                    <a class="text-link" href="#packaging-service">راهنمای بسته‌بندی <b>←</b></a>
+                </article>
+
+                <article class="tool-card support-card reveal is-visible reveal-on-scroll">
+                    <div class="tool-card-head">
+                        <span class="tool-icon">💬</span>
+                        <span class="tool-tag">پشتیبانی</span>
+                    </div>
+                    <h3>برای ارسال سوالی دارید؟</h3>
+                    <p>اگر درباره انتخاب سرویس، بسته‌بندی یا رهگیری نیاز به راهنمایی دارید، از صفحه تماس با ما استفاده کنید.</p>
+                    <div class="support-hours"><span class="support-pulse"></span><div><strong>همراه شما در مسیر ارسال</strong><small>راه‌های ارتباطی را در صفحه تماس ببینید.</small></div></div>
+                    <a class="tool-button link-button" href="#contact-section">ارتباط با پشتیبانی</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- مزیت‌های تکمیلی -->
+        <section class="service-showcase reveal" id="service-showcase">
+            <div class="showcase-copy">
+                <span class="eyebrow">A BETTER DELIVERY EXPERIENCE</span>
+                <h2>هر مرسوله، یک مسیر مشخص</h2>
+                <p>از آماده‌سازی تا تحویل، اطلاعات مرسوله را منظم نگه دارید و با استفاده از کد رهگیری، وضعیت آن را بررسی کنید.</p>
+                <div class="showcase-points">
+                    <div><b>01</b><span><strong>اطلاعات شفاف</strong><small>دسترسی ساده به اطلاعات پایه مرسوله</small></span></div>
+                    <div><b>02</b><span><strong>فرایند منظم</strong><small>نمایش مرحله‌های اصلی ارسال</small></span></div>
+                    <div><b>03</b><span><strong>تجربه یکپارچه</strong><small>دسترسی به خدمات از یک صفحه</small></span></div>
+                </div>
+                <a href="#tracking-section" class="showcase-button">پیگیری مرسوله <span>←</span></a>
+            </div>
+            <div class="showcase-visual" aria-label="تصویر مفهومی مسیر ارسال مرسوله">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="package-3d">📦</div>
+                <div class="floating-label label-top"><span>✓</span> ثبت مرسوله</div>
+                <div class="floating-label label-bottom"><span>↗</span> حرکت به مقصد</div>
+                <div class="visual-glow"></div>
+            </div>
+        </section>
+
+        <!-- سوال‌های کوتاه -->
+        <section class="info-strip">
+            <div class="info-strip-item reveal"><span>🕒</span><div><strong>زمان‌بندی ارسال</strong><small>زمان تحویل به مسیر و نوع سرویس وابسته است.</small></div></div>
+            <div class="info-strip-item reveal"><span>🧾</span><div><strong>رسید مرسوله</strong><small>کد رهگیری را تا زمان تحویل نگهداری کنید.</small></div></div>
+            <div class="info-strip-item reveal"><span>📦</span><div><strong>بسته‌بندی مناسب</strong><small>محتوا را متناسب با نوع کالا محافظت کنید.</small></div></div>
+        </section>
+
+        <!-- دعوت به اقدام -->
+        <section class="final-cta">
+            <div>
+                <span class="eyebrow">READY TO SEND?</span>
+                <h2>مسیر ارسال بعدی‌تان را ساده‌تر کنید</h2>
+                <p>برای بررسی وضعیت بسته یا آشنایی با سرویس‌ها، از بخش‌های مختلف POST PRO استفاده کنید.</p>
+            </div>
+            <div class="final-cta-actions">
+                <a href="#services-section" class="cta-light">مشاهده سرویس‌ها</a>
+                <a href="#tracking-section" class="cta-ghost">رهگیری مرسوله ←</a>
+            </div>
+        </section>
+
+        <!-- داشبورد تصویری سه‌بعدی -->
+        <section class="control-center-section dashboard-pro-section" id="postpro-dashboard">
+    <div class="control-center-heading dashboard-pro-heading">
+        <span class="eyebrow"><i class="eyebrow-pulse"></i> POST PRO / COMMAND CENTER <b>نسخه ELITE</b></span>
+        <h2>مرکز فرماندهی <em>هوشمند POST PRO</em></h2>
+        <p>اتاق کنترل دیجیتال؛ پایش زنده عملیات، مسیر مرسوله‌ها و سلامت شبکه در یک نگاه</p>
+    </div>
+
+    <div class="dashboard-pro-shell" style="transform: none;">
+        <div class="dashboard-scroll-viewport" tabindex="0" aria-label="محتوای قابل پیمایش داشبورد">
+            <div class="dashboard-scroll-progress" aria-hidden="true"><span style="width: 0%;"></span></div>
+
+        <div class="dashboard-pro-topline">
+            <div class="dash-brand-pro"><span class="brand-orbit">✦</span><div><b>POST PRO</b><small>LOGISTICS INTELLIGENCE</small></div></div>
+            <div class="dashboard-system-state"><i></i><span>تمام سامانه‌ها فعال</span><small>DEMO SYSTEM</small></div>
+            <div class="dashboard-clock">
+                <div class="clock-topline"><span class="clock-live-dot"></span><small>LOCAL SYSTEM TIME</small><span class="clock-zone">IR • UTC+3:30</span></div>
+                <b class="clock-digits" data-live-clock="">۱۵:۲۳:۱۵</b>
+                <div class="clock-bottomline"><span data-live-date="">۱۴۰۵ آبان ۲۲, جمعه</span><i class="clock-signal"><b></b><b></b><b></b><b></b><b></b></i></div>
+            </div>
+        </div>
+
+        <div class="dashboard-pro-welcome">
+            <div><span class="dashboard-kicker">داشبورد مدیریتی / نمای کلی</span><h3>سلام، مدیر سامانه 👋</h3><p>وضعیت عملیات پستی را در یک نگاه بررسی کنید.</p></div>
+            <div class="dashboard-pro-actions"><a href="#tracking-section">رهگیری مرسوله <span>↗</span></a><button type="button" data-dashboard-refresh="">↻ بروزرسانی نما</button></div>
+        </div>
+
+        <div class="dashboard-pro-metrics">
+            <article class="metric-pro metric-blue"><div class="metric-pro-head"><span>کل مرسوله‌ها</span><i>▣</i></div><strong data-count="12840">۱۲,۸۴۰</strong><div class="metric-pro-foot"><span class="metric-trend">▲ ۱۲.۸٪</span><small>در بازه نمایشی</small></div><div class="metric-spark"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:43%"></i><i style="--h:72%"></i><i style="--h:61%"></i><i style="--h:90%"></i><i style="--h:78%"></i><i style="--h:100%"></i></div></article>
+            <article class="metric-pro metric-cyan"><div class="metric-pro-head"><span>در حال پردازش</span><i>⟳</i></div><strong data-count="3210">۳,۲۱۰</strong><div class="metric-pro-foot"><span class="metric-trend">▲ ۸.۲٪</span><small>در مسیر شبکه</small></div><div class="metric-progress"><span style="width:68%"></span></div><small class="metric-progress-label">۶۸٪ ظرفیت نمایشی</small></article>
+            <article class="metric-pro metric-green"><div class="metric-pro-head"><span>تحویل موفق</span><i>✓</i></div><strong data-count="9630">۹,۶۳۰</strong><div class="metric-pro-foot"><span class="metric-trend">▲ ۱۸.۴٪</span><small>تکمیل‌شده</small></div><div class="metric-progress"><span style="width:84%"></span></div><small class="metric-progress-label">۸۴٪ نرخ تحویل نمونه</small></article>
+            <article class="metric-pro metric-gold"><div class="metric-pro-head"><span>مراکز فعال</span><i>⌖</i></div><strong data-count="248">۲۴۸</strong><div class="metric-pro-foot"><span class="metric-trend">● پایدار</span><small>در شبکه نمایشی</small></div><div class="metric-node-pulse"><i></i><i></i><i></i><i></i><i></i></div></article>
+        </div>
+
+        <div class="dashboard-pro-grid">
+            <article class="dashboard-widget dashboard-activity">
+                <div class="widget-heading"><div><small>OPERATION ANALYTICS</small><h4>تحلیل جریان مرسوله‌ها</h4></div><span class="widget-live"><i></i> LIVE VIEW</span></div>
+                <div class="activity-summary"><b>عملکرد هفتگی</b><span>روند فعالیت / داده نمایشی</span></div>
+                <div class="dashboard-chart-pro" role="img" aria-label="نمودار نمایشی فعالیت هفتگی مرسوله‌ها">
+                    <div class="chart-y-labels"><span>۱۰۰</span><span>۷۵</span><span>۵۰</span><span>۲۵</span><span>۰</span></div>
+                    <div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="chart-pro-bars"><div style="--bar:42%"><i></i><small>ش</small></div><div style="--bar:58%"><i></i><small>ی</small></div><div style="--bar:49%"><i></i><small>د</small></div><div style="--bar:75%"><i></i><small>س</small></div><div style="--bar:66%"><i></i><small>چ</small></div><div style="--bar:88%"><i></i><small>پ</small></div><div style="--bar:96%"><i></i><small>ج</small></div></div>
+                </div>
+                <div class="chart-legend"><span><i></i> حجم عملیات روزانه</span><small>۷ روز اخیر</small></div>
+            </article>
+
+            <article class="dashboard-widget dashboard-route-widget">
+                <div class="widget-heading"><div><small>NETWORK FLOW</small><h4>مسیر هوشمند مرسوله</h4></div><span class="route-badge">در حال انتقال</span></div>
+                <div class="route-visual-pro">
+                    <div class="route-map-glow"></div><div class="route-track-pro"><i class="route-track-line"></i><span class="route-point start">⌂</span><span class="route-point middle">▦</span><span class="route-point end">◎</span><i class="route-packet">◆</i></div>
+                    <div class="route-captions"><span><b>مبدأ</b><small>ثبت مرسوله</small></span><span><b>مرکز پردازش</b><small>مرتب‌سازی</small></span><span><b>مقصد</b><small>تحویل نهایی</small></span></div>
+                </div>
+                <div class="route-status-row"><span><i></i> مسیر نمونه فعال</span><b>در حال حرکت</b></div>
+            </article>
+
+            <article class="dashboard-widget dashboard-feed-widget">
+                <div class="widget-heading"><div><small>ACTIVITY STREAM</small><h4>رویدادهای سامانه</h4></div><span class="feed-count">۰۴</span></div>
+                <div class="dashboard-feed">
+                    <div><i class="feed-icon feed-blue">＋</i><span><b>مرسوله جدید ثبت شد</b><small>ورود به چرخه پردازش</small></span><time>۰۲ دقیقه پیش</time></div>
+                    <div><i class="feed-icon feed-green">✓</i><span><b>تحویل با موفقیت انجام شد</b><small>ثبت وضعیت تحویل نهایی</small></span><time>۱۲ دقیقه پیش</time></div>
+                    <div><i class="feed-icon feed-gold">⇄</i><span><b>انتقال بین مراکز</b><small>به‌روزرسانی مسیر حمل</small></span><time>۲۵ دقیقه پیش</time></div>
+                    <div><i class="feed-icon feed-purple">⌁</i><span><b>پایش شبکه برقرار است</b><small>وضعیت ارتباط مراکز</small></span><time>۳۸ دقیقه پیش</time></div>
+                </div>
+            </article>
+
+            <article class="dashboard-widget dashboard-health-widget">
+                <div class="widget-heading"><div><small>INFRASTRUCTURE</small><h4>سلامت زیرساخت</h4></div><span class="health-status">عملکرد مطلوب</span></div>
+                <div class="health-meter"><div class="health-ring"><div><b>۹۹٪</b><small>پایداری</small></div></div><div class="health-details"><p><span>سرعت پاسخ‌گویی</span><b>مناسب</b></p><p><span>اتصال شبکه</span><b>پایدار</b></p><p><span>وضعیت سرویس‌ها</span><b>فعال</b></p></div></div>
+            </article>
+        </div>
+
+        <div class="dashboard-pro-extra-grid">
+            <article class="dashboard-widget dashboard-distribution-widget">
+                <div class="widget-heading"><div><small>DELIVERY OVERVIEW</small><h4>ترکیب وضعیت مرسوله‌ها</h4></div><span class="widget-live"><i></i> DEMO DATA</span></div>
+                <div class="distribution-content">
+                    <div class="distribution-donut"><div><b>۱۲,۸۴۰</b><small>کل مرسوله‌ها</small></div></div>
+                    <div class="distribution-legend">
+                        <span><i class="legend-delivered"></i> تحویل‌شده <b>۷۵٪</b></span>
+                        <span><i class="legend-transit"></i> در مسیر <b>۱۷٪</b></span>
+                        <span><i class="legend-pending"></i> در انتظار <b>۸٪</b></span>
+                    </div>
+                </div>
+            </article>
+            <article class="dashboard-widget dashboard-branches-widget">
+                <div class="widget-heading"><div><small>BRANCH PERFORMANCE</small><h4>عملکرد مراکز منتخب</h4></div><span class="route-badge">گزارش نمونه</span></div>
+                <div class="branch-performance">
+                    <div><span>تهران</span><i><b style="--level:94%"></b></i><strong>۹۴٪</strong></div>
+                    <div><span>اصفهان</span><i><b style="--level:82%"></b></i><strong>۸۲٪</strong></div>
+                    <div><span>شیراز</span><i><b style="--level:76%"></b></i><strong>۷۶٪</strong></div>
+                    <div><span>تبریز</span><i><b style="--level:68%"></b></i><strong>۶۸٪</strong></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="dashboard-pro-extra-grid dashboard-insight-grid">
+            <article class="dashboard-widget dashboard-trend-widget">
+                <div class="widget-heading"><div><small>PERFORMANCE INTELLIGENCE</small><h4>شاخص بهره‌وری عملیات</h4></div><span class="route-badge">تحلیل نمونه</span></div>
+                <div class="trend-chart" role="img" aria-label="نمودار روند بهره‌وری هفتگی">
+                    <div class="trend-y"><span>۱۰۰٪</span><span>۷۵٪</span><span>۵۰٪</span><span>۲۵٪</span></div>
+                    <svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true">
+                        <defs><lineargradient id="trendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38dcf4" stop-opacity=".34"></stop><stop offset="1" stop-color="#38dcf4" stop-opacity="0"></stop></lineargradient></defs>
+                        <path class="trend-area" d="M0 145 C45 130 55 110 95 118 S150 145 190 95 S250 105 285 82 S345 90 380 58 S440 75 475 42 S540 55 600 18 L600 190 L0 190Z"></path>
+                        <path class="trend-line" d="M0 145 C45 130 55 110 95 118 S150 145 190 95 S250 105 285 82 S345 90 380 58 S440 75 475 42 S540 55 600 18"></path>
+                        <circle cx="600" cy="18" r="5" class="trend-point"></circle>
+                    </svg>
+                    <div class="trend-x"><span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span></div>
+                </div>
+                <div class="trend-foot"><span><i></i> روند بهره‌وری</span><b>+۱۲٫۶٪ <small>نسبت به دوره قبل</small></b></div>
+            </article>
+            <article class="dashboard-widget dashboard-ops-widget">
+                <div class="widget-heading"><div><small>OPERATION CONTROL</small><h4>وضعیت عملیاتی شبکه</h4></div><span class="widget-live"><i></i> MONITORING</span></div>
+                <div class="ops-kpis">
+                    <div><span>میانگین زمان پردازش</span><b>۲٫۴ <small>ساعت</small></b><i><b style="--progress:72%"></b></i></div>
+                    <div><span>دقت مرتب‌سازی</span><b>۹۸٫۶٪</b><i><b style="--progress:98.6%"></b></i></div>
+                    <div><span>ظرفیت مراکز</span><b>۷۶٪</b><i><b style="--progress:76%"></b></i></div>
+                </div>
+                <div class="ops-alert"><span>✦</span><div><b>تحلیل هوشمند</b><small>ظرفیت شبکه در محدوده پایدار قرار دارد.</small></div><em>نرمال</em></div>
+            </article>
+        </div>
+
+        <div class="dashboard-pro-extra-grid dashboard-detail-grid">
+            <article class="dashboard-widget dashboard-table-widget" id="shipment-list">
+                <div class="widget-heading"><div><small>PARCEL TRACKING</small><h4>آخرین مرسوله‌های ثبت‌شده</h4></div><span class="route-badge">۴ رکورد نمونه</span></div>
+                <div class="dashboard-table-wrap">
+                    <table class="dashboard-parcel-table">
+                        <thead><tr><th>کد مرسوله</th><th>مقصد</th><th>وضعیت</th><th>زمان</th></tr></thead>
+                        <tbody>
+                            <tr><td>PP-20481</td><td>تهران</td><td><span class="parcel-state state-green">تحویل شد</span></td><td>۱۰:۲۴</td></tr>
+                            <tr><td>PP-20482</td><td>اصفهان</td><td><span class="parcel-state state-blue">در مسیر</span></td><td>۱۰:۱۸</td></tr>
+                            <tr><td>PP-20483</td><td>شیراز</td><td><span class="parcel-state state-gold">در پردازش</span></td><td>۰۹:۵۶</td></tr>
+                            <tr><td>PP-20484</td><td>تبریز</td><td><span class="parcel-state state-purple">آماده ارسال</span></td><td>۰۹:۴۲</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+            <article class="dashboard-widget dashboard-services-widget">
+                <div class="widget-heading"><div><small>SERVICE MONITOR</small><h4>وضعیت سرویس‌های سامانه</h4></div><span class="health-status">پایش نمایشی</span></div>
+                <div class="service-monitor-list">
+                    <div><span class="service-icon service-cyan">⌕</span><span><b>سامانه رهگیری</b><small>پاسخ‌گویی سرویس</small></span><strong>فعال</strong><i></i></div>
+                    <div><span class="service-icon service-green">⇄</span><span><b>مدیریت مرسولات</b><small>ثبت و بروزرسانی</small></span><strong>فعال</strong><i></i></div>
+                    <div><span class="service-icon service-purple">▤</span><span><b>گزارش‌گیری</b><small>تحلیل عملیات</small></span><strong>فعال</strong><i></i></div>
+                    <div><span class="service-icon service-gold">⌖</span><span><b>شبکه مراکز</b><small>اتصال شعب</small></span><strong>فعال</strong><i></i></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="dashboard-pro-footer"><span><i></i> رابط نمایشی مرکز فرماندهی POST PRO</span><span>SECURE • SMART • CONNECTED</span><b>نسخه نمایشی رابط کاربری</b></div>
+        </div>
+    </div>
+    <p class="demo-note dashboard-pro-note">* تمام اعداد، رویدادها و وضعیت‌های این داشبورد نمونه نمایشی هستند و به سامانه یا پایگاه داده زنده متصل نیستند.</p>
+</section>
+
+<!-- PROCESS -->
+        <section class="process-section" id="process-section">
+
+            <h2>فرایند ارسال مرسوله</h2>
+
+            <p>
+                در چهار مرحله ساده بسته خود را ارسال کنید
+            </p>
+
+            <div class="process-grid">
+
+                <div class="process-card reveal">
+
+                    <span class="process-number">مرحله ۰۱</span>
+
+                    <span class="process-icon">📦</span>
+
+                    <h3>ثبت مرسوله</h3>
+
+                    <p>
+                        اطلاعات بسته و مشخصات گیرنده را ثبت کنید.
+                    </p>
+
+                </div>
+
+                <div class="process-card reveal">
+
+                    <span class="process-number">مرحله ۰۲</span>
+
+                    <span class="process-icon">📝</span>
+
+                    <h3>بسته‌بندی</h3>
+
+                    <p>
+                        بسته خود را برای ارسال آماده کنید.
+                    </p>
+
+                </div>
+
+                <div class="process-card reveal">
+
+                    <span class="process-number">مرحله ۰۳</span>
+
+                    <span class="process-icon">🚚</span>
+
+                    <h3>ارسال بسته</h3>
+
+                    <p>
+                        مرسوله وارد فرایند حمل و انتقال می‌شود.
+                    </p>
+
+                </div>
+
+                <div class="process-card reveal">
+
+                    <span class="process-number">مرحله ۰۴</span>
+
+                    <span class="process-icon">🏠</span>
+
+                    <h3>تحویل نهایی</h3>
+
+                    <p>
+                        بسته به گیرنده تحویل داده می‌شود.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WHY US -->
+        <section class="why-section">
+
+            <div class="section-title">
+
+                <h2>چرا POST PRO؟</h2>
+
+                <p>
+                    تجربه خدمات پستی ساده، سریع و مطمئن
+                </p>
+
+                <div class="underline"></div>
+
+            </div>
+
+            <div class="why-grid">
+
+                <div class="why-card reveal">
+
+                    <span>⚡</span>
+
+                    <h3>سرعت بالا</h3>
+
+                    <p>
+                        طراحی خدمات برای مدیریت سریع‌تر فرایند ارسال.
+                    </p>
+
+                </div>
+
+                <div class="why-card reveal">
+
+                    <span>🔐</span>
+
+                    <h3>امنیت اطلاعات</h3>
+
+                    <p>
+                        توجه به حفاظت از اطلاعات و مشخصات کاربران.
+                    </p>
+
+                </div>
+
+                <div class="why-card reveal">
+
+                    <span>📱</span>
+
+                    <h3>دسترسی آسان</h3>
+
+                    <p>
+                        استفاده راحت از خدمات در موبایل و کامپیوتر.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq-section">
+
+            <div class="section-title">
+
+                <h2>سوالات متداول</h2>
+
+                <p>
+                    پاسخ پرسش‌های رایج کاربران
+                </p>
+
+                <div class="underline"></div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question" type="button" aria-expanded="false">
+
+                    چگونه بسته خود را رهگیری کنم؟
+
+                </button>
+
+                <div class="faq-answer" hidden="">
+
+                    وارد صفحه رهگیری شوید و کد ۱۰ رقمی مرسوله خود را وارد کنید.
+
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question" type="button" aria-expanded="false">
+
+                    هزینه ارسال چگونه محاسبه می‌شود؟
+
+                </button>
+
+                <div class="faq-answer" hidden="">
+
+                    هزینه ارسال می‌تواند بر اساس وزن، ابعاد، مقصد و نوع سرویس محاسبه شود.
+
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question" type="button" aria-expanded="false">
+
+                    اگر بسته آسیب ببیند چه اتفاقی می‌افتد؟
+
+                </button>
+
+                <div class="faq-answer" hidden="">
+
+                    شرایط رسیدگی به خسارت بر اساس نوع سرویس و قوانین بیمه تعیین می‌شود.
+
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question" type="button" aria-expanded="false">
+
+                    آیا امکان ارسال سریع وجود دارد؟
+
+                </button>
+
+                <div class="faq-answer" hidden="">
+
+                    بله، برای این منظور می‌توانید از بخش ارسال اکسپرس بازدید کنید.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <nav class="quick-dock clean-service-menu is-collapsed" id="quickAccessDock" aria-label="مرکز دسترسی">
+        <div class="dock-heading">
+            <span class="dock-live" aria-hidden="true"></span>
+            <div class="dock-heading-copy"><b>مرکز دسترسی</b><small>خدمات POST PRO</small></div>
+        </div>
+        <div class="dock-scroll-area" tabindex="0" aria-label="فهرست خدمات؛ قابل پیمایش">
+            <a class="dock-menu-item" href="#services-section"><span class="dock-menu-icon">▣</span><span><b>خدمات پستی</b></span><i>‹</i></a>
+<a class="dock-menu-item" href="express.html">
+    <span class="dock-menu-icon">⚡</span>
+    <span><b>ارسال اکسپرس</b></span>
+    <i>‹</i>
+</a>
+            <a class="dock-menu-item" href="#packaging-service"><span class="dock-menu-icon">▤</span><span><b>بسته‌بندی</b></span><i>‹</i></a>
+            <a class="dock-menu-item" href="#quick-tools"><span class="dock-menu-icon">◈</span><span><b>محاسبه هزینه</b></span><i>‹</i></a>
+            <a class="dock-menu-item" href="#tracking-section"><span class="dock-menu-icon">⌕</span><span><b>رهگیری مرسوله</b></span><i>‹</i></a>
+            <a class="dock-menu-item" href="#shipment-list"><span class="dock-menu-icon">☷</span><span><b>مرسولات ارسالی</b></span><i>‹</i></a>
+            <a class="dock-menu-item" href="#contact-section"><span class="dock-menu-icon">✉</span><span><b>پشتیبانی و تماس</b></span><i>‹</i></a>
+        </div>
+        <div class="dock-footer"><span>POST PRO</span><small>دسترسی سریع به خدمات</small></div>
+    </nav>
+    <button class="dock-toggle" id="dockToggle" type="button" aria-controls="quickAccessDock" aria-expanded="false" aria-label="نمایش مرکز دسترسی" title="نمایش مرکز دسترسی">›</button>
+
+    <!-- FOOTER -->
+    <footer id="contact-section">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+
+                <h3>POST <span style="color:#ffcc00;">PRO</span></h3>
+
+                <p>
+                    سامانه‌ای مدرن برای مدیریت، ارسال و رهگیری مرسولات پستی.
+                    هدف ما ارائه تجربه‌ای ساده و کاربردی در خدمات پستی است.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>دسترسی سریع</h3>
+
+                <a href="#home">صفحه اصلی</a>
+                <a href="#tracking-section">رهگیری بسته</a>
+                <a href="#services-section">خدمات</a>
+                <a href="#contact-section">تماس با ما</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>خدمات ما</h3>
+
+<a href="express.html">ارسال اکسپرس</a>
+                <a href="#security-service">امنیت و بیمه</a>
+                <a href="#smart-tracking-service">رهگیری هوشمند</a>
+                <a href="#packaging-service">بسته‌بندی</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>ارتباط با ما</h3>
+
+                <p>📧 ایمیل: info@example.com</p>
+                <p>📞 تلفن: شماره تماس خود را وارد کنید</p>
+                <p>📍 آدرس: آدرس مجموعه</p>
+                <div class="footer-socials" aria-label="شبکه‌های اجتماعی">
+                    <a href="#contact-section" aria-label="اینستاگرام؛ اطلاعات ارتباطی در بخش تماس">◎</a>
+                    <a href="#contact-section" aria-label="تلگرام؛ اطلاعات ارتباطی در بخش تماس">➤</a>
+                    <a href="#contact-section" aria-label="لینکدین؛ اطلاعات ارتباطی در بخش تماس">in</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © ۲۰۲۶ تمامی حقوق برای POST PRO محفوظ است.
+            </p>
+
+            <p>
+                طراحی و توسعه با ❤️
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+<script src="/js/home-premium.js" defer=""></script>
+
+
+
+<style id="post-pro-ultra-effects">
+/* ===== TOP SCROLL PROGRESS ===== */
+.page-progress{position:fixed;top:0;left:0;width:100%;height:5px;z-index:100000;
+ background:rgba(3,18,38,.18);pointer-events:none;overflow:hidden;backdrop-filter:blur(8px)}
+.page-progress span{display:block;width:0;height:100%;border-radius:0 8px 8px 0;
+ background:linear-gradient(90deg,#00e5ff 0%,#287bff 35%,#9b5cff 68%,#ffcf42 100%);
+ box-shadow:0 0 10px #00dfff,0 0 22px #477dff;transition:width .08s linear;position:relative}
+.page-progress span:after{content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,transparent,#ffffffb8,transparent);animation:progressShimmer 1.8s linear infinite}
+@keyframes progressShimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+body{scroll-padding-top:90px}
+html{scroll-behavior:smooth}
+
+/* ===== REALISTIC ROTATING EARTH ===== */
+.post-globe-stage .globe-sphere{
+ background-color:#06365d;
+ background-image:
+   radial-gradient(ellipse at 28% 22%,#b9f7ff30 0%,transparent 32%),
+   linear-gradient(90deg,#00152a30,#00152a00 35%,#00152a88 100%),
+   url("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
+ background-repeat:no-repeat;
+ background-size:100% 100%,100% 100%,220% 100%;
+ background-position:center,center,0% 50%;
+ animation:earthSurfaceRotate 32s linear infinite;
+}
+@keyframes earthSurfaceRotate{from{background-position:center,center,0% 50%}to{background-position:center,center,100% 50%}}
+.post-globe-stage .world-map{width:100%;height:100%;left:0;top:0;opacity:1;overflow:visible}
+.post-globe-stage .world-map path{display:none}
+.post-globe-stage .network-routes{position:absolute;inset:0;width:100%;height:100%;z-index:5;overflow:visible;pointer-events:none}
+.post-globe-stage .network-routes path{display:block;stroke:#7df6ff;stroke-width:2.4;stroke-dasharray:7 10;
+ filter:drop-shadow(0 0 4px #00dfff);animation:routeFlow 2.8s linear infinite}
+.post-globe-stage .network-routes .route-delay-1{animation-delay:.4s}
+.post-globe-stage .network-routes .route-delay-2{animation-delay:.8s}
+.post-globe-stage .network-routes .route-delay-3{animation-delay:1.2s}
+.post-globe-stage .network-routes .route-delay-4{animation-delay:1.6s}
+.post-globe-stage .route-nodes circle{fill:#bafff0;stroke:#00eaff;stroke-width:3;filter:drop-shadow(0 0 7px #00eaff);
+ animation:nodePulse 1.6s ease-in-out infinite}
+@keyframes routeFlow{to{stroke-dashoffset:-68}}
+@keyframes nodePulse{0%,100%{opacity:.55;r:3}50%{opacity:1;r:6}}
+/* moving cloud veil and atmosphere rim */
+.post-globe-stage .globe-sphere:after{
+ content:"";position:absolute;inset:0;border-radius:50%;z-index:4;pointer-events:none;
+ background:
+  url("https://threejs.org/examples/textures/planets/earth_clouds_1024.png") 0 50%/220% 100% repeat-x,
+  radial-gradient(ellipse at 25% 20%,#ffffff28,transparent 40%);
+ opacity:.23;mix-blend-mode:screen;animation:cloudDrift 48s linear infinite;
+ box-shadow:inset 0 0 0 1px #8ceeff55,inset 0 0 28px #69eaff35;
+}
+@keyframes cloudDrift{from{background-position:0 50%,center}to{background-position:100% 50%,center}}
+.post-globe-stage .globe-sphere{isolation:isolate}
+.post-globe-stage .globe-shine{z-index:7}
+.post-globe-stage .branch-pin{z-index:9}
+.post-globe-stage .branch-pin i{width:10px;height:10px}
+.post-globe-stage .branch-pin b{padding:3px 5px;border-radius:5px;background:#031a32a8;backdrop-filter:blur(4px)}
+.post-globe-stage .pin-iran{left:58%;top:43%}
+.post-globe-stage .globe-orbit{border-color:#49e5ff78;box-shadow:0 0 18px #00cfff30}
+.post-globe-stage .globe-caption{animation:captionFloat 5s ease-in-out infinite}
+@keyframes captionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ===== PREMIUM SITE-WIDE INTERACTIONS ===== */
+.navbar{transition:background .3s ease,box-shadow .3s ease,backdrop-filter .3s ease}
+.navbar.is-scrolled{background:rgba(3,24,48,.96)!important;box-shadow:0 12px 35px #00172d30;backdrop-filter:blur(18px)}
+button,.nav-cta,.showcase-button,.cta-light,.cta-ghost{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+button:hover,.nav-cta:hover,.showcase-button:hover,.cta-light:hover,.cta-ghost:hover{
+ transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 26px #007ecb35}
+.feature-card,.tool-card,.why-card,.process-card,.info-strip-item{position:relative;overflow:hidden}
+.feature-card:after,.tool-card:after,.why-card:after,.process-card:after{
+ content:"";position:absolute;top:-120%;left:-60%;width:45%;height:300%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,#ffffff80,transparent);transition:left .7s ease;pointer-events:none}
+.feature-card:hover:after,.tool-card:hover:after,.why-card:hover:after,.process-card:hover:after{left:130%}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #00bde9;outline-offset:4px}
+.reveal-on-scroll{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:700px){.page-progress{height:4px}.post-globe-stage .network-routes{opacity:.72}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.page-progress span:after{animation:none}
+ .post-globe-stage .globe-sphere,.post-globe-stage .globe-sphere:after,
+ .post-globe-stage .network-routes path,.post-globe-stage .route-nodes circle{animation:none!important}
+ .reveal-on-scroll{opacity:1;transform:none;transition:none}
+}
+
+/* ===== POST PRO NEBULA: CONTROL CENTER + REAL 3D EARTH ===== */
+.quick-dock{
+ width:94px!important;padding:12px 9px!important;gap:8px!important;border:1px solid #5ad8ff66!important;
+ border-radius:24px!important;background:radial-gradient(circle at 50% 0%,#00c9ff38,transparent 42%),linear-gradient(155deg,#041e3df7,#020c1ef7)!important;
+ box-shadow:0 22px 65px #00122688,inset 0 1px 0 #ffffff22,0 0 28px #00bfff24!important;backdrop-filter:blur(22px) saturate(150%)!important
+}
+.quick-dock:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(145deg,#69eaffaa,transparent 32%,#ffcc0066 72%,#00d9ff88);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.quick-dock .dock-heading{position:relative;min-height:72px!important;gap:7px!important;border-bottom:1px solid #8ceeff30!important}
+.quick-dock .dock-heading:after{content:"CONTROL HUB";font:800 7px/1 Arial,sans-serif;letter-spacing:1.4px;color:#56dfff}
+.quick-dock .dock-heading b{font-size:9px!important;color:#f2fbff;text-shadow:0 0 12px #00bfff66}
+.quick-dock .dock-live{width:8px!important;height:8px!important;background:#4dffb1!important;box-shadow:0 0 0 4px #4dffb122,0 0 16px #4dffb1!important;animation:dockPulse 1.7s infinite}
+.quick-dock .dock-heading em{display:inline-flex!important;align-items:center;justify-content:center;position:absolute;top:5px;left:2px;width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,#00cfff,#0876c9);font:800 9px Arial;color:white;box-shadow:0 0 14px #00bfff88}
+.quick-dock>a{position:relative!important;width:100%!important;min-height:53px!important;flex-direction:column!important;gap:4px!important;margin:0!important;padding:7px 3px!important;border:1px solid #ffffff0b!important;border-radius:15px!important;background:linear-gradient(145deg,#ffffff0d,#ffffff03)!important;box-shadow:inset 0 1px 0 #ffffff12,0 5px 12px #0002;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s!important}
+.quick-dock>a:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent,#8ceeff22,transparent);transform:translateX(-130%);transition:transform .55s;pointer-events:none}
+.quick-dock>a:hover:before{transform:translateX(130%)}
+.quick-dock>a span{font-size:23px!important;line-height:1.1!important;filter:drop-shadow(0 3px 5px #00bfff66)}
+.quick-dock>a small{font-size:8px!important;color:#c8e9fa!important}
+.quick-dock>a:hover,.quick-dock>a:focus-visible{transform:translateY(-4px) scale(1.035)!important;background:linear-gradient(145deg,#087bb566,#00cfff20)!important;border-color:#5ce7ff88!important;box-shadow:0 10px 24px #00bfff28,inset 0 1px 0 #ffffff35!important}
+.dock-toggle{right:119px!important;width:34px!important;height:54px!important;border:1px solid #7beaff88!important;border-radius:14px 0 0 14px!important;background:linear-gradient(145deg,#0aa6dc,#07518f)!important;box-shadow:0 12px 28px #001b38aa,0 0 20px #00bfff55!important;font-size:26px!important}
+.quick-dock.is-collapsed+.dock-toggle{right:10px!important}
+.quick-dock:not(.is-collapsed)+.dock-toggle{right:119px!important}
+@keyframes dockPulse{0%,100%{box-shadow:0 0 0 4px #4dffb122,0 0 12px #4dffb1}50%{box-shadow:0 0 0 7px #4dffb10a,0 0 22px #4dffb1}}
+.post-globe-stage .globe-sphere{background:#03182e!important;isolation:isolate;overflow:hidden;box-shadow:inset -32px -18px 65px #000b,inset 12px 8px 28px #b8f5ff22,0 0 0 1px #6beaff88,0 0 38px #00cfff66,0 0 105px #008cff38,0 35px 70px #00142c99!important}
+.post-globe-stage .earth-webgl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;border-radius:50%;background:radial-gradient(circle at 30% 25%,#17699a,#03172e 70%)}
+.post-globe-stage .globe-graticule{z-index:4;opacity:.12!important;pointer-events:none}
+.post-globe-stage .globe-sphere:before{z-index:5!important;pointer-events:none}
+.post-globe-stage .globe-sphere:after{z-index:6!important;opacity:.18!important;pointer-events:none}
+.post-globe-stage .world-map,.post-globe-stage .branch-pin{display:none!important}
+.post-globe-stage .globe-shine{z-index:7;pointer-events:none}
+.post-globe-stage .globe-orbit{border-color:#54eaff85;box-shadow:0 0 22px #00cfff38}
+@media(max-width:700px){.quick-dock{width:auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}.quick-dock .dock-heading{min-height:40px!important}.quick-dock .dock-heading:after{display:none}.quick-dock>a{min-height:48px!important}.dock-toggle{right:14px!important}.quick-dock:not(.is-collapsed)+.dock-toggle{right:14px!important}}
+@media(prefers-reduced-motion:reduce){.quick-dock .dock-live,.post-globe-stage .post-globe{animation:none!important}}
+
+
+/* ===== POST PRO COMMAND CENTER / DASHBOARD PRO ===== */
+.dashboard-pro-section{position:relative;padding:92px 5% 105px!important;overflow:hidden;background:radial-gradient(ellipse at 15% 30%,#b6edff88,transparent 34%),radial-gradient(ellipse at 90% 75%,#d5c8ff77,transparent 35%),linear-gradient(145deg,#f3f9ff,#eaf4fc 55%,#f8fbff)!important;isolation:isolate}
+.dashboard-pro-section:before,.dashboard-pro-section:after{content:"";position:absolute;z-index:-1;border:1px solid #28bce51c;border-radius:50%;width:580px;height:580px;animation:dashOrbit 35s linear infinite;pointer-events:none}
+.dashboard-pro-section:before{top:-300px;left:-180px;box-shadow:0 0 0 35px #27c4ed08,0 0 0 80px #27c4ed06}
+.dashboard-pro-section:after{bottom:-370px;right:-200px;width:700px;height:700px;animation-direction:reverse}
+.dashboard-pro-heading{margin-bottom:34px!important;position:relative}
+.dashboard-pro-heading .eyebrow{display:inline-flex;padding:8px 14px;border:1px solid #00a9db44;border-radius:30px;background:#ffffffa8;color:#008dbd;letter-spacing:1.8px;font-size:10px;font-weight:900;box-shadow:0 8px 25px #007bb51a}
+.dashboard-pro-heading h2{margin-top:18px!important;font-weight:900!important;letter-spacing:-1px}
+.dashboard-pro-shell{position:relative;max-width:1160px;margin:auto;padding:25px;border-radius:30px;background:linear-gradient(145deg,#071b35,#0b294a 48%,#06172d);border:1px solid #76eaff55;box-shadow:0 35px 85px #062b4d38,0 12px 0 #d4e6f3,inset 0 1px 0 #ffffff35;transform:perspective(1500px) rotateX(1deg);transform-style:preserve-3d;overflow:hidden;animation:dashboardEntrance .9s cubic-bezier(.2,.8,.2,1) both}
+.dashboard-pro-shell:before{content:"";position:absolute;inset:-50% -20%;background:linear-gradient(110deg,transparent 35%,#55dcff0c 48%,#fff1 50%,transparent 62%);transform:translateX(-40%);animation:dashSheen 10s ease-in-out infinite;pointer-events:none}
+.dashboard-pro-topline{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 20px;border-bottom:1px solid #b7e9ff20}
+.dash-brand-pro{display:flex;align-items:center;gap:11px;color:#fff}
+.dash-brand-pro>div{display:grid;gap:3px}.dash-brand-pro b{font:900 17px Arial;letter-spacing:1.4px}.dash-brand-pro small{font:700 8px Arial;letter-spacing:2px;color:#7caac9}
+.brand-orbit{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;color:#061c32;font-size:23px;background:linear-gradient(135deg,#a9f5ff,#00a9e8 65%,#0875b8);box-shadow:0 0 24px #00bfff66;animation:brandSpin 12s linear infinite}
+.dashboard-system-state{display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #4dffb12b;border-radius:30px;background:#4dffb10c;color:#b8f9d9;font-size:10px}
+.dashboard-system-state i,.widget-live i,.route-status-row i,.dashboard-pro-footer i{width:7px;height:7px;display:inline-block;border-radius:50%;background:#51f5ae;box-shadow:0 0 12px #51f5ae;animation:dashPulse 1.8s infinite}
+.dashboard-system-state small{font:700 8px Arial;letter-spacing:1px;color:#6f9db9;margin-right:8px}
+.dashboard-clock{display:grid;text-align:left;gap:3px;color:#84a9c8}.dashboard-clock small{font-size:9px}.dashboard-clock b{font:800 19px Arial;color:#dff8ff;letter-spacing:1px}.dashboard-clock span{font-size:9px}
+.dashboard-pro-welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 2px 22px;color:white}
+.dashboard-kicker{font-size:10px;color:#53d8ff;letter-spacing:.4px}.dashboard-pro-welcome h3{font-size:22px;margin:7px 0;color:#fff}.dashboard-pro-welcome p{font-size:11px;color:#8eafca;margin:0}
+.dashboard-pro-actions{display:flex;gap:9px;flex-wrap:wrap}.dashboard-pro-actions a,.dashboard-pro-actions button{border:1px solid #50dfff66;border-radius:11px;padding:11px 15px;color:#e8faff;background:linear-gradient(135deg,#0b8dc2,#07558d);font:700 10px Tahoma;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px #00172e88;transition:.25s}.dashboard-pro-actions button{background:#ffffff0b;border-color:#ffffff25}.dashboard-pro-actions a:hover,.dashboard-pro-actions button:hover{transform:translateY(-3px);box-shadow:0 12px 24px #00bfff33}
+.dashboard-pro-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric-pro{position:relative;overflow:hidden;min-height:145px;padding:16px;border-radius:17px;background:linear-gradient(145deg,#153b5e,#0c2948);border:1px solid #9deaff20;box-shadow:0 12px 25px #00132655,inset 0 1px 0 #ffffff18;transition:transform .3s,box-shadow .3s;animation:metricRise .65s both}
+.metric-pro:nth-child(2){animation-delay:.08s}.metric-pro:nth-child(3){animation-delay:.16s}.metric-pro:nth-child(4){animation-delay:.24s}
+.metric-pro:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 20px 32px #00132677,0 0 24px #00bfff20}
+.metric-pro:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-55px;bottom:-75px;background:var(--metric-glow,#00bfff);filter:blur(35px);opacity:.22}
+.metric-blue{--metric-glow:#168dff}.metric-cyan{--metric-glow:#00dfff}.metric-green{--metric-glow:#3cffad}.metric-gold{--metric-glow:#ffc85a}
+.metric-pro-head,.metric-pro-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.metric-pro-head{font-size:10px;color:#a7c8df}.metric-pro-head i{font-style:normal;font-size:17px;color:#73eaff}.metric-pro>strong{display:block;margin:13px 0 8px;font:900 26px Tahoma;color:#f2fbff;letter-spacing:.5px;text-shadow:0 0 18px #5ceaff22}.metric-pro-foot{font-size:9px;color:#769ab7}.metric-trend{color:#65f3b5;font-weight:900}.metric-spark{height:22px;display:flex;align-items:end;gap:4px;margin-top:8px}.metric-spark i{height:var(--h);flex:1;border-radius:4px 4px 1px 1px;background:linear-gradient(0deg,#087fbd,#55e9ff);animation:sparkGrow 1.1s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}.metric-spark i:nth-child(2n){animation-delay:.1s}.metric-progress{height:5px;background:#ffffff16;border-radius:9px;overflow:hidden;margin-top:17px}.metric-progress span{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,#04a8e6,#6af2ff);box-shadow:0 0 12px #00cfff;animation:progressFill 1.5s both}.metric-green .metric-progress span{background:linear-gradient(90deg,#10b981,#7bffc8)}.metric-progress-label{display:block;text-align:left;color:#7fa9c6;font-size:8px;margin-top:7px}.metric-node-pulse{display:flex;gap:10px;margin-top:17px}.metric-node-pulse i{width:8px;height:8px;border-radius:50%;background:#ffd06d;box-shadow:0 0 12px #ffc65c;animation:dashPulse 1.4s infinite}.metric-node-pulse i:nth-child(2){animation-delay:.2s}.metric-node-pulse i:nth-child(3){animation-delay:.4s}.metric-node-pulse i:nth-child(4){animation-delay:.6s}.metric-node-pulse i:nth-child(5){animation-delay:.8s}
+.dashboard-pro-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:15px}
+.dashboard-widget{position:relative;min-width:0;padding:18px;border-radius:17px;border:1px solid #a4dfff20;background:linear-gradient(145deg,#102f50eF,#0a2340f2);box-shadow:0 12px 25px #0013264d,inset 0 1px 0 #ffffff15;overflow:hidden;transition:transform .3s,border-color .3s}
+.dashboard-widget:hover{transform:translateY(-3px);border-color:#58dfff55}
+.widget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.widget-heading>div>small{font:700 8px Arial;letter-spacing:1.5px;color:#4bcdf4}.widget-heading h4{font-size:13px;color:#e8f7ff;margin:6px 0 0}.widget-live{display:flex;align-items:center;gap:7px;font:700 8px Arial;letter-spacing:1px;color:#8fffd0}.activity-summary{display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:#dceefa;font-size:10px}.activity-summary span{font-size:9px;color:#739ab8}
+.dashboard-chart-pro{height:145px;position:relative;display:flex;margin-top:8px;padding:8px 4px 0 30px}.chart-y-labels{position:absolute;left:0;top:0;bottom:22px;display:flex;flex-direction:column;justify-content:space-between;color:#6487a5;font:8px Arial}.chart-grid-lines{position:absolute;left:29px;right:0;top:8px;bottom:25px;display:flex;flex-direction:column;justify-content:space-between}.chart-grid-lines i{height:1px;border-top:1px dashed #9cdfff1c}.chart-pro-bars{position:relative;z-index:1;display:flex;align-items:stretch;justify-content:space-around;width:100%;height:100%;gap:12px}.chart-pro-bars>div{flex:1;max-width:35px;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px}.chart-pro-bars>div i{height:var(--bar);width:100%;display:block;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#6ff2ff 0%,#0b9fd2 65%,#08649c 100%);box-shadow:0 0 16px #00cfff22;transform-origin:bottom;animation:barRise 1.1s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}.chart-pro-bars>div i:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#ffffff55,transparent);transform:translateX(-120%);animation:barShimmer 4s infinite}.chart-pro-bars>div small{color:#83a8c4;font-size:9px}.chart-legend{display:flex;justify-content:space-between;align-items:center;margin-top:4px;color:#8eb0ca;font-size:9px}.chart-legend span{display:flex;align-items:center;gap:7px}.chart-legend i{width:8px;height:8px;border-radius:3px;background:#39d9ff;box-shadow:0 0 10px #39d9ff}.chart-legend small{color:#6588a6}
+.route-badge{font-size:8px;color:#83f6ca;padding:6px 9px;border-radius:20px;background:#2cffad12;border:1px solid #4bffbb30}.route-visual-pro{height:145px;position:relative;margin-top:13px;display:flex;align-items:center;justify-content:center}.route-map-glow{position:absolute;width:70%;height:65%;border-radius:50%;background:#00bfff12;filter:blur(25px)}.route-track-pro{position:relative;width:82%;height:2px;background:linear-gradient(90deg,#31e5b3,#00bfff,#8b9cff);box-shadow:0 0 13px #00bfff66}.route-track-line:after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(90deg,transparent,#fff,transparent);animation:routeFlow 2.5s linear infinite}.route-point{position:absolute;top:50%;width:33px;height:33px;margin-top:-16px;display:grid;place-items:center;border-radius:50%;font-size:15px;color:#e8fbff;background:#123f5f;border:1px solid #65eaff;box-shadow:0 0 0 6px #00bfff13,0 0 20px #00cfff55}.route-point.start{left:0}.route-point.middle{left:50%;transform:translateX(-50%)}.route-point.end{right:0;border-color:#5effb8;box-shadow:0 0 0 6px #4dffb11a,0 0 20px #4dffb155}.route-packet{position:absolute;top:-9px;left:10%;font-size:13px;color:#fff;text-shadow:0 0 12px #00eaff;animation:packetTravel 5s ease-in-out infinite}.route-captions{display:flex;justify-content:space-between;position:absolute;bottom:3px;left:5%;right:5%;text-align:center}.route-captions span{display:grid;gap:4px}.route-captions b{font-size:9px;color:#d9efff}.route-captions small{font-size:8px;color:#739ab7}.route-status-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff12;padding-top:11px;color:#8eb3ce;font-size:9px}.route-status-row span{display:flex;align-items:center;gap:7px}.route-status-row b{color:#64eeb7;font-size:9px}
+.dashboard-feed{display:grid;margin-top:12px}.dashboard-feed>div{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}.dashboard-feed>div:last-child{border:0}.feed-icon{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;font-style:normal;font-size:14px}.feed-blue{color:#66dfff;background:#00bfff18}.feed-green{color:#63ffc0;background:#3dffb018}.feed-gold{color:#ffd27b;background:#ffbd4318}.feed-purple{color:#c8a9ff;background:#9a69ff18}.dashboard-feed>div>span{display:grid;gap:4px;min-width:0}.dashboard-feed b{font-size:9px;color:#dceefa}.dashboard-feed small{font-size:8px;color:#739ab7}.dashboard-feed time{margin-right:auto;white-space:nowrap;color:#6589a6;font-size:8px}.feed-count{font:800 10px Arial;color:#74ddff;padding:5px 8px;border-radius:8px;background:#00bfff17}
+.health-status{font-size:8px;color:#72f2be;padding:6px 9px;border-radius:20px;background:#2cffad12}.health-meter{display:flex;align-items:center;justify-content:space-around;gap:18px;padding:17px 0 5px}.health-ring{width:116px;height:116px;flex:0 0 116px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#4cebb4 0 99%,#ffffff17 99% 100%);position:relative;box-shadow:0 0 24px #3cffad1a;animation:ringGlow 3s infinite}.health-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0d2947;box-shadow:inset 0 0 20px #0008}.health-ring>div{z-index:1;display:grid;text-align:center;gap:3px}.health-ring b{font:900 21px Tahoma;color:#e7fff5}.health-ring small{font-size:8px;color:#79bda5}.health-details{flex:1;min-width:0}.health-details p{display:flex;justify-content:space-between;gap:8px;margin:11px 0;color:#83a8c4;font-size:9px}.health-details b{color:#7af2be;font-size:9px}
+.dashboard-pro-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid #ffffff17;color:#7299b8;font:700 8px Arial;letter-spacing:.6px}.dashboard-pro-footer>span:first-child{display:flex;align-items:center;gap:8px}.dashboard-pro-footer b{font:9px Tahoma;color:#b4d0e4}.dashboard-pro-note{margin-top:22px!important}
+@keyframes dashboardEntrance{from{opacity:0;transform:perspective(1500px) rotateX(5deg) translateY(35px) scale(.98)}to{opacity:1;transform:perspective(1500px) rotateX(1deg) translateY(0) scale(1)}}
+@keyframes dashOrbit{to{transform:rotate(360deg)}}@keyframes dashSheen{0%,60%{transform:translateX(-45%)}100%{transform:translateX(45%)}}
+@keyframes brandSpin{to{transform:rotate(360deg)}}@keyframes dashPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #51f5ae55,0 0 12px #51f5ae}50%{opacity:.55;box-shadow:0 0 0 7px #51f5ae00,0 0 18px #51f5ae}}
+@keyframes metricRise{from{opacity:0;transform:translateY(22px) rotateX(8deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}@keyframes sparkGrow{from{transform:scaleY(.1)}to{transform:scaleY(1)}}@keyframes progressFill{from{width:0}}@keyframes barRise{from{transform:scaleY(.05);opacity:.3}to{transform:scaleY(1);opacity:1}}@keyframes barShimmer{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}@keyframes routeFlow{to{transform:translateX(-100%)}}@keyframes packetTravel{0%{left:10%}50%{left:85%}100%{left:10%}}@keyframes ringGlow{50%{filter:drop-shadow(0 0 12px #42ffbd77)}}
+@media(max-width:850px){.dashboard-pro-shell{padding:18px}.dashboard-pro-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-pro-grid{grid-template-columns:1fr}.dashboard-pro-welcome{align-items:flex-start;flex-direction:column}.dashboard-pro-actions{width:100%}}
+@media(max-width:560px){.dashboard-pro-section{padding:65px 4% 75px!important}.dashboard-pro-shell{padding:14px;border-radius:22px}.dashboard-pro-topline{flex-wrap:wrap}.dashboard-system-state{order:3;width:100%;justify-content:center}.dashboard-clock{margin-right:auto}.dashboard-pro-welcome h3{font-size:18px}.dashboard-pro-actions a,.dashboard-pro-actions button{flex:1;text-align:center;padding:10px 7px}.dashboard-pro-metrics{gap:9px}.metric-pro{padding:12px;min-height:135px}.metric-pro>strong{font-size:21px}.dashboard-widget{padding:14px}.dashboard-pro-footer{flex-wrap:wrap}.dashboard-pro-footer b{width:100%}.health-meter{gap:10px}.health-ring{width:95px;height:95px;flex-basis:95px}}
+@media(prefers-reduced-motion:reduce){.dashboard-pro-section:before,.dashboard-pro-section:after,.dashboard-pro-shell,.brand-orbit,.metric-pro,.metric-spark i,.metric-progress span,.chart-pro-bars>div i,.chart-pro-bars>div i:after,.route-track-line:after,.route-packet,.health-ring,.dashboard-system-state i,.widget-live i{animation:none!important;transition:none!important}}
+
+
+.dashboard-pro-actions button.is-refreshing{transform:rotate(-2deg) scale(.96);filter:brightness(1.35)}
+.dashboard-pro-shell.dashboard-refreshing .dashboard-pro-topline:after{content:"";position:absolute;bottom:-1px;right:0;height:2px;width:35%;background:linear-gradient(90deg,transparent,#5ceaff,transparent);animation:refreshSweep .65s ease-out}
+@keyframes refreshSweep{from{right:0;opacity:0}30%{opacity:1}to{right:65%;opacity:0}}
+
+
+
+/* =========================================================
+   POST PRO ELITE — premium motion / glass / 3D experience
+   ========================================================= */
+:root{
+ --elite-cyan:#55e7ff;--elite-blue:#168cff;--elite-mint:#58ffc1;
+ --elite-gold:#ffd36a;--elite-ink:#04152c;--elite-glass:rgba(8,31,58,.72);
+ --elite-border:rgba(129,225,255,.2);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{overflow-x:hidden;background:#f4f8fc}
+::selection{background:#00bde8;color:#03172e}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:linear-gradient(180deg,#06172d,#0a2746);border-inline-start:1px solid #6deaff20}
+::-webkit-scrollbar-thumb{border:3px solid #06172d;border-radius:20px;background:linear-gradient(180deg,#67f0ff,#087fce 55%,#ffcf5c);box-shadow:0 0 15px #00cfff66}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fff0a4,#00dcff)}
+*{scrollbar-width:thin;scrollbar-color:#16a9df #06172d}
+.page-progress{height:4px!important;background:#ffffff12;box-shadow:0 0 15px #00bfff55}
+.page-progress span{background:linear-gradient(90deg,#55f4c4,#13cfff,#ffdc78)!important;box-shadow:0 0 15px #00dfff,0 0 28px #00aaff88}
+
+/* HERO — floating parcel scene */
+.hero{isolation:isolate;overflow:hidden;background:
+ radial-gradient(ellipse at 76% 45%,rgba(0,190,255,.2),transparent 38%),
+ radial-gradient(ellipse at 20% 90%,rgba(0,92,190,.26),transparent 42%),
+ linear-gradient(115deg,#03152e 0%,#062b52 52%,#04172f 100%)!important}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(rgba(105,216,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(105,216,255,.13) 1px,transparent 1px);
+ background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000 100%);
+ animation:heroGridDrift 24s linear infinite}
+.hero-content{position:relative;z-index:5;text-shadow:0 2px 20px #00152b55}
+.hero-label{box-shadow:0 0 24px #00dfff20,inset 0 0 18px #00dfff0c;animation:labelBreathe 4s ease-in-out infinite}
+.hero h1{letter-spacing:-1.2px;text-shadow:0 8px 30px #001329}
+.hero h1 span{background:linear-gradient(100deg,#fff0a3,#ffcf4d 45%,#fff4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-content p{max-width:610px}
+.hero .btn{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 12px 28px #00142c55}
+.hero .btn:before{content:"";position:absolute;inset:-80% auto -80% -40%;width:30%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffffaa,transparent);transition:left .65s;z-index:-1}
+.hero .btn:hover:before{left:130%}
+.hero .btn-primary{box-shadow:0 10px 30px #ffc83d38,0 0 0 1px #fff4a455 inset}
+.hero-highlights{position:relative;z-index:5}
+.hero-chip{border:1px solid #8beaff2a!important;background:linear-gradient(135deg,#ffffff18,#ffffff06)!important;backdrop-filter:blur(16px);box-shadow:0 12px 30px #00152d44,inset 0 1px 0 #ffffff22;transition:transform .35s,box-shadow .35s,border-color .35s}
+.hero-chip:hover{transform:translateY(-7px) rotateX(5deg);border-color:#6beaff88!important;box-shadow:0 18px 35px #00aaff2c,inset 0 1px 0 #ffffff44}
+
+/* Replace any remaining globe stage presentation with a logistics sculpture */
+.hero-logistics-stage{position:absolute!important;left:1.5%;top:0;width:49%;height:100%;z-index:2;display:block!important;perspective:1200px;transform-style:preserve-3d;pointer-events:none;overflow:visible}
+.logistics-aura{position:absolute;width:min(42vw,520px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,#00bfff32 0,#087bd52b 34%,#00dfff0c 57%,transparent 72%);filter:blur(18px);animation:auraBreath 6s ease-in-out infinite}
+.logistics-grid{position:absolute;left:4%;right:0;top:12%;bottom:4%;opacity:.18;transform:perspective(500px) rotateX(62deg) rotateZ(-12deg) scale(1.2);
+ background-image:linear-gradient(#60ddff55 1px,transparent 1px),linear-gradient(90deg,#60ddff55 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse,#000 15%,transparent 70%)}
+.logistics-orbit{position:absolute;left:50%;top:48%;border:1px solid #62e8ff4d;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);box-shadow:0 0 22px #00bfff18}
+.orbit-one{width:min(39vw,470px);height:min(18vw,210px);animation:orbitDrift 14s linear infinite}
+.orbit-two{width:min(44vw,540px);height:min(23vw,270px);transform:translate(-50%,-50%) rotate(58deg);border-style:dashed;opacity:.48;animation:orbitDrift 22s linear infinite reverse}
+.orbit-three{width:min(32vw,390px);height:min(14vw,170px);transform:translate(-50%,-50%) rotate(-64deg);border-color:#ffdb7b42;animation:orbitDrift 18s linear infinite}
+.parcel-platform{position:absolute;left:51%;top:70%;width:min(34vw,400px);height:min(12vw,140px);transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-8deg);transform-style:preserve-3d}
+.platform-ring{position:absolute;inset:0;border:2px solid #47eaff77;border-radius:50%;box-shadow:0 0 20px #00cfff55,inset 0 0 22px #00cfff22}
+.ring-one{animation:platformPulse 3.4s ease-in-out infinite}
+.ring-two{inset:13%;border-color:#ffd36a66;animation:platformPulse 3.4s ease-in-out -1.7s infinite}
+.platform-core{position:absolute;inset:28%;border-radius:50%;background:radial-gradient(ellipse,#4deeff33,transparent 70%);filter:blur(8px)}
+.platform-shadow{position:absolute;left:15%;right:15%;bottom:-13px;height:30px;border-radius:50%;background:#001326;filter:blur(15px)}
+.hero-parcel{position:absolute;left:51%;top:43%;width:clamp(125px,15vw,190px);height:clamp(115px,13vw,165px);transform-style:preserve-3d;filter:drop-shadow(0 28px 25px #00102188);animation:parcelHover 5.5s ease-in-out infinite}
+.parcel-front{position:absolute;left:0;bottom:0;width:70%;height:67%;background:linear-gradient(145deg,#d8a66d,#b9783f 62%,#8d542f);transform:skewY(-8deg);border:1px solid #ffe0ad88;box-shadow:inset 8px 8px 20px #fff3,inset -12px -10px 25px #59351d55}
+.parcel-top{position:absolute;left:0;top:0;width:70%;height:34%;background:linear-gradient(130deg,#f4c98e,#c88b51);transform:skewY(-8deg) rotate(-27deg);transform-origin:left bottom;clip-path:polygon(0 0,100% 0,100% 65%,0 100%);border:1px solid #ffe6bd88}
+.parcel-side{position:absolute;right:0;bottom:4%;width:30%;height:64%;background:linear-gradient(160deg,#a96c3d,#70401f);transform:skewY(25deg);transform-origin:left bottom;border:1px solid #f6c78a55}
+.parcel-tape{position:absolute;left:43%;top:-3%;width:18%;height:108%;background:linear-gradient(90deg,#ffe7a0,#fff4c8,#d6a24e);box-shadow:0 0 12px #ffe29b55}
+.parcel-stamp{position:absolute;left:9%;top:20%;font:900 clamp(10px,1vw,14px)/1.05 Arial;color:#15365a;background:linear-gradient(145deg,#f8e6bb,#d9b477);padding:7px 6px;border-radius:4px;box-shadow:0 3px 8px #5b321f55;transform:rotate(-5deg)}
+.parcel-barcode{position:absolute;right:8%;bottom:12%;display:flex;gap:2px;align-items:end;height:20px;padding:3px;background:#fff1d6;border-radius:2px}
+.parcel-barcode i{width:2px;height:100%;background:#3a2b1d}.parcel-barcode i:nth-child(2n){height:65%}.parcel-barcode i:nth-child(3n){height:82%}
+.parcel-glint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#fff8 43%,transparent 57%);transform:translateX(-140%);animation:parcelGlint 5s ease-in-out infinite}
+.parcel-main{z-index:4;transform:translate(-50%,-50%) rotate(-7deg) rotateY(-17deg);animation:parcelHover 5.5s ease-in-out infinite}
+.parcel-small{width:clamp(62px,7vw,90px);height:clamp(58px,6vw,78px);filter:drop-shadow(0 16px 15px #00102188);opacity:.96}
+.parcel-small .parcel-front{background:linear-gradient(145deg,#8ac8df,#377eaa 70%,#20547c);border-color:#a9f0ff88}
+.parcel-small .parcel-top{background:linear-gradient(130deg,#c5f1fa,#5baccb)}
+.parcel-small .parcel-side{background:linear-gradient(160deg,#2c719a,#164361)}
+.parcel-small .parcel-tape{background:linear-gradient(90deg,#d8fbff,#fff,#83dff3)}
+.parcel-left{left:20%;top:53%;z-index:3;animation:smallParcelLeft 6s ease-in-out infinite}
+.parcel-right{left:76%;top:27%;z-index:3;animation:smallParcelRight 6.7s ease-in-out infinite}
+.route-arc{position:absolute;left:51%;top:46%;width:clamp(210px,27vw,340px);height:clamp(120px,15vw,190px);border:1px dashed #63eaff7a;border-bottom-color:transparent;border-left-color:transparent;border-radius:50%;transform:translate(-50%,-50%) rotate(-28deg);z-index:1}
+.route-arc i{position:absolute;left:16%;top:10%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #00dfff22,0 0 20px #00eaff;animation:routeDot 4s linear infinite}
+.route-arc-two{width:clamp(260px,33vw,420px);height:clamp(160px,20vw,250px);transform:translate(-50%,-50%) rotate(34deg);border-color:#ffdc7b66;border-bottom-color:transparent;border-left-color:transparent}
+.route-arc-two i{background:#ffe7a0;box-shadow:0 0 18px #ffd36a;animation-delay:-1.3s}
+.route-arc-three{width:clamp(180px,22vw,280px);height:clamp(100px,12vw,155px);transform:translate(-50%,-50%) rotate(80deg);opacity:.55}
+.route-arc-three i{animation-delay:-2.4s}
+.logistics-float-card{position:absolute;z-index:7;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid #8cecff45;border-radius:15px;background:linear-gradient(135deg,#0c3a60c9,#061a35bd);backdrop-filter:blur(16px) saturate(145%);box-shadow:0 14px 32px #00142d66,inset 0 1px 0 #ffffff24;color:#e9faff;animation:floatCard 5s ease-in-out infinite}
+.logistics-float-card span:nth-child(2){display:grid;gap:4px}.logistics-float-card b{font-size:11px}.logistics-float-card small{font:700 7px Arial;letter-spacing:1px;color:#72dff7}
+.float-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#00cfff20;color:#70edff;font-size:20px;box-shadow:inset 0 0 14px #00dfff22}
+.float-live,.float-signal{width:7px;height:7px;border-radius:50%;background:#5cffb5;box-shadow:0 0 13px #5cffb5;animation:liveBlink 1.5s infinite}
+.float-card-one{right:1%;top:18%}.float-card-two{left:2%;bottom:24%;animation-delay:-1.8s}.float-card-three{right:5%;bottom:12%;animation-delay:-3s}
+.logistics-caption{position:absolute;left:24%;bottom:3%;display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #6ceaff30;border-radius:13px;background:#041a34b8;backdrop-filter:blur(12px);box-shadow:0 10px 26px #00152d55}
+.logistics-caption b,.logistics-caption small{display:block}.logistics-caption b{font:800 9px Arial;letter-spacing:1.2px;color:#75eaff}.logistics-caption small{margin-top:4px;font-size:9px;color:#c1ddeb}
+.caption-pulse{width:8px;height:8px;border-radius:50%;background:#4dffb1;box-shadow:0 0 0 5px #4dffb122,0 0 15px #4dffb1;animation:liveBlink 1.5s infinite}
+.hero-spark{position:absolute;color:#7ceeff;font-size:28px;text-shadow:0 0 18px #00dfff;animation:sparkFloat 3s ease-in-out infinite}
+.spark-one{top:21%;left:27%}.spark-two{top:60%;right:10%;animation-delay:-1s}.spark-three{top:9%;right:34%;font-size:42px;animation-delay:-2s}
+
+/* Tracking card as a floating glass panel */
+.quick-track{border:1px solid #ffffff!important;background:linear-gradient(145deg,#ffffffed,#f3faffdf)!important;box-shadow:0 28px 70px #062d5422,0 5px 18px #00aaff0c,inset 0 1px 0 #fff!important;transform:translateY(0);transition:transform .35s,box-shadow .35s}
+.quick-track:hover{transform:translateY(-5px);box-shadow:0 35px 80px #062d5430,0 0 0 1px #67dfff55!important}
+.track-heading .icon{filter:drop-shadow(0 5px 8px #00aaff33)}
+
+/* Dashboard: deep glass command surface */
+.control-center-section.dashboard-pro-section{position:relative;isolation:isolate;overflow:hidden;padding:92px 5% 110px!important;
+ background:radial-gradient(ellipse at 50% 15%,#0c4772 0,transparent 42%),radial-gradient(ellipse at 8% 80%,#07507b66,transparent 38%),linear-gradient(145deg,#031326 0%,#061f3d 48%,#041329 100%)!important}
+.dashboard-pro-section:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background-image:linear-gradient(#5cdfff20 1px,transparent 1px),linear-gradient(90deg,#5cdfff20 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 78%);animation:heroGridDrift 30s linear infinite}
+.dashboard-pro-section:after{content:"";position:absolute;z-index:-1;width:55vw;height:55vw;max-width:780px;max-height:780px;left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid #4deaff16;border-radius:50%;box-shadow:0 0 0 45px #4deaff08,0 0 0 90px #4deaff05,0 0 100px #00bfff12;animation:dashBackdropPulse 9s ease-in-out infinite}
+.dashboard-pro-heading h2{color:#f0faff!important;text-shadow:0 8px 28px #0008}
+.dashboard-pro-heading p{color:#9bbbd2!important}
+.dashboard-pro-heading .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid #56dfff3b;border-radius:30px;background:#00cfff12;color:#76eaff;box-shadow:0 0 22px #00cfff12,inset 0 1px 0 #ffffff16}
+.eyebrow-pulse{width:7px;height:7px;border-radius:50%;background:#55ffbd;box-shadow:0 0 12px #55ffbd;animation:liveBlink 1.5s infinite}
+.dashboard-pro-heading .eyebrow b{font:800 8px Arial;letter-spacing:1px;color:#ffda80;padding-right:9px;border-right:1px solid #ffffff30}
+.dashboard-pro-shell{position:relative;isolation:isolate;max-width:1380px;margin:auto!important;padding:30px!important;border:1px solid #73dfff35!important;border-radius:30px!important;
+ background:linear-gradient(145deg,rgba(12,43,72,.88),rgba(3,18,37,.9))!important;backdrop-filter:blur(26px) saturate(145%)!important;
+ box-shadow:0 40px 100px #0008,0 0 0 1px #ffffff0b inset,0 0 55px #00bfff13!important;animation:dashboardEntrance 1.1s cubic-bezier(.2,.8,.2,1) both}
+.dashboard-pro-shell:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,#8df1ff88,transparent 22%,#ffffff08 48%,#ffdc6b55 76%,#38dfff77);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.dashboard-pro-shell:after{content:"";position:absolute;inset:-30% auto -30% -45%;width:35%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,#b9f5ff0b,transparent);pointer-events:none;animation:dashShellSheen 12s ease-in-out infinite}
+.dashboard-pro-topline{border-bottom-color:#ffffff1b!important}
+.dash-brand-pro b{color:#f4fbff!important;text-shadow:0 0 18px #00cfff44}
+.dash-brand-pro small{color:#7faec9!important}
+.dashboard-system-state{border-color:#50f5b533!important;background:#40ffb00b!important}
+.dashboard-clock{background:#ffffff08!important;border:1px solid #ffffff12;border-radius:13px;padding:8px 12px}
+.dashboard-clock b{color:#8deeff!important;text-shadow:0 0 14px #00cfff55}
+.dashboard-pro-welcome{padding:22px!important;border:1px solid #75dfff20;border-radius:20px;background:linear-gradient(110deg,#0b416233,#ffffff04);box-shadow:inset 0 1px 0 #ffffff12}
+.dashboard-pro-welcome h3{color:#f4fbff!important;text-shadow:0 5px 20px #0005}
+.dashboard-pro-welcome p{color:#9bbbd2!important}
+.dashboard-pro-actions a,.dashboard-pro-actions button{border-radius:12px!important;box-shadow:0 8px 20px #00162b55;transition:transform .3s,box-shadow .3s,filter .3s}
+.dashboard-pro-actions a:hover,.dashboard-pro-actions button:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 14px 28px #00bfff2c;filter:brightness(1.12)}
+.metric-pro{position:relative;overflow:hidden;border:1px solid #7de6ff24!important;border-radius:19px!important;background:linear-gradient(145deg,#123b5dcc,#08223fe8)!important;box-shadow:0 18px 35px #0003,inset 0 1px 0 #ffffff1c!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s!important}
+.metric-pro:after{content:"";position:absolute;inset:-80% auto -80% -60%;width:42%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff17,transparent);transition:left .8s;pointer-events:none}
+.metric-pro:hover{transform:translateY(-8px) rotateX(3deg) scale(1.015)!important;border-color:#6deaff77!important;box-shadow:0 25px 45px #0005,0 0 28px #00cfff1c!important}
+.metric-pro:hover:after{left:130%}
+.metric-pro-head span,.metric-pro-foot small,.metric-progress-label{color:#9dbbd0!important}
+.metric-pro>strong{color:#f4fbff!important;text-shadow:0 0 22px #4adfff25}
+.dashboard-widget{border:1px solid #79dfff24!important;border-radius:20px!important;background:linear-gradient(145deg,#0d3151d9,#071c34e8)!important;box-shadow:0 18px 38px #0003,inset 0 1px 0 #ffffff12!important;transition:transform .35s,border-color .35s,box-shadow .35s!important}
+.dashboard-widget:hover{transform:translateY(-5px);border-color:#6deaff66!important;box-shadow:0 24px 46px #0005,0 0 25px #00bfff12!important}
+.widget-heading h4,.activity-summary b{color:#edfaff!important}
+.widget-heading>div>small{color:#61d9f6!important}
+.activity-summary span,.chart-legend,.route-captions small{color:#86a9c2!important}
+.dashboard-chart-pro{border-radius:13px;background:linear-gradient(180deg,#ffffff04,#00bfff08);padding:10px}
+.route-visual-pro{border-radius:16px;background:radial-gradient(ellipse,#00bfff16,transparent 70%)}
+.route-point{backdrop-filter:blur(10px)}
+.dashboard-feed>div{border-bottom-color:#ffffff14!important}
+.dashboard-feed b{color:#e7f8ff!important}
+.dashboard-feed small,.dashboard-feed time{color:#84a7c0!important}
+.health-ring:before{background:#0b2945!important}
+.dashboard-pro-footer{border-top-color:#ffffff1b!important}
+.dashboard-pro-note{color:#829eb5!important}
+
+/* Command dock — compact glass navigation with clear hover feedback */
+.quick-dock{width:104px!important;padding:13px 10px!important;gap:8px!important;border:1px solid #74e8ff55!important;border-radius:23px!important;
+ background:linear-gradient(155deg,rgba(7,39,70,.94),rgba(2,13,30,.96))!important;backdrop-filter:blur(24px) saturate(160%)!important;
+ box-shadow:0 25px 65px #00122599,0 0 28px #00cfff25,inset 0 1px 0 #ffffff24!important}
+.quick-dock:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff0b;border-radius:18px;pointer-events:none}
+.quick-dock .dock-heading{min-height:70px!important;border-bottom:1px solid #7deaff2c!important}
+.quick-dock .dock-heading b{font-size:9px!important;color:#f1fbff!important}
+.quick-dock .dock-heading:after{color:#66e8ff!important;letter-spacing:1.5px}
+.quick-dock>a{min-height:55px!important;border:1px solid #ffffff12!important;border-radius:14px!important;background:linear-gradient(145deg,#ffffff12,#ffffff04)!important;box-shadow:inset 0 1px 0 #ffffff16,0 5px 13px #0003!important}
+.quick-dock>a span{color:#79eaff!important;text-shadow:0 0 14px #00cfff88}
+.quick-dock>a small{color:#d5eaf6!important;font-size:8px!important}
+.quick-dock>a:hover,.quick-dock>a:focus-visible{border-color:#7ceeffaa!important;background:linear-gradient(145deg,#0b84bb88,#00dfff22)!important;box-shadow:0 12px 28px #00bfff35,inset 0 1px 0 #ffffff3b!important;transform:translateY(-5px) scale(1.045)!important}
+.dock-toggle{border:1px solid #a1f0ff!important;background:linear-gradient(145deg,#19bce8,#07518e)!important;box-shadow:0 12px 30px #00172f99,0 0 22px #00cfff66!important;transition:transform .3s,filter .3s!important}
+.dock-toggle:hover{transform:translateY(-50%) scale(1.08)!important;filter:brightness(1.18)}
+.quick-dock.is-collapsed{filter:blur(3px);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s!important}
+
+/* Smooth depth and interaction on all content cards */
+.feature-card,.tool-card,.why-card,.process-card,.info-strip-item,.service-card,.faq-item{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.feature-card:hover,.tool-card:hover,.why-card:hover,.process-card:hover,.service-card:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 24px 45px #06345a22}
+button,a,input,.faq-question{ -webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #64eaff!important;outline-offset:4px!important;box-shadow:0 0 0 5px #00cfff20}
+@keyframes heroGridDrift{to{background-position:54px 54px}}
+@keyframes labelBreathe{50%{box-shadow:0 0 32px #00dfff38,inset 0 0 18px #00dfff18}}
+@keyframes auraBreath{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes orbitDrift{to{rotate:360deg}}
+@keyframes parcelHover{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -17px;rotate:2deg}}
+@keyframes smallParcelLeft{0%,100%{transform:translateY(0) rotate(-13deg)}50%{transform:translateY(-18px) rotate(-7deg)}}
+@keyframes smallParcelRight{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(16px) rotate(5deg)}}
+@keyframes parcelGlint{0%,65%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+@keyframes platformPulse{0%,100%{opacity:.45;scale:.94}50%{opacity:1;scale:1.05}}
+@keyframes routeDot{0%{transform:translate(0,0)}50%{transform:translate(240px,30px)}100%{transform:translate(0,0)}}
+@keyframes floatCard{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -10px;rotate:-1deg}}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:0 0 4px currentColor}}
+@keyframes sparkFloat{0%,100%{transform:translateY(0) scale(.9);opacity:.6}50%{transform:translateY(-13px) scale(1.15);opacity:1}}
+@keyframes dashBackdropPulse{0%,100%{opacity:.45;scale:.96}50%{opacity:1;scale:1.04}}
+@keyframes dashShellSheen{0%,72%{left:-45%}100%{left:120%}}
+@media(max-width:900px){
+ .hero-logistics-stage{left:-2%!important;width:50%!important;opacity:.9}
+ .logistics-float-card{padding:8px 10px}.logistics-float-card b{font-size:9px}
+ .float-card-one{right:-1%}.float-card-two{left:-2%}
+}
+@media(max-width:700px){
+ .hero{min-height:780px!important}
+ .hero-content{padding-bottom:320px!important}
+ .hero-logistics-stage{width:100%!important;height:350px!important;top:auto!important;bottom:0!important;left:0!important;opacity:.9}
+ .hero-logistics-stage .hero-parcel{top:39%;left:51%}
+ .hero-logistics-stage .parcel-platform{top:70%;width:78vw;height:25vw}
+ .hero-logistics-stage .orbit-one{width:78vw;height:38vw}.hero-logistics-stage .orbit-two{width:88vw;height:48vw}
+ .hero-logistics-stage .logistics-caption{left:50%;bottom:1%;transform:translateX(-50%);white-space:nowrap}
+ .hero-logistics-stage .float-card-one{right:2%;top:4%}.hero-logistics-stage .float-card-two{left:1%;bottom:24%}
+ .hero-logistics-stage .float-card-three{right:2%;bottom:13%}
+ .hero-logistics-stage .parcel-left{left:17%;top:50%}.hero-logistics-stage .parcel-right{left:77%;top:25%}
+ .dashboard-pro-section{padding:65px 4% 75px!important}
+ .dashboard-pro-shell{padding:16px!important;border-radius:22px!important}
+ .quick-dock{width:auto!important}
+}
+@media(max-width:420px){
+ .hero-logistics-stage{height:315px!important}
+ .logistics-float-card{padding:7px 8px;gap:6px}
+ .logistics-float-card b{font-size:8px}
+ .logistics-float-card small{font-size:6px}
+ .logistics-float-card .float-icon{width:24px;height:24px}
+ .logistics-caption{padding:8px 10px}
+ .logistics-caption b{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero:after,.hero-label,.logistics-aura,.logistics-orbit,.platform-ring,.hero-parcel,.parcel-glint,.route-arc i,.logistics-float-card,.caption-pulse,.hero-spark,.dashboard-pro-section:before,.dashboard-pro-section:after,.dashboard-pro-shell,.dashboard-pro-shell:after,.metric-pro,.dashboard-widget,.quick-dock,.quick-dock>a{animation:none!important;transition:none!important}
+}
+
+
+
+/* ======================================================
+   POST PRO SIGNATURE 2.0 — cinematic logistics hero
+   ====================================================== */
+.hero{background:
+ radial-gradient(ellipse at 74% 48%,rgba(0,211,255,.2),transparent 34%),
+ radial-gradient(ellipse at 56% 12%,rgba(57,106,255,.18),transparent 32%),
+ radial-gradient(ellipse at 4% 88%,rgba(0,255,193,.11),transparent 35%),
+ linear-gradient(116deg,#020e22 0%,#06294a 48%,#03152d 100%)!important}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(circle at 68% 45%,transparent 0 18%,#061a32 62%),linear-gradient(90deg,#03152d 0%,transparent 60%);
+ opacity:.42}
+.hero:after{opacity:.17;background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 100%)}
+.hero-content{z-index:8}
+.hero-logistics-stage.signature-scene{left:0!important;top:0!important;width:54%!important;height:100%!important;overflow:visible;perspective:1400px;transform-style:preserve-3d;isolation:isolate}
+.scene-backdrop-glow{position:absolute;left:50%;top:48%;width:min(48vw,610px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,#0bbefb30 0,#0877d328 35%,#4b66ff12 55%,transparent 72%);filter:blur(23px);animation:signatureGlow 7s ease-in-out infinite}
+.scene-starfield{position:absolute;inset:5% 0 12%;opacity:.65;background-image:radial-gradient(2px 2px at 15% 25%,#b9f5ff 45%,transparent 55%),radial-gradient(1.5px 1.5px at 75% 16%,#fff 45%,transparent 55%),radial-gradient(2px 2px at 84% 72%,#65dfff 45%,transparent 55%),radial-gradient(1px 1px at 31% 80%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 54% 9%,#fff 45%,transparent 55%);background-size:270px 210px;animation:starDrift 28s linear infinite}
+.scene-grid-floor{position:absolute;left:-8%;right:-8%;bottom:1%;height:43%;transform:perspective(430px) rotateX(65deg);transform-origin:center bottom;
+ background-image:linear-gradient(#4edfff30 1px,transparent 1px),linear-gradient(90deg,#4edfff30 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(transparent,#000 35%,transparent 100%);opacity:.45}
+.holo-map{position:absolute;left:50%;top:43%;width:min(43vw,520px);height:min(31vw,360px);transform:translate(-50%,-50%) rotateX(13deg) rotateZ(-8deg);transform-style:preserve-3d;opacity:.8;filter:drop-shadow(0 0 20px #00bfff22)}
+.map-contour{position:absolute;inset:8%;border:1px solid #5deaff30;border-radius:47% 53% 62% 38%/43% 40% 60% 57%;transform:rotate(22deg);box-shadow:0 0 25px #00cfff10,inset 0 0 25px #00cfff0b}
+.contour-b{inset:19% 2%;transform:rotate(-31deg);border-color:#ffdb7830;border-radius:54% 46% 37% 63%/52% 58% 42% 48%}
+.contour-c{inset:25% 17%;transform:rotate(62deg);border-style:dashed;opacity:.7}
+.map-route{position:absolute;height:2px;transform-origin:left center;background:linear-gradient(90deg,transparent,#57eaff,#ffe18b,transparent);box-shadow:0 0 12px #00cfff77;opacity:.9}
+.map-route:after{content:"";position:absolute;inset:-4px 0;background:linear-gradient(90deg,transparent,#8cf5ff88,transparent);filter:blur(4px)}
+.map-route i,.map-route b{position:absolute;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);background:#eaffff;box-shadow:0 0 0 5px #00dfff25,0 0 18px #5beeff}
+.map-route i{left:0;animation:mapSignal 3.5s linear infinite}.map-route b{right:0;background:#ffdf8a;box-shadow:0 0 0 5px #ffdc7825,0 0 18px #ffda75}
+.route-a{left:22%;top:39%;width:56%;transform:rotate(-19deg)}.route-b{left:26%;top:69%;width:48%;transform:rotate(-40deg);animation:routeOpacity 4s infinite}.route-c{left:43%;top:24%;width:37%;transform:rotate(57deg);opacity:.6}
+.map-node{position:absolute;display:grid;justify-items:center;gap:5px;color:#bdefff;font-size:9px;text-shadow:0 0 10px #00dfff}
+.map-node i{width:9px;height:9px;border-radius:50%;background:#70f2ff;border:2px solid #fff;box-shadow:0 0 0 5px #00dfff24,0 0 18px #00dfff;animation:nodePing 2.4s infinite}
+.node-a{left:19%;top:34%}.node-b{left:65%;top:68%}.node-c{left:44%;top:19%}.node-d{left:79%;top:42%}
+.scan-gate{position:absolute;left:51%;top:47%;width:clamp(180px,22vw,275px);height:clamp(180px,22vw,275px);transform:translate(-50%,-50%) rotateY(-13deg) rotateX(4deg);transform-style:preserve-3d;z-index:3;filter:drop-shadow(0 22px 30px #00172c88)}
+.gate-rail{position:absolute;top:9%;bottom:7%;width:11px;border:1px solid #a3f4ff9c;border-radius:8px;background:linear-gradient(90deg,#0c4267,#58eaff,#0b4771);box-shadow:0 0 18px #00cfff88,inset 0 0 8px #fff8}
+.rail-left{left:13%;transform:rotateY(17deg)}.rail-right{right:13%;transform:rotateY(-17deg)}
+.gate-top,.gate-bottom{position:absolute;left:12%;right:12%;height:11px;border:1px solid #b6f8ff;background:linear-gradient(90deg,#0b436a,#7af1ff,#0a4771);border-radius:9px;box-shadow:0 0 22px #00dfff99}
+.gate-top{top:7%}.gate-bottom{bottom:6%;opacity:.55}
+.gate-scanline{position:absolute;left:18%;right:18%;top:14%;height:3px;background:#b7fbff;box-shadow:0 0 9px #fff,0 0 25px #00eaff;animation:gateScan 3.2s ease-in-out infinite}
+.gate-corner{position:absolute;width:26px;height:26px;border-color:#ffe39a;border-style:solid;filter:drop-shadow(0 0 8px #ffd66c)}
+.corner-tl{left:18%;top:16%;border-width:2px 0 0 2px}.corner-tr{right:18%;top:16%;border-width:2px 2px 0 0}.corner-bl{left:18%;bottom:16%;border-width:0 0 2px 2px}.corner-br{right:18%;bottom:16%;border-width:0 2px 2px 0}
+.gate-core{position:absolute;inset:25%;border:1px solid #8cefff42;border-radius:50%;background:radial-gradient(circle,#28dfff1c,transparent 70%);box-shadow:inset 0 0 28px #00cfff18;animation:corePulse 4s infinite}
+.gate-label{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;border:1px solid #6deaff55;border-radius:30px;background:#062541d9;color:#a6f4ff;font:800 8px Arial;letter-spacing:2px;backdrop-filter:blur(10px);box-shadow:0 8px 22px #00152d88}
+.gate-label i{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:#59ffbd;box-shadow:0 0 9px #59ffbd}
+.signature-platform{position:absolute;left:51%;top:74%;width:min(33vw,410px);height:100px;transform:translate(-50%,-50%) rotateX(66deg);transform-style:preserve-3d;z-index:2}
+.platform-disc{position:absolute;inset:0;border-radius:50%;border:2px solid #65eaff80;box-shadow:0 0 22px #00dfff55,inset 0 0 28px #00dfff2b}
+.disc-back{inset:-15%;border-style:dashed;opacity:.4;animation:discRotate 26s linear infinite}
+.disc-mid{inset:10%;border-color:#ffdc7a88;animation:discPulse 3.5s infinite}
+.disc-front{inset:27%;background:radial-gradient(ellipse,#54eaff35,transparent 70%);filter:blur(5px)}
+.platform-light{position:absolute;left:20%;right:20%;bottom:-17px;height:25px;border-radius:50%;background:#00cfff33;filter:blur(18px)}
+.signature-parcel{position:absolute;left:51%;top:48%;width:clamp(120px,14vw,170px);height:clamp(112px,13vw,155px);z-index:5;transform-style:preserve-3d;filter:drop-shadow(0 26px 22px #00142699);animation:signatureParcelFloat 5.8s ease-in-out infinite}
+.parcel-body{position:absolute;left:7%;right:12%;top:25%;bottom:7%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffe0ad;background:linear-gradient(135deg,#f4c98b,#bd804b 58%,#8e572f);clip-path:polygon(0 0,78% 0,100% 14%,100% 100%,0 100%);box-shadow:inset 10px 10px 20px #fff5,inset -13px -12px 20px #5d371f66;color:#163b5c;text-shadow:0 1px #fff8;transform:translateZ(14px) rotate(-4deg)}
+.parcel-body b{font:900 13px Arial;letter-spacing:2px}.parcel-body strong{font:900 21px Arial;letter-spacing:3px;color:#0d3151}
+.parcel-body i{width:48%;height:3px;margin-top:7px;background:repeating-linear-gradient(90deg,#173650 0 2px,transparent 2px 4px)}
+.parcel-body em{position:absolute;right:9%;bottom:12%;width:24px;height:15px;border:1px solid #17365066;background:repeating-linear-gradient(90deg,#173650 0 1px,transparent 1px 3px)}
+.parcel-lid{position:absolute;left:7%;right:12%;top:9%;height:28%;background:linear-gradient(140deg,#ffe2ad,#c48a51);clip-path:polygon(0 28%,78% 0,100% 35%,20% 100%);border:1px solid #fff0ce;transform:rotate(-3deg) translateZ(25px)}
+.parcel-face{position:absolute;right:0;top:34%;bottom:8%;width:18%;background:linear-gradient(160deg,#9a6036,#59391f);clip-path:polygon(0 0,100% 14%,100% 100%,0 100%);transform:skewY(18deg)}
+.parcel-ribbon{position:absolute;top:20%;left:42%;width:12%;height:68%;background:linear-gradient(90deg,#f8e4a7,#fff6d7,#c89b52);z-index:6;transform:rotate(-4deg);box-shadow:0 0 10px #ffe8aa55}
+.parcel-shine{position:absolute;inset:15% 12% 8% 7%;z-index:7;background:linear-gradient(115deg,transparent 30%,#fff9 48%,transparent 62%);transform:translateX(-140%);animation:parcelShimmer 5s ease-in-out infinite}
+.parcel-hero{margin-top:0;transform:translate(-50%,-55%) rotate(-5deg) rotateY(-13deg)}
+.parcel-mini{width:70px;height:65px;z-index:4;opacity:.95}
+.parcel-mini .parcel-body{background:linear-gradient(135deg,#a5e8f2,#3989b2 70%,#205576);color:#0c3654}
+.parcel-mini .parcel-body b{font-size:10px}.parcel-mini .parcel-body strong{font-size:12px}
+.parcel-mini .parcel-lid{background:linear-gradient(135deg,#d5fbff,#58b6d2)}
+.mini-one{left:24%;top:61%;animation:miniFloatOne 6s infinite}.mini-two{left:78%;top:29%;animation:miniFloatTwo 6.8s infinite}
+.holo-panel{position:absolute;z-index:7;display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #79eaff55;border-radius:14px;background:linear-gradient(135deg,#0c3b60dd,#041a35e8);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 16px 34px #00152d88,inset 0 1px 0 #ffffff28;color:#effaff;animation:holoFloat 5s ease-in-out infinite}
+.holo-panel>div{display:grid;gap:5px}.holo-panel small{font:800 7px Arial;letter-spacing:1.4px;color:#73eaff}.holo-panel b{font-size:10px;white-space:nowrap}
+.panel-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#00dfff1c;color:#8af2ff;font-size:21px;box-shadow:inset 0 0 13px #00cfff22}
+.panel-status{right:0;top:15%}.panel-route{left:0;top:64%;animation-delay:-1.5s}.panel-delivery{right:1%;bottom:13%;animation-delay:-2.7s}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#5cffb3;box-shadow:0 0 13px #5cffb3;animation:liveBlink 1.5s infinite}
+.delivery-check{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#4cffb322;border:1px solid #60ffc088;color:#6dffc1;font-weight:900;box-shadow:0 0 16px #4cffb322}
+.route-bars{display:flex;align-items:end;gap:3px;height:17px;margin-right:3px}.route-bars i{width:3px;border-radius:5px;background:#6beaff;box-shadow:0 0 7px #00dfff}.route-bars i:nth-child(1){height:35%}.route-bars i:nth-child(2){height:65%}.route-bars i:nth-child(3){height:48%}.route-bars i:nth-child(4){height:100%}
+.scene-orbit{position:absolute;left:51%;top:49%;width:min(42vw,510px);height:min(20vw,245px);border:1px solid #65eaff32;border-radius:50%;transform:translate(-50%,-50%) rotate(-27deg);z-index:1;animation:discRotate 34s linear infinite}
+.orbit-beta{width:min(47vw,570px);height:min(26vw,310px);transform:translate(-50%,-50%) rotate(57deg);border-style:dashed;border-color:#ffdc7830;animation-duration:48s;animation-direction:reverse}
+.scene-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#d9fbff;box-shadow:0 0 12px #00dfff,0 0 24px #00dfff;animation:particleRise 5s ease-in-out infinite}
+.particle-a{left:17%;top:24%}.particle-b{right:17%;top:38%;animation-delay:-1.2s}.particle-c{left:32%;bottom:18%;animation-delay:-2.4s}.particle-d{right:31%;bottom:25%;animation-delay:-3.5s}
+.scene-bottom-label{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;padding:10px 15px;border:1px solid #70eaff3b;border-radius:14px;background:#041b35cc;backdrop-filter:blur(16px);box-shadow:0 12px 30px #00152d88}
+.scene-bottom-label b,.scene-bottom-label small{display:block}.scene-bottom-label b{font:900 8px Arial;letter-spacing:1.5px;color:#91efff}.scene-bottom-label small{margin-top:4px;color:#b1ccdc;font-size:9px}
+.label-live{width:8px;height:8px;border-radius:50%;background:#5cffb6;box-shadow:0 0 0 5px #5cffb622,0 0 13px #5cffb6;animation:liveBlink 1.5s infinite}
+.label-version{padding:5px 7px;border-radius:7px;background:#ffd56b18;color:#ffdf8e;font:900 7px Arial;letter-spacing:1px;border:1px solid #ffdc7840}
+@keyframes signatureGlow{0%,100%{opacity:.62;scale:.94}50%{opacity:1;scale:1.08}}
+@keyframes starDrift{to{background-position:270px 210px}}
+@keyframes mapSignal{0%{left:0;opacity:.2}15%,80%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes routeOpacity{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes nodePing{0%,100%{box-shadow:0 0 0 4px #00dfff1a,0 0 12px #00dfff}50%{box-shadow:0 0 0 9px #00dfff08,0 0 22px #00dfff}}
+@keyframes gateScan{0%,100%{top:14%;opacity:.2}50%{top:80%;opacity:1}}
+@keyframes corePulse{0%,100%{scale:.88;opacity:.4}50%{scale:1.12;opacity:1}}
+@keyframes discRotate{to{rotate:360deg}}
+@keyframes discPulse{0%,100%{scale:.94;opacity:.5}50%{scale:1.06;opacity:1}}
+@keyframes signatureParcelFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -16px;rotate:2deg}}
+@keyframes parcelShimmer{0%,65%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+@keyframes miniFloatOne{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -16px;rotate:-3deg}}
+@keyframes miniFloatTwo{0%,100%{translate:0 0;rotate:8deg}50%{translate:0 13px;rotate:3deg}}
+@keyframes holoFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1deg}}
+@keyframes particleRise{0%,100%{translate:0 0;opacity:.25}50%{translate:0 -22px;opacity:1}}
+/* Access dock: premium command rail */
+.quick-dock{width:116px!important;padding:12px 10px!important;gap:7px!important;border:1px solid #72eaff66!important;border-radius:24px!important;
+ background:linear-gradient(155deg,rgba(7,36,67,.97),rgba(2,13,29,.98))!important;backdrop-filter:blur(28px) saturate(180%)!important;
+ box-shadow:0 28px 75px #001329aa,0 0 0 1px #ffffff12 inset,0 0 35px #00cfff27!important}
+.quick-dock:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(145deg,#a8f4ff99,transparent 24%,#ffffff08 48%,#ffd87877 76%,#35dfff88);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.quick-dock:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff10;border-radius:18px;pointer-events:none}
+.dock-heading{position:relative;z-index:1;display:flex!important;align-items:center!important;gap:7px!important;min-height:62px!important;padding:5px 3px 10px!important;border-bottom:1px solid #7deaff30!important}
+.dock-heading-copy{display:grid;gap:4px;min-width:0}
+.dock-heading-copy b{font-size:10px!important;color:#f3fbff!important;white-space:nowrap}
+.dock-heading-copy small{font:800 6px Arial;letter-spacing:1.1px;color:#67ddf5}
+.dock-heading em{margin-right:auto!important;font-style:normal!important;font-size:9px!important;color:#ffdf91!important;border:1px solid #ffda7744;border-radius:7px;padding:3px 5px;background:#ffd56b12}
+.dock-live{width:8px!important;height:8px!important;flex:0 0 8px;border-radius:50%;background:#5dffb8!important;box-shadow:0 0 0 5px #5dffb81a,0 0 14px #5dffb8;animation:liveBlink 1.5s infinite}
+.dock-statusline{position:relative;z-index:1;display:flex;align-items:center;gap:5px;padding:7px 4px 8px;color:#a6c9dc;font-size:7px;white-space:nowrap;border-bottom:1px solid #ffffff12}
+.dock-statusline>span{width:5px;height:5px;border-radius:50%;background:#5cffb5;box-shadow:0 0 8px #5cffb5}
+.dock-statusline b{margin-right:auto;color:#65f0bc;font:900 7px Arial;letter-spacing:1px}
+.quick-dock>a{position:relative;z-index:1;min-height:54px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;border:1px solid #ffffff13!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04)!important;box-shadow:inset 0 1px 0 #ffffff18,0 6px 15px #0004!important;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s!important}
+.quick-dock>a:before{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(110deg,transparent,#5ceaff22,transparent);transform:translateX(-110%);transition:transform .6s,opacity .3s}
+.quick-dock>a:after{content:"";position:absolute;right:0;top:20%;bottom:20%;width:2px;border-radius:3px;background:linear-gradient(transparent,#66eaff,transparent);opacity:0;transition:opacity .25s}
+.quick-dock>a span{position:relative;z-index:1;display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#00cfff18;color:#83efff!important;font-size:19px!important;text-shadow:0 0 13px #00dfff;box-shadow:inset 0 0 12px #00dfff1c;transition:transform .3s,background .3s}
+.quick-dock>a small{position:relative;z-index:1;color:#d8edf7!important;font-size:8px!important;white-space:nowrap}
+.quick-dock>a:hover,.quick-dock>a:focus-visible{transform:translateY(-4px) scale(1.055)!important;border-color:#8cf1ff99!important;background:linear-gradient(145deg,#087caeaa,#00dfff24)!important;box-shadow:0 12px 28px #00bfff3c,inset 0 1px 0 #ffffff44!important}
+.quick-dock>a:hover:before{opacity:1;transform:translateX(110%)}
+.quick-dock>a:hover:after{opacity:1}
+.quick-dock>a:hover span{transform:translateY(-2px) scale(1.12);background:#00dfff2d}
+.quick-dock>a.dock-current{border-color:#70eaff88!important;background:linear-gradient(145deg,#0a7dad66,#00dfff1d)!important;box-shadow:0 0 22px #00cfff20,inset 0 1px 0 #ffffff30!important}
+.quick-dock>a.dock-current:after{opacity:1}
+.dock-toggle{width:34px!important;height:48px!important;border:1px solid #a6f4ff!important;border-radius:13px!important;background:linear-gradient(160deg,#19bce8,#07518e)!important;box-shadow:0 12px 30px #00172f99,0 0 24px #00cfff66!important;color:white!important;font-size:23px!important;transition:transform .3s,filter .3s,box-shadow .3s!important}
+.dock-toggle:hover{filter:brightness(1.2);box-shadow:0 15px 34px #00bfff66!important}
+.dock-toggle:focus-visible{outline:2px solid #ffe18c!important;outline-offset:4px}
+.quick-dock.is-collapsed{filter:blur(4px);pointer-events:none}
+.quick-dock.is-collapsed+.dock-toggle{box-shadow:0 0 0 5px #00dfff18,0 0 26px #00dfff99!important}
+@media(max-width:900px){
+ .hero-logistics-stage.signature-scene{width:51%!important}
+ .holo-map{width:48vw;height:34vw}.panel-status{right:-2%}.panel-route{left:-2%}
+}
+@media(max-width:700px){
+ .hero{min-height:790px!important}
+ .hero-content{padding-bottom:340px!important}
+ .hero-logistics-stage.signature-scene{width:100%!important;height:365px!important;top:auto!important;bottom:0!important;left:0!important;opacity:.97}
+ .holo-map{width:88vw;height:62vw;top:42%}
+ .scan-gate{width:205px;height:205px;top:47%}
+ .signature-platform{width:75vw;top:76%}
+ .signature-parcel{width:130px;height:120px;top:48%}
+ .panel-status{right:2%;top:4%}.panel-route{left:1%;top:65%}.panel-delivery{right:2%;bottom:12%}
+ .scene-bottom-label{bottom:0;gap:7px;padding:8px 10px}.scene-bottom-label b{font-size:7px}.scene-bottom-label small{font-size:8px}
+ .quick-dock{width:auto!important;max-width:calc(100vw - 24px)!important}
+}
+@media(max-width:420px){
+ .hero-logistics-stage.signature-scene{height:330px!important}
+ .scan-gate{width:180px;height:180px}
+ .holo-map{width:94vw;height:68vw}
+ .holo-panel{padding:8px 9px;gap:7px}.holo-panel b{font-size:8px}.holo-panel small{font-size:6px}
+ .panel-route{left:0;top:66%}.panel-delivery{bottom:13%}
+ .scene-bottom-label{max-width:94vw;white-space:normal}.scene-bottom-label b{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-backdrop-glow,.scene-starfield,.map-route i,.map-node i,.gate-scanline,.gate-core,.platform-disc,.signature-parcel,.parcel-shine,.holo-panel,.scene-orbit,.scene-particle,.label-live,.dock-live,.quick-dock>a,.dock-toggle{animation:none!important;transition:none!important}
+}
+
+
+/* POST PRO — World Map Hero Replacement */
+.hero-logistics-stage.signature-scene{
+    width:55%!important; left:0!important; top:0!important;
+    display:flex; align-items:center; justify-content:center;
+    overflow:visible!important; perspective:none!important;
+    transform-style:flat!important; isolation:isolate;
+}
+.world-map-frame{
+    position:absolute; inset:5% 0 7% 0; overflow:hidden;
+    border:1px solid rgba(75,220,255,.55); border-radius:28px;
+    background:#03152d; box-shadow:
+      0 30px 90px rgba(0,8,25,.65),
+      0 0 0 1px rgba(255,255,255,.08) inset,
+      0 0 45px rgba(0,190,255,.2);
+    transform:translateZ(0);
+    animation:worldMapEntrance 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+.world-map-frame:before{
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    border-radius:inherit; padding:1px;
+    background:linear-gradient(135deg,rgba(127,239,255,.85),transparent 24%,rgba(255,211,119,.55) 72%,rgba(0,207,255,.7));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+}
+.world-map-art{
+    display:block; width:100%; height:100%; object-fit:cover;
+    object-position:center; filter:saturate(1.12) contrast(1.04);
+    transform:scale(1.025); animation:worldMapSlowZoom 22s ease-in-out infinite alternate;
+}
+.world-map-vignette{
+    position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(90deg,rgba(1,12,29,.28),transparent 30%,transparent 75%,rgba(1,12,29,.18)),
+      linear-gradient(0deg,rgba(1,11,26,.68),transparent 28%,transparent 80%,rgba(1,11,26,.12));
+}
+.world-map-caption{
+    position:absolute; z-index:3; left:18px; right:18px; bottom:16px;
+    display:flex; align-items:center; gap:11px; padding:12px 15px;
+    border:1px solid rgba(115,226,255,.32); border-radius:15px;
+    background:rgba(3,23,46,.78); backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:0 12px 35px rgba(0,8,22,.4),inset 0 1px rgba(255,255,255,.12);
+}
+.world-map-caption b,.world-map-caption small{display:block}
+.world-map-caption b{font:900 9px Arial,sans-serif;letter-spacing:1.4px;color:#a4f0ff}
+.world-map-caption small{margin-top:5px;font-size:10px;color:#e0f5ff}
+.world-map-live-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#62ffb9;
+    box-shadow:0 0 0 5px rgba(98,255,185,.12),0 0 18px #62ffb9;animation:worldLivePulse 1.8s infinite}
+.world-map-tag{margin-right:auto;padding:6px 9px;border:1px solid rgba(255,218,130,.38);
+    border-radius:8px;background:rgba(255,211,112,.1);color:#ffe2a0;font:900 8px Arial;letter-spacing:1px}
+@keyframes worldMapEntrance{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes worldMapSlowZoom{from{transform:scale(1.025)}to{transform:scale(1.09)}}
+@keyframes worldLivePulse{0%,100%{box-shadow:0 0 0 4px rgba(98,255,185,.1),0 0 12px #62ffb9}50%{box-shadow:0 0 0 8px rgba(98,255,185,.02),0 0 22px #62ffb9}}
+@media(max-width:700px){
+ .hero-logistics-stage.signature-scene{width:100%!important;height:350px!important;top:auto!important;bottom:0!important;left:0!important}
+ .world-map-frame{inset:3% 3% 6%;border-radius:20px}
+ .world-map-caption{left:10px;right:10px;bottom:10px;padding:9px 11px}
+ .world-map-caption b{font-size:7px}.world-map-caption small{font-size:8px}
+}
+@media(max-width:420px){
+ .hero-logistics-stage.signature-scene{height:315px!important}
+ .world-map-tag{font-size:7px;padding:5px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-map-frame,.world-map-art,.world-map-live-dot{animation:none!important}
+}
+
+</style>
+
+
+<style id="post-pro-global-4k-effects">
+/* POST PRO GLOBAL 4K — seamless cinematic map + blinking branch lights */
+.hero-logistics-stage.signature-scene{
+  width:57%!important; left:0!important; top:0!important;
+  overflow:visible!important; perspective:1500px!important;
+}
+.world-map-frame{
+  inset:2% -2% 4% -3%!important;
+  border:0!important; border-radius:0!important;
+  background:transparent!important; box-shadow:none!important;
+  overflow:visible!important;
+  transform-style:preserve-3d;
+  animation:globalSceneFloat 9s ease-in-out infinite!important;
+}
+.world-map-frame:before{display:none!important}
+.world-map-art{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  border:0!important;border-radius:0!important;
+  filter:drop-shadow(0 22px 50px rgba(0,170,255,.2)) saturate(1.12)!important;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 83% 82% at 50% 49%,#000 57%,rgba(0,0,0,.92) 76%,transparent 100%);
+  mask-image:radial-gradient(ellipse 83% 82% at 50% 49%,#000 57%,rgba(0,0,0,.92) 76%,transparent 100%);
+  transform:translateZ(22px) scale(1.035)!important;
+  animation:globalMapBreath 12s ease-in-out infinite alternate!important;
+}
+.world-map-vignette{
+  inset:-1%!important;z-index:1!important;border-radius:50%;
+  background:radial-gradient(ellipse at center,transparent 50%,rgba(2,10,25,.22) 80%,rgba(2,10,25,.62) 100%)!important;
+  -webkit-mask-image:radial-gradient(ellipse 85% 82%,#000 54%,transparent 100%);
+  mask-image:radial-gradient(ellipse 85% 82%,#000 54%,transparent 100%);
+}
+.world-map-beacons{position:absolute;inset:0;z-index:4;pointer-events:none;transform:translateZ(55px)}
+.branch-beacon{
+  position:absolute;left:var(--x);top:var(--y);width:9px;height:9px;border-radius:50%;
+  background:#62edff;transform:translate(-50%,-50%);
+  box-shadow:0 0 5px 2px #62edff,0 0 15px 5px #00aaff,0 0 30px 10px #008dff66;
+  animation:branchLamp 2.8s ease-in-out infinite;
+  animation-delay:var(--delay);will-change:opacity,box-shadow,transform;
+}
+.branch-beacon:before,.branch-beacon:after{
+  content:"";position:absolute;inset:-7px;border:1px solid #7beeff;
+  border-radius:50%;animation:branchRipple 2.8s ease-out infinite;
+  animation-delay:var(--delay);
+}
+.branch-beacon:after{inset:-14px;animation-delay:calc(var(--delay) + .55s);border-color:#36bfff88}
+.branch-beacon-gold{
+  background:#ffe18a;box-shadow:0 0 6px 2px #ffe18a,0 0 18px 6px #ffae25,0 0 35px 12px #ff9d2b66;
+}
+.branch-beacon-gold:before,.branch-beacon-gold:after{border-color:#ffe19a}
+.world-map-caption{z-index:6!important}
+@keyframes branchLamp{
+  0%,12%,100%{opacity:.28;filter:brightness(.7);transform:translate(-50%,-50%) scale(.72);box-shadow:0 0 2px 1px currentColor}
+  35%,68%{opacity:1;filter:brightness(1.6);transform:translate(-50%,-50%) scale(1.25)}
+  50%{opacity:.9;filter:brightness(1.3);transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes branchRipple{
+  0%{transform:scale(.45);opacity:.95}
+  100%{transform:scale(2.8);opacity:0}
+}
+@keyframes globalSceneFloat{
+  0%,100%{transform:translate3d(0,0,0) rotateY(-2deg)}
+  50%{transform:translate3d(0,-9px,0) rotateY(2deg)}
+}
+@keyframes globalMapBreath{
+  from{filter:drop-shadow(0 15px 35px rgba(0,145,255,.16)) saturate(1.05) brightness(.94)}
+  to{filter:drop-shadow(0 25px 55px rgba(0,195,255,.3)) saturate(1.2) brightness(1.08)}
+}
+@media(max-width:900px){
+ .hero-logistics-stage.signature-scene{width:54%!important}
+}
+@media(max-width:700px){
+ .hero-logistics-stage.signature-scene{width:100%!important;height:350px!important;left:0!important}
+ .world-map-frame{inset:0!important}
+ .world-map-art{object-fit:contain!important}
+ .branch-beacon{width:7px;height:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-map-frame,.world-map-art,.branch-beacon,.branch-beacon:before,.branch-beacon:after{animation:none!important}
+}
+</style>
+
+
+
+
+
+<style id="post-pro-centered-background-scroll-dashboard">
+/* پس‌زمینه تصویری یکپارچه و چیدمان مرکزی صفحه اصلی */
+.hero{
+  position:relative!important;min-height:min(920px,96vh)!important;
+  display:grid!important;place-items:center!important;
+  padding:clamp(82px,10vh,120px) 18px 90px!important;
+  overflow:hidden!important;isolation:isolate!important;
+  background:#03172e!important;
+}
+.hero-logistics-stage.signature-scene{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;
+  z-index:-1!important;opacity:1!important;pointer-events:none!important;overflow:hidden!important;
+}
+.hero-logistics-stage .world-map-frame{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  border:0!important;border-radius:0!important;background:#03172e!important;
+  box-shadow:none!important;overflow:hidden!important;
+}
+.hero-logistics-stage .world-map-art{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 48%!important;
+  opacity:.86!important;filter:brightness(.72) saturate(1.13) contrast(1.07)!important;
+  transform:scale(1.04)!important;mix-blend-mode:normal!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%)!important;
+  animation:postProBackdropDrift 28s ease-in-out infinite alternate!important;
+}
+.hero-logistics-stage .world-map-vignette{
+  position:absolute!important;inset:0!important;z-index:3!important;
+  background:linear-gradient(180deg,rgba(2,14,32,.25),rgba(2,14,32,.12) 45%,#061a33 100%),
+             radial-gradient(ellipse at center,transparent 10%,rgba(0,9,24,.55) 100%)!important;
+}
+.hero-logistics-stage .world-map-frame::after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:4!important;
+  pointer-events:none!important;
+  background:linear-gradient(110deg,transparent 30%,rgba(125,229,255,.14) 49%,rgba(255,255,255,.10) 50%,transparent 60%)!important;
+  transform:translateX(-110%)!important;animation:postProBackdropSweep 9s ease-in-out infinite!important;
+}
+.hero-content.hero-glass-panel{
+  width:min(900px,94vw)!important;max-width:900px!important;
+  margin:0 auto!important;justify-self:center!important;align-self:center!important;
+  padding:clamp(25px,4vw,52px)!important;text-align:center!important;
+  background:linear-gradient(135deg,rgba(3,25,50,.78),rgba(8,47,76,.48))!important;
+  border:1px solid rgba(175,231,255,.28)!important;border-radius:30px!important;
+  -webkit-backdrop-filter:blur(20px) saturate(145%)!important;
+  backdrop-filter:blur(20px) saturate(145%)!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2),0 0 55px rgba(0,190,255,.12)!important;
+}
+.hero-content.hero-glass-panel h1,.hero-content.hero-glass-panel p,
+.hero-content.hero-glass-panel .hero-label,.hero-content.hero-glass-panel .cta-buttons,
+.hero-content.hero-glass-panel .hero-highlights{position:relative!important;z-index:2!important}
+.hero-content.hero-glass-panel .hero-highlights{justify-content:center!important}
+.hero-content.hero-glass-panel .cta-buttons{justify-content:center!important;flex-wrap:wrap!important}
+
+/* داشبورد وسط صفحه با پیمایش مستقل داخل پنل */
+.dashboard-pro-section{
+  width:100%!important;display:block!important;padding:clamp(48px,6vw,84px) 18px!important;
+  overflow:visible!important;
+}
+.dashboard-pro-heading{
+  width:min(1200px,100%)!important;margin:0 auto 26px!important;text-align:center!important;
+}
+.dashboard-pro-shell{
+  width:min(1320px,100%)!important;max-width:1320px!important;
+  margin:0 auto!important;padding:clamp(12px,2vw,24px)!important;
+  overflow:visible!important;transform:none!important;
+}
+.dashboard-scroll-viewport{
+  width:100%!important;height:clamp(540px,72vh,790px)!important;
+  max-height:790px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;scroll-behavior:smooth!important;
+  scrollbar-width:thin!important;scrollbar-color:#39c9ed #0a2946!important;
+  padding:2px 5px 22px 2px!important;
+  border-radius:18px!important;
+  outline:none!important;
+}
+.dashboard-scroll-viewport:focus-visible{box-shadow:0 0 0 2px #50dfff88!important}
+.dashboard-scroll-viewport::-webkit-scrollbar{width:9px}
+.dashboard-scroll-viewport::-webkit-scrollbar-track{background:rgba(255,255,255,.045);border-radius:20px}
+.dashboard-scroll-viewport::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#42e4f4,#537dff,#ad75ff);border-radius:20px;
+  border:2px solid #09213b;
+}
+.dashboard-pro-topline{
+  position:sticky!important;top:0!important;z-index:20!important;
+  background:linear-gradient(100deg,rgba(7,31,56,.97),rgba(8,39,67,.97))!important;
+  -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+  border:1px solid rgba(130,220,255,.13)!important;border-radius:16px!important;
+  padding:12px 16px!important;margin-bottom:20px!important;
+}
+.dashboard-pro-welcome{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+.dashboard-pro-metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:15px!important}
+.dashboard-pro-grid,.dashboard-pro-extra-grid{
+  width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;margin-top:18px!important;
+}
+.dashboard-widget{min-width:0!important}
+.dashboard-pro-footer{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:10px!important;padding:15px 5px 4px!important;
+}
+.dashboard-pro-note{width:min(1320px,100%)!important;margin:16px auto 0!important;text-align:center!important}
+@keyframes postProBackdropDrift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-.8%,.5%,0)}}
+@keyframes postProBackdropSweep{0%,20%{transform:translateX(-110%);opacity:0}38%{opacity:.8}72%,100%{transform:translateX(110%);opacity:0}}
+@media(max-width:900px){
+ .dashboard-pro-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .dashboard-pro-grid,.dashboard-pro-extra-grid{grid-template-columns:1fr!important}
+ .dashboard-scroll-viewport{height:70vh!important;min-height:520px!important}
+}
+@media(max-width:620px){
+ .hero{min-height:790px!important;padding:90px 12px 70px!important}
+ .hero-content.hero-glass-panel{width:100%!important;padding:25px 15px!important;border-radius:22px!important}
+ .hero-logistics-stage .world-map-art{object-position:center!important}
+ .dashboard-pro-section{padding:48px 10px!important}
+ .dashboard-pro-shell{padding:10px!important;border-radius:20px!important}
+ .dashboard-scroll-viewport{height:68vh!important;min-height:500px!important;padding:2px 3px 18px 1px!important}
+ .dashboard-pro-topline{position:relative!important;flex-wrap:wrap!important}
+ .dashboard-pro-welcome{align-items:flex-start!important;flex-direction:column!important}
+ .dashboard-pro-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .dashboard-pro-footer{justify-content:center!important;text-align:center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-logistics-stage .world-map-art,.hero-logistics-stage .world-map-frame::after{animation:none!important}
+}
+
+/* ===== CLEAN ACCESS MENU 3.4: concise, consistent, scrollable ===== */
+.quick-dock.clean-service-menu{
+  position:fixed!important;right:18px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;
+  width:228px!important;max-height:min(68vh,590px)!important;height:auto!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;gap:0!important;padding:14px!important;
+  overflow:hidden!important;border:1px solid rgba(117,218,245,.24)!important;border-radius:18px!important;
+  background:linear-gradient(155deg,rgba(7,34,62,.97),rgba(4,19,39,.96))!important;
+  box-shadow:0 16px 42px rgba(0,12,30,.28),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  backdrop-filter:blur(18px)!important;filter:none!important;opacity:1!important;z-index:950!important;
+}
+.clean-service-menu .dock-heading{flex:0 0 auto!important;min-height:54px!important;display:flex!important;align-items:center!important;gap:10px!important;padding:2px 2px 12px!important;margin:0 0 7px!important;border-bottom:1px solid rgba(255,255,255,.11)!important}
+.clean-service-menu .dock-heading:after,.clean-service-menu .dock-heading em{display:none!important}
+.clean-service-menu .dock-heading-copy{display:grid!important;gap:3px!important}
+.clean-service-menu .dock-heading b{font:800 13px Tahoma,sans-serif!important;color:#f3fbff!important}
+.clean-service-menu .dock-heading small{font:500 9px Tahoma,sans-serif!important;color:#8eafc8!important}
+.clean-service-menu .dock-live{width:8px!important;height:8px!important;flex:0 0 8px!important;border-radius:50%!important;background:#43dda9!important;box-shadow:0 0 0 4px rgba(67,221,169,.12)!important}
+.clean-service-menu .dock-scroll-area{display:flex!important;flex:1 1 auto!important;min-height:0!important;flex-direction:column!important;gap:5px!important;overflow-y:auto!important;overflow-x:hidden!important;padding:3px 2px 8px 5px!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;scrollbar-color:rgba(96,206,235,.45) transparent!important}
+.clean-service-menu .dock-scroll-area::-webkit-scrollbar{width:5px!important}
+.clean-service-menu .dock-scroll-area::-webkit-scrollbar-thumb{background:rgba(96,206,235,.42)!important;border-radius:8px!important}
+.clean-service-menu .dock-menu-item{width:100%!important;min-height:43px!important;flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;margin:0!important;padding:6px 8px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;box-shadow:none!important;text-decoration:none!important;transform:none!important;transition:background .2s,border-color .2s!important}
+.clean-service-menu .dock-menu-item>span:nth-child(2){display:block!important;min-width:0!important}
+.clean-service-menu .dock-menu-item b{font:600 11px Tahoma,sans-serif!important;color:#dcecf7!important;white-space:nowrap!important}
+.clean-service-menu .dock-menu-item small,.clean-service-menu .dock-menu-item:before{display:none!important}
+.clean-service-menu .dock-menu-icon{width:29px!important;height:29px!important;flex:0 0 29px!important;display:grid!important;place-items:center!important;border-radius:9px!important;font-size:15px!important;color:#77e5f4!important;background:rgba(38,184,220,.12)!important;border:1px solid rgba(93,220,242,.12)!important}
+.clean-service-menu .dock-menu-item>i{margin-right:auto!important;font-style:normal!important;color:#7399b4!important;font-size:17px!important}
+.clean-service-menu .dock-menu-item:hover,.clean-service-menu .dock-menu-item:focus-visible,.clean-service-menu .dock-menu-item.dock-current{background:rgba(38,177,216,.13)!important;border-color:rgba(93,220,242,.23)!important;outline:none!important}
+.clean-service-menu .dock-menu-item:hover b,.clean-service-menu .dock-menu-item.dock-current b{color:#fff!important}
+.clean-service-menu .dock-footer{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:8px!important;margin-top:7px!important;padding:10px 3px 0!important;border-top:1px solid rgba(255,255,255,.1)!important;color:#7196af!important;font:700 8px Tahoma,sans-serif!important}
+.clean-service-menu .dock-footer small{font:500 8px Tahoma,sans-serif!important;color:#7196af!important}
+.clean-service-menu.is-collapsed{transform:translateY(-50%) translateX(calc(100% + 30px))!important;filter:none!important;opacity:0!important;pointer-events:none!important}
+.clean-service-menu.is-collapsed+.dock-toggle{right:10px!important}
+.clean-service-menu:not(.is-collapsed)+.dock-toggle{right:255px!important}
+.dock-toggle{z-index:951!important;width:30px!important;height:38px!important;border-radius:10px!important}
+@media(max-width:700px){
+ .quick-dock.clean-service-menu{right:8px!important;top:auto!important;bottom:12px!important;transform:none!important;width:min(250px,calc(100vw - 54px))!important;max-height:min(52vh,420px)!important;border-radius:16px!important}
+ .clean-service-menu.is-collapsed{transform:translateX(calc(100% + 25px))!important}
+ .clean-service-menu:not(.is-collapsed)+.dock-toggle{right:calc(min(250px,100vw - 54px) + 16px)!important;bottom:18px!important;top:auto!important}
+ .clean-service-menu.is-collapsed+.dock-toggle{right:8px!important;bottom:18px!important;top:auto!important}
+}
+@media(prefers-reduced-motion:reduce){.clean-service-menu,.clean-service-menu *{transition:none!important;animation:none!important}}
+
+</style>
+
+
+
+</body></html>
+
+

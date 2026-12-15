@@ -1,0 +1,172 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263445;
+    line-height: 1.9;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    background: #003366;
+    color: white;
+    padding: 18px 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.page-title {
+    text-align: center;
+    padding: 40px 0 25px;
+}
+
+.page-title h1 {
+    color: #003366;
+    font-size: 28px;
+}
+
+.page-title p {
+    color: #718096;
+}
+
+.tracking-card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(0, 40, 90, 0.08);
+}
+
+.tracking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.tracking-header h2 {
+    color: #003366;
+    direction: ltr;
+    text-align: right;
+}
+
+.status {
+    background: #fff3cd;
+    color: #856404;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.detail {
+    background: #f6f8fc;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.detail span {
+    display: block;
+    color: #718096;
+    font-size: 13px;
+}
+
+.detail strong {
+    color: #003366;
+}
+
+.address-box {
+    background: #eef5ff;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.address-box h3,
+.history h3 {
+    color: #003366;
+    margin-bottom: 15px;
+}
+
+.history-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.history-dot {
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    background: #ffbd00;
+    border-radius: 50%;
+    margin-top: 10px;
+}
+
+.history-item h4 {
+    color: #003366;
+}
+
+.history-item p,
+.history-item small {
+    color: #718096;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin: 25px auto;
+    color: #00509e;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    background: #002244;
+    color: white;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 650px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-card {
+        padding: 18px;
+    }
+
+    .page-title h1 {
+        font-size: 22px;
+    }
+}

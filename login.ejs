@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071629">
+    <title>ورود به سامانه | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, sans-serif;
+        }
+
+        :root {
+            --cyan: #35d9ed;
+            --blue: #1689e8;
+            --dark: #071629;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 25px;
+            color: white;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(0,155,255,.22), transparent 38%),
+                radial-gradient(ellipse at 85% 80%, rgba(0,220,220,.15), transparent 38%),
+                linear-gradient(135deg, #061323, #0b2440 55%, #071629);
+        }
+
+        .background-glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .25;
+            pointer-events: none;
+            animation: glowMove 9s ease-in-out infinite alternate;
+        }
+
+        .glow-one {
+            background: #087cf0;
+            top: -130px;
+            right: -100px;
+        }
+
+        .glow-two {
+            background: #00d6c9;
+            bottom: -150px;
+            left: -100px;
+            animation-delay: 2s;
+        }
+
+        .login-container {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            z-index: 2;
+            animation: entrance .8s ease both;
+        }
+
+        .login-box {
+            position: relative;
+            padding: 42px 38px 32px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 25px;
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.12),
+                rgba(255,255,255,.045)
+            );
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.42),
+                inset 0 1px 0 rgba(255,255,255,.12);
+        }
+
+        .login-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 15%;
+            width: 70%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            font-size: 39px;
+            background: linear-gradient(145deg, #1689e8, #0752a0);
+            box-shadow:
+                0 12px 30px rgba(0,125,255,.35),
+                inset 0 1px 0 rgba(255,255,255,.3);
+            transform: rotate(-5deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 25px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #a9bfd5;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 11px;
+            color: #dceaf7;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            height: 54px;
+            padding: 0 16px;
+            color: #fff;
+            background: rgba(3,17,34,.55);
+            border: 1px solid rgba(167,202,230,.2);
+            border-radius: 13px;
+            outline: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        input::placeholder {
+            color: #8197ad;
+        }
+
+        input:focus {
+            border-color: var(--cyan);
+            background: rgba(3,25,47,.8);
+            box-shadow: 0 0 0 4px rgba(53,217,237,.10);
+        }
+
+        .password-input {
+            padding-left: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 7px 9px;
+            color: var(--cyan);
+            border: 0;
+            background: transparent;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            position: relative;
+            width: 100%;
+            height: 55px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 13px;
+            color: #04182b;
+            background: linear-gradient(110deg, #35d9ed, #1689e8);
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(0,153,220,.23);
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,180,240,.35);
+            filter: brightness(1.08);
+        }
+
+        .submit-btn:active {
+            transform: scale(.98);
+        }
+
+        .error {
+            padding: 14px;
+            margin-bottom: 22px;
+            color: #ffd9df;
+            background: rgba(220,45,75,.15);
+            border: 1px solid rgba(255,100,125,.35);
+            border-radius: 12px;
+            font-size: 12px;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: #91a9bf;
+            font-size: 11px;
+        }
+
+        .security-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #35d9a5;
+            box-shadow: 0 0 10px #35d9a5;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 23px;
+            color: #72d8ef;
+            text-decoration: none;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #728ba4;
+            font-size: 10px;
+        }
+
+        @keyframes entrance {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        @keyframes glowMove {
+            from { transform: translate(0, 0); }
+            to { transform: translate(50px, -35px); }
+        }
+
+        @media (max-width: 520px) {
+            body { padding: 16px; }
+
+            .login-box {
+                padding: 35px 23px 27px;
+                border-radius: 21px;
+            }
+
+            h1 { font-size: 22px; }
+            .logo { width: 72px; height: 72px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="login-container">
+        <section class="login-box">
+
+            <div class="brand">
+                <div class="logo">📦</div>
+                <h1>ورود به پست پرو</h1>
+                <p class="subtitle">
+                    سامانه هوشمند مدیریت و خدمات پستی
+                    <br>
+                    مدیریت یکپارچه، سریع و مطمئن
+                </p>
+            </div>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error" role="alert"><%= error %></div>
+            <% } %>
+
+            <form action="/login" method="POST">
+
+                <div class="form-group">
+                    <label for="username">نام کاربری</label>
+                    <div class="input-wrap">
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="نام کاربری خود را وارد کنید"
+                            autocomplete="username"
+                            maxlength="50"
+                            required
+                            autofocus
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">رمز عبور</label>
+                    <div class="input-wrap">
+                        <input
+                            class="password-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="رمز عبور خود را وارد کنید"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="نمایش رمز عبور"
+                            aria-pressed="false"
+                        >نمایش</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    ورود امن به سامانه
+                </button>
+
+            </form>
+
+            <div class="security-note">
+                <span class="security-dot"></span>
+                ارتباط امن و ورود با حساب کاربری اختصاصی
+            </div>
+
+            <a href="/" class="back">بازگشت به صفحه اصلی</a>
+
+            <div class="footer">
+                POST PRO · سامانه مدیریت هوشمند پست
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', function () {
+            const isHidden = passwordInput.type === 'password';
+
+            passwordInput.type = isHidden ? 'text' : 'password';
+            togglePassword.textContent = isHidden ? 'پنهان' : 'نمایش';
+            togglePassword.setAttribute('aria-pressed', String(isHidden));
+            togglePassword.setAttribute(
+                'aria-label',
+                isHidden ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'
+            );
+        });
+    </script>
+
+</body>
+</html>

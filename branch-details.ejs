@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات شعبه | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366, #00509e);
+            color: white;
+            padding: 30px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .details {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.06);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 10px;
+            border-bottom: 1px solid #e8edf3;
+            font-size: 14px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row strong {
+            color: #003366;
+        }
+
+        .detail-row span {
+            color: #475569;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-edit {
+            background: #ffcc00;
+            color: #003366;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .details {
+                padding: 18px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .detail-row span {
+                text-align: right;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🏢 جزئیات شعبه</h1>
+        <p>اطلاعات کامل شعبه انتخاب‌شده در سامانه پست پرو</p>
+    </div>
+
+    <div class="details">
+
+        <div class="detail-row">
+            <strong>شناسه شعبه</strong>
+            <span><%= branch.BranchID %></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>نام شعبه</strong>
+            <span><%= branch.BranchName %></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>شهر</strong>
+            <span><%= branch.City %></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>آدرس</strong>
+            <span><%= branch.Address || 'ثبت نشده است' %></span>
+        </div>
+
+        <div class="detail-row">
+            <strong>شماره تلفن</strong>
+            <span><%= branch.Phone || 'ثبت نشده است' %></span>
+        </div>
+
+        <div class="buttons">
+            <a href="/admin/branches/<%= branch.BranchID %>/edit"
+               class="btn btn-edit">ویرایش شعبه</a>
+
+            <a href="/admin/branches"
+               class="btn btn-back">بازگشت به فهرست</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

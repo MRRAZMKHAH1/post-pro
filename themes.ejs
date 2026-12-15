@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>مرکز طراحی قالب | Post Pro</title>
+    <link rel="stylesheet" href="/css/theme-manager.css">
+    <script src="/js/theme-manager.js" defer></script>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+<body class="theme-studio">
+
+<div class="studio-shell">
+
+    <header class="studio-header">
+        <a class="studio-brand" href="/">
+            <span class="studio-logo">PP</span>
+            <span>
+                POST PRO
+                <small>THEME DESIGN STUDIO</small>
+            </span>
+        </a>
+
+        <a href="/" class="studio-back">بازگشت به سامانه ←</a>
+    </header>
+
+    <section class="studio-intro">
+        <span class="studio-eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+        <h1>مرکز طراحی و انتخاب قالب</h1>
+        <p>ظاهر تمام صفحات سامانه پست پرو را مطابق سلیقه خودت شخصی‌سازی کن.</p>
+    </section>
+
+    <main class="studio-grid">
+
+        <section class="studio-controls">
+
+            <div class="studio-section">
+                <div class="section-title">
+                    <span>01</span>
+                    <div>
+                        <h2>انتخاب پالت رنگی</h2>
+                        <p>رنگ اصلی و فضای کلی سامانه را انتخاب کن.</p>
+                    </div>
+                </div>
+
+                <div class="theme-options">
+
+                    <button class="theme-option" type="button" data-theme-pick="ocean">
+                        <span class="theme-swatch ocean-swatch"></span>
+                        <strong>اقیانوس نئونی</strong>
+                        <small>آبی و فیروزه‌ای</small>
+                    </button>
+
+                    <button class="theme-option" type="button" data-theme-pick="violet">
+                        <span class="theme-swatch violet-swatch"></span>
+                        <strong>سلطنتی بنفش</strong>
+                        <small>بنفش و یاسی</small>
+                    </button>
+
+                    <button class="theme-option" type="button" data-theme-pick="emerald">
+                        <span class="theme-swatch emerald-swatch"></span>
+                        <strong>زمردی لوکس</strong>
+                        <small>سبز و مشکی</small>
+                    </button>
+
+                    <button class="theme-option" type="button" data-theme-pick="sunset">
+                        <span class="theme-swatch sunset-swatch"></span>
+                        <strong>غروب طلایی</strong>
+                        <small>نارنجی و طلایی</small>
+                    </button>
+
+                    <button class="theme-option" type="button" data-theme-pick="crystal">
+                        <span class="theme-swatch crystal-swatch"></span>
+                        <strong>سفید کریستالی</strong>
+                        <small>سفید و نقره‌ای</small>
+                    </button>
+
+                    <button class="theme-option" type="button" data-theme-pick="graphite">
+                        <span class="theme-swatch graphite-swatch"></span>
+                        <strong>قرمز گرافیتی</strong>
+                        <small>مشکی و قرمز</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="studio-section">
+                <div class="section-title">
+                    <span>02</span>
+                    <div>
+                        <h2>انتخاب سبک طراحی</h2>
+                        <p>مدل نمایش اجزای رابط کاربری را تعیین کن.</p>
+                    </div>
+                </div>
+
+                <div class="style-options">
+
+                    <button class="style-option" type="button" data-style-pick="glass">
+                        <span>◈</span>
+                        <strong>شیشه‌ای</strong>
+                        <small>Glassmorphism</small>
+                    </button>
+
+                    <button class="style-option" type="button" data-style-pick="neon">
+                        <span>✧</span>
+                        <strong>نئونی</strong>
+                        <small>Neon Glow</small>
+                    </button>
+
+                    <button class="style-option" type="button" data-style-pick="minimal">
+                        <span>▤</span>
+                        <strong>مینیمال</strong>
+                        <small>Minimal</small>
+                    </button>
+
+                    <button class="style-option" type="button" data-style-pick="depth3d">
+                        <span>⬡</span>
+                        <strong>سه‌بعدی</strong>
+                        <small>3D Depth</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="studio-section accent-section">
+                <div class="section-title">
+                    <span>03</span>
+                    <div>
+                        <h2>رنگ اختصاصی</h2>
+                        <p>رنگ اصلی دکمه‌ها و جزئیات را خودت انتخاب کن.</p>
+                    </div>
+                </div>
+
+                <div class="accent-picker">
+                    <input type="color" id="accentPicker" value="<%= currentAccent %>">
+                    <div>
+                        <strong>رنگ دلخواه من</strong>
+                        <small id="accentCode"><%= currentAccent %></small>
+                    </div>
+                </div>
+            </div>
+
+            <button class="apply-theme" id="applyTheme" type="button">
+                <span>✦</span>
+                اعمال قالب روی تمام صفحات
+                <span>←</span>
+            </button>
+
+            <p class="apply-message" id="applyMessage" role="status"></p>
+
+        </section>
+
+        <aside class="studio-preview">
+
+            <div class="preview-top">
+                <div>
+                    <small>LIVE PREVIEW</small>
+                    <h2>پیش‌نمایش زنده</h2>
+                </div>
+                <span class="preview-live"><i></i> LIVE</span>
+            </div>
+
+            <div class="preview-window">
+
+                <div class="preview-toolbar">
+                    <span>● ● ●</span>
+                    <strong>POST PRO</strong>
+                    <span>⌘</span>
+                </div>
+
+                <div class="preview-body">
+
+                    <div class="preview-sidebar">
+                        <div class="preview-logo">PP</div>
+                        <span>▦</span>
+                        <span>◫</span>
+                        <span>▤</span>
+                        <span>⚙</span>
+                    </div>
+
+                    <div class="preview-content">
+                        <div class="preview-heading">
+                            <div>
+                                <small>ADMINISTRATION</small>
+                                <h3>داشبورد مدیریت</h3>
+                            </div>
+                            <div class="preview-user">👤</div>
+                        </div>
+
+                        <div class="preview-stats">
+                            <div><small>مرسولات</small><strong>۲,۴۸۰</strong></div>
+                            <div><small>مشتریان</small><strong>۸۴۰</strong></div>
+                        </div>
+
+                        <div class="preview-chart">
+                            <div class="chart-bars">
+                                <i style="height:35%"></i>
+                                <i style="height:60%"></i>
+                                <i style="height:45%"></i>
+                                <i style="height:85%"></i>
+                                <i style="height:68%"></i>
+                                <i style="height:96%"></i>
+                                <i style="height:73%"></i>
+                            </div>
+                        </div>
+
+                        <div class="preview-action">مشاهده گزارش عملکرد</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="preview-caption">
+                <span>✦</span>
+                تغییرات انتخابی را پیش از ذخیره مشاهده می‌کنی.
+            </div>
+
+            <div class="theme-scope">
+                <strong>دامنه اعمال قالب</strong>
+                <div>
+                    <span>پنل مدیر</span>
+                    <span>پنل کارمند</span>
+                    <span>مرسولات</span>
+                    <span>مشتریان و شعب</span>
+                    <span>کاربران</span>
+                    <span>رهگیری</span>
+                    <span>پروفایل</span>
+                    <span>صفحه ورود</span>
+                </div>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer class="studio-footer">
+        POST PRO · GLOBAL DESIGN SYSTEM
+    </footer>
+
+</div>
+
+</body>
+</html>

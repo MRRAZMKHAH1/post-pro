@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اداره پست پرو | سامانه هوشمند پستی</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">📦</span>
+            <span>پست <strong>پرو</strong></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="/" class="active">صفحه اصلی</a>
+            <a href="/shipments">مرسولات</a>
+            <a href="#services">خدمات ما</a>
+            <a href="#tracking">رهگیری مرسوله</a>
+            <a href="#about">درباره ما</a>
+            <a href="#contact">تماس با ما</a>
+        </nav>
+
+        <a href="/shipments" class="nav-button">مدیریت مرسولات</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="container hero-content">
+        <div class="hero-badge">نسل جدید خدمات پستی</div>
+
+        <h1>
+            ارسال سریع،
+            <br>
+            <span>رسیدن مطمئن</span>
+        </h1>
+
+        <p>
+            با سامانه هوشمند پست پرو، مرسولات خود را آسان ثبت کنید،
+            وضعیت آن‌ها را پیگیری کنید و تجربه‌ای متفاوت از خدمات پستی داشته باشید.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#tracking" class="btn btn-primary">رهگیری مرسوله</a>
+            <a href="/shipments" class="btn btn-outline">مشاهده مرسولات</a>
+        </div>
+
+        <div class="hero-stats">
+            <div><strong>۲۴/۷</strong><span>خدمات آنلاین</span></div>
+            <div><strong>سریع</strong><span>ثبت مرسوله</span></div>
+            <div><strong>هوشمند</strong><span>رهگیری آسان</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="tracking-section" id="tracking">
+    <div class="container">
+        <div class="tracking-box">
+            <div>
+                <span class="section-tag">پیگیری آنلاین</span>
+                <h2>مرسوله خود را پیدا کنید</h2>
+                <p>کد رهگیری مرسوله را وارد کنید.</p>
+            </div>
+
+            <form id="trackingForm" class="tracking-form">
+                <input
+                    type="text"
+                    id="trackingCode"
+                    placeholder="مثلاً POST100001"
+                    required
+                >
+                <button type="submit" class="btn btn-primary">
+                    رهگیری مرسوله
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="services section" id="services">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">خدمات ما</span>
+            <h2>خدمات پستی برای همه نیازها</h2>
+            <p>امکانات موردنیاز شما در یک سامانه یکپارچه</p>
+        </div>
+
+        <div class="service-grid">
+
+            <article class="service-card">
+                <div class="service-icon">🚀</div>
+                <h3>ارسال پیشتاز</h3>
+                <p>ارسال سریع مرسولات به مقصد با خدمات ویژه پستی.</p>
+                <a href="/shipments">مشاهده مرسولات ←</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>ثبت مرسوله</h3>
+                <p>ثبت اطلاعات فرستنده، گیرنده و مشخصات بسته.</p>
+                <a href="/shipments">ورود به مرسولات ←</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">📍</div>
+                <h3>رهگیری مرسولات</h3>
+                <p>بررسی وضعیت مرسوله با استفاده از کد رهگیری.</p>
+                <a href="#tracking">شروع رهگیری ←</a>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">🏢</div>
+                <h3>مدیریت شعب</h3>
+                <p>مدیریت اطلاعات شعب و مراکز خدمات پستی.</p>
+                <a href="#contact">اطلاعات بیشتر ←</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="about-section section" id="about">
+    <div class="container about-content">
+        <div>
+            <span class="section-tag">درباره پست پرو</span>
+            <h2>مدیریت هوشمند خدمات پستی</h2>
+            <p>
+                پست پرو یک سامانه مدیریت خدمات پستی است که با هدف
+                ساده‌سازی ثبت، مدیریت و پیگیری مرسولات طراحی شده است.
+                این سامانه امکان مدیریت اطلاعات و دسترسی سریع به داده‌ها
+                را فراهم می‌کند.
+            </p>
+            <a href="/shipments" class="btn btn-primary">مشاهده سامانه</a>
+        </div>
+
+        <div class="about-visual">
+            <div class="package-illustration">📦</div>
+            <span class="floating-item item-one">🚚</span>
+            <span class="floating-item item-two">✉️</span>
+            <span class="floating-item item-three">📍</span>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section section" id="contact">
+    <div class="container contact-box">
+        <div>
+            <span class="section-tag">ارتباط با ما</span>
+            <h2>سوالی دارید؟ با ما در ارتباط باشید.</h2>
+            <p>برای دریافت راهنمایی درباره خدمات سامانه با ما ارتباط بگیرید.</p>
+        </div>
+        <a href="mailto:info@example.com" class="btn btn-primary">ارسال پیام</a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="logo">
+            <span>📦</span>
+            پست <strong>پرو</strong>
+        </div>
+        <p>سامانه هوشمند مدیریت خدمات پستی</p>
+        <p>تمام حقوق محفوظ است © <span id="year"></span></p>
+    </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

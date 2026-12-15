@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050d1c">
+
+    <title>مرکز هویت کاربری | Post Pro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/profile.css">
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+    <div class="background-grid"></div>
+    <div class="light-orb orb-one"></div>
+    <div class="light-orb orb-two"></div>
+
+    <div class="page-wrap">
+
+        <header class="topbar">
+
+            <a class="brand" href="<%= dashboardPath %>">
+                <span class="brand-icon">PP</span>
+                <span class="brand-name">
+                    POST PRO
+                    <small>SMART POST MANAGEMENT SYSTEM</small>
+                </span>
+            </a>
+
+            <div class="session-badge">
+                <span class="session-dot"></span>
+                نشست کاربری فعال
+            </div>
+
+        </header>
+
+        <section class="page-heading">
+            <span class="eyebrow">PERSONAL IDENTITY CENTER</span>
+            <h1>مرکز هویت کاربری</h1>
+            <p>مدیریت و مشاهده اطلاعات حساب شما در سامانه هوشمند پست پرو</p>
+        </section>
+
+        <main class="profile-layout">
+
+            <!-- Identity Card -->
+            <aside class="identity-panel">
+
+                <div class="identity-top">
+                    <span>POST PRO MEMBER</span>
+                    <span class="verified-label">✦ VERIFIED</span>
+                </div>
+
+                <div class="avatar-stage">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-ring avatar-ring-two"></div>
+                    <div class="avatar-ring avatar-ring-three"></div>
+
+                    <div class="avatar-core">
+                        <%= avatarInitial %>
+                    </div>
+
+                    <div class="avatar-status">
+                        <span class="session-dot"></span>
+                        آنلاین
+                    </div>
+                </div>
+
+                <h2 class="identity-name"><%= fullName %></h2>
+                <p class="identity-username">@<%= username %></p>
+
+                <div class="role-badge">
+                    <span>✦</span>
+                    <%= role %>
+                </div>
+
+                <div class="identity-divider"></div>
+
+                <div class="identity-bottom">
+                    <span>شناسه عضویت</span>
+                    <strong>#<%= userId %></strong>
+                </div>
+
+            </aside>
+
+            <!-- Account Details -->
+            <section class="details-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>اطلاعات حساب شما</h2>
+                        <p>مشخصات ثبت‌شده در سامانه مدیریت پست</p>
+                    </div>
+
+                    <span class="panel-index">ACCOUNT / 01</span>
+                </div>
+
+                <div class="details-grid">
+
+                    <article class="info-tile">
+                        <span class="tile-number">01</span>
+                        <div class="tile-icon">👤</div>
+                        <div class="tile-copy">
+                            <small>نام و نام خانوادگی</small>
+                            <strong><%= fullName %></strong>
+                        </div>
+                    </article>
+
+                    <article class="info-tile">
+                        <span class="tile-number">02</span>
+                        <div class="tile-icon">🔑</div>
+                        <div class="tile-copy">
+                            <small>نام کاربری</small>
+                            <strong><%= username %></strong>
+                        </div>
+                    </article>
+
+                    <article class="info-tile">
+                        <span class="tile-number">03</span>
+                        <div class="tile-icon">🛡️</div>
+                        <div class="tile-copy">
+                            <small>سطح دسترسی</small>
+                            <strong><%= role %></strong>
+                        </div>
+                    </article>
+
+                    <article class="info-tile">
+                        <span class="tile-number">04</span>
+                        <div class="tile-icon">🆔</div>
+                        <div class="tile-copy">
+                            <small>شناسه کاربری</small>
+                            <strong>#<%= userId %></strong>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="security-panel">
+                    <div class="security-icon">🔐</div>
+
+                    <div class="security-copy">
+                        <strong>اتصال امن برقرار است</strong>
+                        <small>اطلاعات ورود شما در نشست سمت سرور نگهداری می‌شود.</small>
+                    </div>
+
+                    <span class="security-check">✓</span>
+                </div>
+
+                <div class="action-area">
+
+                    <a class="action-btn action-primary" href="<%= dashboardPath %>">
+                        <span>⌂</span>
+                        بازگشت به پنل کاربری
+                        <span>←</span>
+                    </a>
+
+                    <a class="action-btn action-secondary" href="/">
+                        <span>⌘</span>
+                        صفحه اصلی
+                    </a>
+
+                    <form action="/logout" method="POST">
+                        <button class="action-btn action-danger" type="submit">
+                            <span>⇥</span>
+                            خروج از حساب
+                        </button>
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <span>سامانه هوشمند مدیریت اداره پست</span>
+            <span class="footer-brand">POST PRO · USER CENTER</span>
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت خدمات پستی | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366, #00509e);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,51,102,.15);
+        }
+
+        .header h1 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px;
+            border: 1px solid #dbe3ed;
+            border-radius: 10px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #ffcc00;
+            color: #003366;
+            font-weight: bold;
+        }
+
+        .btn-edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-details {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 16px;
+            overflow-x: auto;
+            box-shadow: 0 5px 25px rgba(0,0,0,.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 17px 14px;
+            text-align: center;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eaf2fb;
+            color: #003366;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #047857;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 22px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📦 مدیریت خدمات پستی</h1>
+        <p>ثبت، مشاهده، ویرایش و مدیریت تعرفه خدمات پست پرو</p>
+    </div>
+
+    <div class="toolbar">
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search"
+            placeholder="جستجو بر اساس نام خدمت یا توضیحات..."
+        >
+
+        <a href="/admin/services/new" class="btn btn-primary">
+            + ثبت خدمت جدید
+        </a>
+
+    </div>
+
+    <div class="table-box">
+
+        <table id="servicesTable">
+
+            <thead>
+                <tr>
+                    <th>شناسه</th>
+                    <th>نام خدمت</th>
+                    <th>هزینه پایه</th>
+                    <th>توضیحات</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <% if (services && services.length > 0) { %>
+
+                    <% services.forEach(service => { %>
+
+                        <tr>
+
+                            <td><%= service.ServiceID %></td>
+
+                            <td><%= service.ServiceName %></td>
+
+                            <td class="price">
+                                <%= Number(service.BasePrice).toLocaleString('fa-IR') %>
+                                تومان
+                            </td>
+
+                            <td><%= service.Description || '-' %></td>
+
+                            <td>
+                                <% if (service.IsActive) { %>
+                                    <span class="status active">فعال</span>
+                                <% } else { %>
+                                    <span class="status inactive">غیرفعال</span>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <div class="actions">
+
+                                    <a
+                                        href="/admin/services/<%= service.ServiceID %>"
+                                        class="btn btn-details"
+                                    >جزئیات</a>
+
+                                    <a
+                                        href="/admin/services/<%= service.ServiceID %>/edit"
+                                        class="btn btn-edit"
+                                    >ویرایش</a>
+
+                                    <form
+                                        method="POST"
+                                        action="/admin/services/<%= service.ServiceID %>/delete"
+                                        onsubmit="return confirm('آیا از حذف این خدمت مطمئن هستید؟')"
+                                    >
+                                        <button type="submit" class="btn btn-delete">
+                                            حذف
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    <% }); %>
+
+                <% } else { %>
+
+                    <tr>
+                        <td colspan="6" class="empty">
+                            هنوز هیچ خدمتی ثبت نشده است.
+                        </td>
+                    </tr>
+
+                <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('input', function () {
+
+        const search = this.value.trim().toLowerCase();
+
+        document.querySelectorAll('#servicesTable tbody tr').forEach(row => {
+
+            row.style.display =
+                row.innerText.toLowerCase().includes(search) ? '' : 'none';
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

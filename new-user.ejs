@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افزودن کاربر جدید | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366, #0066aa);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px #0000000a;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #0066aa;
+            box-shadow: 0 0 0 3px #0066aa18;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button, .back {
+            padding: 14px 22px;
+            border-radius: 9px;
+            border: none;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            background: #eab308;
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .back {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-box {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>👤 ثبت کاربر جدید</h1>
+        <p>ایجاد حساب کاربری برای مدیران و کارکنان اداره پست</p>
+    </div>
+
+    <div class="form-box">
+
+        <form action="/admin/users/new" method="POST">
+
+            <div class="form-group">
+                <label>نام و نام خانوادگی</label>
+                <input
+                    type="text"
+                    name="fullName"
+                    maxlength="100"
+                    placeholder="مثلاً علی احمدی"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>نام کاربری</label>
+                <input
+                    type="text"
+                    name="username"
+                    maxlength="50"
+                    placeholder="مثلاً ali_admin"
+                    required>
+                <p class="hint">نام کاربری باید یکتا باشد.</p>
+            </div>
+
+            <div class="form-group">
+                <label>رمز عبور</label>
+                <input
+                    type="password"
+                    name="password"
+                    minlength="8"
+                    maxlength="72"
+                    placeholder="حداقل ۸ کاراکتر"
+                    autocomplete="new-password"
+                    required>
+                <p class="hint">رمز عبور باید حداقل ۸ کاراکتر داشته باشد.</p>
+            </div>
+
+            <div class="form-group">
+                <label>تکرار رمز عبور</label>
+                <input
+                    type="password"
+                    name="confirmPassword"
+                    minlength="8"
+                    maxlength="72"
+                    placeholder="رمز عبور را دوباره وارد کنید"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>نقش کاربر</label>
+                <select name="role" required>
+                    <option value="employee">کارمند</option>
+                    <option value="admin">مدیر سیستم</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>وضعیت حساب</label>
+                <select name="isActive" required>
+                    <option value="1">فعال</option>
+                    <option value="0">غیرفعال</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+                <button type="submit">ثبت کاربر جدید</button>
+
+                <a href="/admin/users" class="back">
+                    بازگشت به فهرست کاربران
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

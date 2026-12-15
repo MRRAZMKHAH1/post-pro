@@ -85,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
     });
+
     // FAQ آکاردئونی: باز و بسته شدن پرسش‌ها با صفحه‌کلید و ماوس
     document.querySelectorAll(".faq-question").forEach((button) => {
         button.addEventListener("click", () => {

@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت دسترسی کارمندان | پست پرو</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #002b55, #00509e);
+            color: white;
+            padding: 28px 6%;
+            box-shadow: 0 8px 25px rgba(0, 43, 85, .2);
+        }
+
+        .header-content {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,.4);
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #003366;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 23px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+            border-right: 4px solid #ffcc00;
+        }
+
+        .summary-card span {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .summary-card h2 {
+            margin-top: 12px;
+            font-size: 27px;
+            color: #003366;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            font-size: 19px;
+            color: #003366;
+        }
+
+        .employee-card {
+            background: white;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 7px 25px rgba(0,0,0,.055);
+            border: 1px solid #e2e8f0;
+        }
+
+        .employee-header {
+            padding: 22px 25px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .employee-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #dbeafe;
+            color: #00509e;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .employee-info h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .employee-info small {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .status {
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .permissions-body {
+            padding: 25px;
+        }
+
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 13px;
+        }
+
+        .permission {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            cursor: pointer;
+            transition: .2s;
+            font-size: 13px;
+        }
+
+        .permission:hover {
+            border-color: #00509e;
+            background: #f0f7ff;
+        }
+
+        .permission input {
+            width: 18px;
+            height: 18px;
+            accent-color: #00509e;
+            cursor: pointer;
+        }
+
+        .account-control {
+            margin-top: 25px;
+            padding: 17px;
+            background: #f8fafc;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .account-control strong {
+            font-size: 14px;
+        }
+
+        .account-control select {
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: inherit;
+            min-width: 160px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .save-btn {
+            border: none;
+            background: linear-gradient(120deg, #00509e, #003366);
+            color: white;
+            padding: 13px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .save-btn:hover {
+            background: #ffcc00;
+            color: #003366;
+            transform: translateY(-2px);
+        }
+
+        .empty {
+            background: white;
+            padding: 45px;
+            border-radius: 16px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media(max-width:600px) {
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .permissions-body {
+                padding: 16px;
+            }
+
+            .employee-header {
+                padding: 17px;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div>
+            <h1>مدیریت دسترسی کارمندان</h1>
+            <p>کنترل سطح دسترسی و وضعیت حساب کاربران سامانه پست پرو</p>
+        </div>
+
+        <a href="/admin" class="back-btn">بازگشت به پنل مدیریت ←</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="summary">
+        <div class="summary-card">
+            <span>تعداد کل کارمندان</span>
+            <h2><%= employees.length %></h2>
+        </div>
+
+        <div class="summary-card">
+            <span>حساب‌های فعال</span>
+            <h2><%= employees.filter(e => Number(e.IsActive) === 1).length %></h2>
+        </div>
+
+        <div class="summary-card">
+            <span>حساب‌های غیرفعال</span>
+            <h2><%= employees.filter(e => Number(e.IsActive) === 0).length %></h2>
+        </div>
+    </div>
+
+    <h2 class="section-title">فهرست کارمندان و سطح دسترسی</h2>
+
+    <% if (employees.length === 0) { %>
+
+        <div class="empty">
+            <h3>کارمندی ثبت نشده است</h3>
+            <p>ابتدا از بخش مدیریت کاربران، یک کارمند جدید ایجاد کنید.</p>
+        </div>
+
+    <% } %>
+
+    <% employees.forEach(employee => { %>
+
+        <section class="employee-card">
+
+            <div class="employee-header">
+                <div class="employee-info">
+                    <div class="avatar">👤</div>
+
+                    <div>
+                        <h3><%= employee.FullName %></h3>
+                        <small>
+                            نام کاربری: <%= employee.Username %>
+                            | شناسه: <%= employee.UserID %>
+                        </small>
+                    </div>
+                </div>
+
+                <span class="status <%= Number(employee.IsActive) === 1 ? 'active' : 'inactive' %>">
+                    <%= Number(employee.IsActive) === 1 ? 'حساب فعال' : 'حساب غیرفعال' %>
+                </span>
+            </div>
+
+            <form action="/admin/permissions/<%= employee.UserID %>" method="POST">
+
+                <div class="permissions-body">
+
+                    <div class="permissions-grid">
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanViewShipments" value="1"
+                                <%= Number(employee.CanViewShipments) === 1 ? 'checked' : '' %>>
+                            مشاهده مرسولات
+                        </label>
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanCreateShipments" value="1"
+                                <%= Number(employee.CanCreateShipments) === 1 ? 'checked' : '' %>>
+                            ثبت مرسوله جدید
+                        </label>
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanEditShipments" value="1"
+                                <%= Number(employee.CanEditShipments) === 1 ? 'checked' : '' %>>
+                            ویرایش مرسولات
+                        </label>
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanDeleteShipments" value="1"
+                                <%= Number(employee.CanDeleteShipments) === 1 ? 'checked' : '' %>>
+                            حذف مرسولات
+                        </label>
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanManageCustomers" value="1"
+                                <%= Number(employee.CanManageCustomers) === 1 ? 'checked' : '' %>>
+                            مدیریت مشتریان
+                        </label>
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanManageBranches" value="1"
+                                <%= Number(employee.CanManageBranches) === 1 ? 'checked' : '' %>>
+                            مدیریت شعب
+                        </label>
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanManageServices" value="1"
+                                <%= Number(employee.CanManageServices) === 1 ? 'checked' : '' %>>
+                            مدیریت خدمات
+                        </label>
+
+                        <label class="permission">
+                            <input type="checkbox" name="CanViewReports" value="1"
+                                <%= Number(employee.CanViewReports) === 1 ? 'checked' : '' %>>
+                            مشاهده گزارش‌ها
+                        </label>
+
+                    </div>
+
+                    <div class="account-control">
+                        <strong>وضعیت حساب کارمند</strong>
+
+                        <select name="IsActive" required>
+                            <option value="1" <%= Number(employee.IsActive) === 1 ? 'selected' : '' %>>
+                                فعال
+                            </option>
+
+                            <option value="0" <%= Number(employee.IsActive) === 0 ? 'selected' : '' %>>
+                                غیرفعال
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="save-btn">
+                            ذخیره تغییرات
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    <% }); %>
+
+</main>
+
+<footer>
+    سامانه مدیریت اداره پست | پست پرو
+</footer>
+
+</body>
+</html>

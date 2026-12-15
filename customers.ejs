@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت مشتریان | پست پرو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #003366, #0077b6);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px #00336630;
+        }
+
+        header h1 {
+            margin-bottom: 12px;
+            font-size: 26px;
+        }
+
+        header p {
+            color: #dbeafe;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 230px;
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .btn {
+            border: none;
+            padding: 13px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #ffcc00;
+            color: #003366;
+        }
+
+        .btn-edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 16px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px #0000000a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 17px 15px;
+            text-align: right;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        tr:hover td {
+            background: #f8fbff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0369a1;
+            text-decoration: none;
+        }
+
+        @media(max-width:600px) {
+            body { padding: 15px; }
+            header h1 { font-size: 21px; }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>مدیریت مشتریان</h1>
+        <p>سامانه هوشمند مدیریت اطلاعات مشتریان اداره پست پرو</p>
+    </header>
+
+    <div class="toolbar">
+        <input
+            type="text"
+            id="search"
+            class="search"
+            placeholder="جست‌وجو نام، کد ملی یا تلفن..."
+            onkeyup="searchCustomers()"
+        >
+
+        <a href="/admin/customers/new" class="btn btn-primary">
+            + ثبت مشتری جدید
+        </a>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>شناسه</th>
+                    <th>نام مشتری</th>
+                    <th>کد ملی</th>
+                    <th>شماره تماس</th>
+                    <th>آدرس</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTable">
+                <% if (customers && customers.length > 0) { %>
+
+                    <% customers.forEach(customer => { %>
+                        <tr>
+                            <td><%= customer.CustomerID %></td>
+                            <td><%= customer.FullName %></td>
+                            <td><%= customer.NationalCode || '-' %></td>
+                            <td><%= customer.Phone || '-' %></td>
+                            <td><%= customer.Address || '-' %></td>
+
+                            <td>
+                                <div class="actions">
+                                    <a
+                                        href="/admin/customers/<%= customer.CustomerID %>/edit"
+                                        class="btn btn-edit"
+                                    >ویرایش</a>
+
+                                    <form
+                                        action="/admin/customers/<%= customer.CustomerID %>/delete"
+                                        method="POST"
+                                        onsubmit="return confirm('آیا از حذف این مشتری مطمئن هستید؟')"
+                                    >
+                                        <button type="submit" class="btn btn-delete">
+                                            حذف
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" class="empty">
+                            هنوز مشتری‌ای ثبت نشده است.
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/admin" class="back">← بازگشت به پنل مدیریت</a>
+
+</div>
+
+<script>
+    function searchCustomers() {
+        const input = document.getElementById("search");
+        const filter = input.value.trim().toLowerCase();
+        const rows = document.querySelectorAll("#customerTable tr");
+
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

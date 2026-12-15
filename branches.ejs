@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت شعب | پست پرو</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366, #00509e);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 51, 102, .15);
+        }
+
+        .header h1 {
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px;
+            border: 1px solid #dbe3ed;
+            border-radius: 10px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 20px;
+            font-family: inherit;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #ffcc00;
+            color: #003366;
+            font-weight: bold;
+        }
+
+        .btn-edit {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 16px;
+            overflow-x: auto;
+            box-shadow: 0 5px 25px rgba(0,0,0,.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 17px 14px;
+            text-align: center;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eaf2fb;
+            color: #003366;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 22px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🏢 مدیریت شعب اداره پست</h1>
+        <p>مشاهده، ثبت، ویرایش و مدیریت شعب پستی</p>
+    </div>
+
+    <div class="toolbar">
+        <input
+            type="text"
+            id="searchInput"
+            class="search"
+            placeholder="جستجو بر اساس نام شعبه، شهر یا تلفن..."
+        >
+
+        <a href="/admin/branches/new" class="btn btn-primary">
+            + ثبت شعبه جدید
+        </a>
+    </div>
+
+    <div class="table-box">
+        <table id="branchesTable">
+            <thead>
+                <tr>
+                    <th>شناسه</th>
+                    <th>نام شعبه</th>
+                    <th>شهر</th>
+                    <th>آدرس</th>
+                    <th>تلفن</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% if (branches && branches.length > 0) { %>
+                    <% branches.forEach(branch => { %>
+                        <tr>
+                            <td><%= branch.BranchID %></td>
+                            <td><%= branch.BranchName %></td>
+                            <td><%= branch.City %></td>
+                            <td><%= branch.Address || '-' %></td>
+                            <td><%= branch.Phone || '-' %></td>
+                            <td>
+                                <div class="actions">
+                                    <a
+                                        href="/admin/branches/<%= branch.BranchID %>/edit"
+                                        class="btn btn-edit"
+                                    >ویرایش</a>
+
+                                    <form
+                                        method="POST"
+                                        action="/admin/branches/<%= branch.BranchID %>/delete"
+                                        onsubmit="return confirm('آیا از حذف این شعبه مطمئن هستید؟')"
+                                    >
+                                        <button type="submit" class="btn btn-delete">
+                                            حذف
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" class="empty">
+                            هنوز هیچ شعبه‌ای ثبت نشده است.
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('input', function () {
+        const search = this.value.trim().toLowerCase();
+
+        document.querySelectorAll('#branchesTable tbody tr').forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(search)
+                ? ''
+                : 'none';
+        });
+    });
+</script>
+
+</body>
+</html>

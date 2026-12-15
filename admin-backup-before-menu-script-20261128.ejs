@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | پست پرو</title>
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        .status-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 150px;
+        }
+
+        .status-select {
+            padding: 9px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            background: white;
+        }
+
+        .status-update-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            background: #087f5b;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .status-update-btn:hover {
+            background: #066849;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #e8f1ff;
+            color: #00509e;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        .user-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.user-info {
+    color: #00509e;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.logout-btn:hover {
+    background: #b02a37;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="admin-shell">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">📦</span>
+            <div>
+                <strong>پست پرو</strong>
+                <small>سامانه مدیریت پست</small>
+            </div>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">👤</div>
+            <div>
+                <strong><%= currentUser.fullName %></strong>
+                <small><%= currentUser.role === 'admin' ? 'مدیر سیستم' : 'کارمند' %></small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <span class="nav-title">منوی اصلی</span>
+
+            <a href="/" class="nav-link">
+                <span>🏠</span> صفحه اصلی
+            </a>
+
+            <% if (menuPermissions.CanViewShipments) { %>
+            <a href="/admin" class="nav-link active">
+                <span>📦</span> مدیریت مرسولات
+            </a>
+            <% } %>
+
+            <% if (menuPermissions.CanCreateShipments) { %>
+            <a href="/admin/shipments/new" class="nav-link">
+                <span>➕</span> ثبت مرسوله جدید
+            </a>
+            <% } %>
+
+            <% if (menuPermissions.CanManageCustomers) { %>
+            <a href="/admin/customers" class="nav-link">
+                <span>👥</span> مدیریت مشتریان
+            </a>
+            <% } %>
+
+            <% if (menuPermissions.CanManageBranches) { %>
+            <a href="/admin/branches" class="nav-link">
+                <span>🏢</span> مدیریت شعب
+            </a>
+            <% } %>
+
+            <% if (menuPermissions.CanManageServices) { %>
+            <a href="/admin/services" class="nav-link">
+                <span>⚙️</span> مدیریت خدمات
+            </a>
+            <% } %>
+
+            <% if (currentUser.role === 'admin') { %>
+            <span class="nav-title">مدیریت سیستم</span>
+
+            <a href="/admin/manager" class="nav-link">
+                <span>📊</span> مرکز کنترل مدیر
+            </a>
+
+            <a href="/admin/users" class="nav-link">
+                <span>👤</span> مدیریت کاربران
+            </a>
+
+            <a href="/admin/permissions" class="nav-link">
+                <span>🔐</span> سطح دسترسی
+            </a>
+            <% } %>
+        </nav>
+
+        <form action="/logout" method="POST" class="sidebar-logout">
+            <button type="submit">
+                🚪 خروج از حساب
+            </button>
+        </form>
+    </aside>
+
+    <div class="admin-main">
+        <header class="topbar">
+            <button type="button" class="sidebar-toggle" id="sidebarToggle"
+                    aria-label="باز و بسته کردن منو" aria-expanded="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div>
+                <h2>داشبورد مدیریت</h2>
+                <p>مدیریت هوشمند مرسولات پستی</p>
+            </div>
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                سامانه فعال است
+            </div>
+        </header>
+
+<main class="container admin-content">
+
+    <section class="welcome">
+        <h1>پنل مدیریت اداره پست</h1>
+        <p>مدیریت و کنترل مرسولات پستی سامانه</p>
+    </section>
+
+    <!-- آمار مرسولات -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>کل مرسولات</span>
+            <h2><%= shipments.length %></h2>
+        </div>
+
+        <div class="stat-card">
+            <span>ثبت اولیه</span>
+            <h2><%= shipments.filter(s => s.Status === 'ثبت اولیه').length %></h2>
+        </div>
+
+        <div class="stat-card">
+            <span>در حال ارسال</span>
+            <h2><%= shipments.filter(s => s.Status === 'در حال ارسال').length %></h2>
+        </div>
+
+        <div class="stat-card">
+            <span>تحویل شده</span>
+            <h2><%= shipments.filter(s => s.Status === 'تحویل شده').length %></h2>
+        </div>
+
+    </section>
+
+    <!-- مدیریت مرسولات -->
+
+    <section class="management">
+
+        <div class="section-header">
+            <h2>مدیریت مرسولات</h2>
+
+            <a href="/admin/shipments/new" class="add-btn">
+                + ثبت مرسوله جدید
+            </a>
+        </div>
+
+        <!-- جست‌وجو -->
+
+        <form action="/admin" method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="جست‌وجو با کد رهگیری یا نام مشتری..."
+                value="<%= search || '' %>"
+            >
+
+            <button type="submit">جست‌وجو</button>
+
+        </form>
+
+        <!-- جدول -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>کد رهگیری</th>
+                        <th>فرستنده</th>
+                        <th>گیرنده</th>
+                        <th>وزن</th>
+                        <th>هزینه</th>
+                        <th>وضعیت فعلی</th>
+                        <th>تغییر وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% shipments.forEach((item, index) => { %>
+
+                    <tr>
+
+                        <td><%= index + 1 %></td>
+
+                        <td><%= item.TrackingCode %></td>
+
+                        <td><%= item.SenderName || 'نامشخص' %></td>
+
+                        <td><%= item.ReceiverName || 'نامشخص' %></td>
+
+                        <td><%= item.Weight %> کیلوگرم</td>
+
+                        <td>
+                            <%= Number(item.ShippingCost).toLocaleString('fa-IR') %>
+                            تومان
+                        </td>
+
+                        <td>
+                            <span class="status">
+                                <%= item.Status %>
+                            </span>
+                        </td>
+
+                        <!-- فرم تغییر وضعیت -->
+
+                        <td>
+
+                            <form
+                                action="/admin/shipments/<%= item.ShipmentID %>/status"
+                                method="POST"
+                                class="status-form"
+                            >
+
+                                <select
+                                    name="status"
+                                    class="status-select"
+                                    required
+                                >
+
+                                    <option value="ثبت اولیه"
+                                        <%= item.Status === 'ثبت اولیه' ? 'selected' : '' %>>
+                                        ثبت اولیه
+                                    </option>
+
+                                    <option value="دریافت از فرستنده"
+                                        <%= item.Status === 'دریافت از فرستنده' ? 'selected' : '' %>>
+                                        دریافت از فرستنده
+                                    </option>
+
+                                    <option value="ورود به مرکز تجزیه"
+                                        <%= item.Status === 'ورود به مرکز تجزیه' ? 'selected' : '' %>>
+                                        ورود به مرکز تجزیه
+                                    </option>
+
+                                    <option value="ارسال به مقصد"
+                                        <%= item.Status === 'ارسال به مقصد' ? 'selected' : '' %>>
+                                        ارسال به مقصد
+                                    </option>
+
+                                    <option value="تحویل به مأمور توزیع"
+                                        <%= item.Status === 'تحویل به مأمور توزیع' ? 'selected' : '' %>>
+                                        تحویل به مأمور توزیع
+                                    </option>
+
+                                    <option value="تحویل شده"
+                                        <%= item.Status === 'تحویل شده' ? 'selected' : '' %>>
+                                        تحویل شده
+                                    </option>
+
+                                </select>
+
+                                <button
+                                    type="submit"
+                                    class="status-update-btn"
+                                >
+                                    ثبت وضعیت
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <!-- عملیات -->
+
+                        <td class="actions">
+
+                            <a
+                                href="/tracking?code=<%= encodeURIComponent(item.TrackingCode) %>"
+                                class="edit-btn"
+                            >
+                                مشاهده رهگیری
+                            </a>
+
+                            <a
+                                href="/admin/shipments/<%= item.ShipmentID %>/edit"
+                                class="edit-btn"
+                            >
+                                ویرایش
+                            </a>
+
+                            <form
+                                action="/admin/shipments/<%= item.ShipmentID %>/delete"
+                                method="POST"
+                                onsubmit="return confirm('آیا از حذف این مرسوله مطمئن هستید؟')"
+                            >
+
+                                <button type="submit" class="delete-btn">
+                                    حذف
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    <% }) %>
+
+                    <% if (shipments.length === 0) { %>
+
+                    <tr>
+                        <td colspan="9">
+                            هیچ مرسوله‌ای یافت نشد.
+                        </td>
+                    </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+    </div>
+</div>
+
+<footer>
+    <p>© سامانه مدیریت پست پرو</p>
+</footer>
+
+</body>
+</html>

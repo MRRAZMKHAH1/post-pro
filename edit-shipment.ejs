@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ویرایش مرسوله | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, sans-serif;
+            background: #f1f5fb;
+            color: #183451;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 18px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #003366;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #0077cc;
+            box-shadow: 0 0 0 3px rgba(0,119,204,.1);
+        }
+
+        input[readonly] {
+            background: #edf2f8;
+            color: #555;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button, .cancel {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        button {
+            background: #00509e;
+            color: white;
+        }
+
+        button:hover {
+            background: #003b75;
+        }
+
+        .cancel {
+            background: #e9eef5;
+            color: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<header>
+    <h2>📦 پست پرو</h2>
+
+    <nav>
+        <a href="/">صفحه اصلی</a>
+        <a href="/admin">پنل مدیریت</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="form-card">
+
+        <h1>ویرایش اطلاعات مرسوله</h1>
+
+        <p class="subtitle">
+            اطلاعات مرسوله را بررسی و در صورت نیاز اصلاح کنید.
+        </p>
+
+        <form action="/admin/shipments/<%= shipment.ShipmentID %>/edit" method="POST">
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label>کد رهگیری</label>
+                    <input
+                        type="text"
+                        value="<%= shipment.TrackingCode %>"
+                        readonly
+                    >
+                </div>
+
+                <div class="field">
+                    <label>فرستنده</label>
+
+                    <select name="senderID" required>
+                        <% customers.forEach(customer => { %>
+                            <option
+                                value="<%= customer.CustomerID %>"
+                                <%= Number(shipment.SenderID) === Number(customer.CustomerID) ? 'selected' : '' %>
+                            >
+                                <%= customer.FullName %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>گیرنده</label>
+
+                    <select name="receiverID" required>
+                        <% customers.forEach(customer => { %>
+                            <option
+                                value="<%= customer.CustomerID %>"
+                                <%= Number(shipment.ReceiverID) === Number(customer.CustomerID) ? 'selected' : '' %>
+                            >
+                                <%= customer.FullName %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>شعبه</label>
+
+                    <select name="branchID" required>
+                        <% branches.forEach(branch => { %>
+                            <option
+                                value="<%= branch.BranchID %>"
+                                <%= Number(shipment.BranchID) === Number(branch.BranchID) ? 'selected' : '' %>
+                            >
+                                <%= branch.BranchName %> - <%= branch.City %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>نوع سرویس</label>
+
+                    <select name="serviceID" required>
+                        <% services.forEach(service => { %>
+                            <option
+                                value="<%= service.ServiceID %>"
+                                <%= Number(shipment.ServiceID) === Number(service.ServiceID) ? 'selected' : '' %>
+                            >
+                                <%= service.ServiceName %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>وزن مرسوله (کیلوگرم)</label>
+
+                    <input
+                        type="number"
+                        name="weight"
+                        step="0.01"
+                        min="0.01"
+                        value="<%= shipment.Weight %>"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>هزینه ارسال (تومان)</label>
+
+                    <input
+                        type="number"
+                        name="shippingCost"
+                        min="0"
+                        step="1"
+                        value="<%= shipment.ShippingCost %>"
+                        required
+                    >
+                </div>
+
+                <div class="field full">
+                    <label>آدرس مبدأ</label>
+
+                    <input
+                        type="text"
+                        name="originAddress"
+                        maxlength="500"
+                        value="<%= shipment.OriginAddress %>"
+                        required
+                    >
+                </div>
+
+                <div class="field full">
+                    <label>آدرس مقصد</label>
+
+                    <input
+                        type="text"
+                        name="destinationAddress"
+                        maxlength="500"
+                        value="<%= shipment.DestinationAddress %>"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit">
+                    ذخیره تغییرات
+                </button>
+
+                <a href="/admin" class="cancel">
+                    بازگشت به پنل مدیریت
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    © سامانه مدیریت پست پرو
+</footer>
+
+</body>
+</html>

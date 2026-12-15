@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#061529">
+    <title>نیاز به ورود | Post Pro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: 20px;
+            color: #f5f9ff;
+            font-family: Vazirmatn, Tahoma, sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, #00d4ff20, transparent 35%),
+                radial-gradient(circle at 85% 85%, #267cff25, transparent 38%),
+                linear-gradient(135deg, #030916, #0a203b, #061529);
+        }
+
+        .grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .13;
+            background-image:
+                linear-gradient(#00d4ff22 1px, transparent 1px),
+                linear-gradient(90deg, #00d4ff22 1px, transparent 1px);
+            background-size: 45px 45px;
+            mask-image: linear-gradient(to bottom, black, transparent);
+        }
+
+        .orb {
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .2;
+            pointer-events: none;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+
+        .orb.one {
+            background: #00d4ff;
+            top: -150px;
+            right: -90px;
+        }
+
+        .orb.two {
+            background: #176bff;
+            bottom: -160px;
+            left: -90px;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            to { transform: translate(45px, 30px) scale(1.2); }
+        }
+
+        .gate {
+            position: relative;
+            z-index: 2;
+            width: min(100%, 490px);
+            padding: 38px 32px;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 28px;
+            background: rgba(12,32,57,.78);
+            box-shadow: 0 30px 90px #0008,
+                        inset 0 1px 0 #ffffff12;
+            backdrop-filter: blur(25px);
+        }
+
+        .gate::before {
+            content: "";
+            position: absolute;
+            top: -130px;
+            right: -80px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: #00d4ff13;
+            filter: blur(45px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            margin-bottom: 35px;
+            direction: ltr;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: #061529;
+            font-weight: 1000;
+            background: linear-gradient(135deg,#00e5ff,#267cff);
+            box-shadow: 0 6px 25px #00d4ff45;
+        }
+
+        .brand-text {
+            text-align: left;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .brand-text small {
+            display: block;
+            margin-top: 3px;
+            color: #91a8c4;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+
+        .lock-stage {
+            position: relative;
+            width: 125px;
+            height: 125px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 25px;
+            border: 1px solid #00d4ff55;
+            border-radius: 50%;
+            background: #00d4ff0b;
+            box-shadow: 0 0 35px #00d4ff20;
+        }
+
+        .lock-stage::before {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border: 1px dashed #00d4ff50;
+            border-radius: 50%;
+            animation: rotate 18s linear infinite;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .lock-icon {
+            width: 80px;
+            height: 80px;
+            display: grid;
+            place-items: center;
+            border-radius: 25px;
+            font-size: 37px;
+            background: linear-gradient(145deg,#00d4ff,#176bff);
+            box-shadow: 0 12px 30px #006aff45;
+        }
+
+        .eyebrow {
+            color: #00d4ff;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            margin: 12px 0;
+            font-size: clamp(22px,5vw,29px);
+            font-weight: 900;
+        }
+
+        .description {
+            max-width: 365px;
+            margin: 0 auto;
+            color: #9bb0c9;
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        .warning {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0;
+            padding: 14px;
+            border: 1px solid #ffcc0030;
+            border-radius: 14px;
+            text-align: right;
+            background: #ffcc000b;
+        }
+
+        .warning-icon {
+            flex: 0 0 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: #ffdc68;
+            background: #ffcc0018;
+            font-size: 19px;
+        }
+
+        .warning-text strong {
+            display: block;
+            color: #ffdf76;
+            font-size: 11px;
+        }
+
+        .warning-text small {
+            color: #9bb0c9;
+            font-size: 10px;
+        }
+
+        .actions {
+            display: grid;
+            gap: 12px;
+        }
+
+        .btn {
+            min-height: 51px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border: 1px solid transparent;
+            border-radius: 13px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 900;
+            transition: .25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .primary {
+            color: #061529;
+            background: linear-gradient(110deg,#00e5ff,#72acff);
+            box-shadow: 0 8px 25px #00d4ff25;
+        }
+
+        .secondary {
+            color: #dceaff;
+            border-color: #ffffff18;
+            background: #ffffff08;
+        }
+
+        .secondary:hover {
+            border-color: #00d4ff55;
+            background: #00d4ff10;
+        }
+
+        .footer {
+            margin-top: 28px;
+            color: #7189a5;
+            font-size: 10px;
+        }
+
+        @media(max-width:480px) {
+            .gate { padding: 30px 20px; }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+    <div class="grid"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="gate">
+
+        <div class="brand">
+            <div class="brand-icon">PP</div>
+            <div class="brand-text">
+                POST PRO
+                <small>SMART POST MANAGEMENT SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="lock-stage">
+            <div class="lock-icon">🔐</div>
+        </div>
+
+        <div class="eyebrow">SECURE PROFILE ACCESS</div>
+
+        <h1>ابتدا وارد حساب کاربری شوید!</h1>
+
+        <p class="description">
+            برای مشاهده اطلاعات پروفایل و مشخصات حساب کاربری،
+            ابتدا باید با نام کاربری و رمز عبور خود وارد سامانه شوید.
+        </p>
+
+        <div class="warning">
+            <div class="warning-icon">⚠</div>
+            <div class="warning-text">
+                <strong>دسترسی محدود است</strong>
+                <small>شما در حال حاضر وارد حساب کاربری نشده‌اید.</small>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a class="btn primary" href="/login">
+                🔑 ورود به حساب کاربری
+                <span>←</span>
+            </a>
+
+            <a class="btn secondary" href="/">
+                بازگشت به صفحه اصلی
+            </a>
+        </div>
+
+        <div class="footer">
+            POST PRO · سامانه هوشمند مدیریت اداره پست
+        </div>
+
+    </main>
+
+</body>
+</html>

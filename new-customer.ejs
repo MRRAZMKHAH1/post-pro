@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت مشتری جدید | پست پرو</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+            padding: 35px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366, #087eb5);
+            color: white;
+            padding: 28px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px #00336625;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #dbeafe;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #00000008;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+            background: #fafcff;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #087eb5;
+            box-shadow: 0 0 0 3px #087eb520;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button, .back {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        button {
+            background: #ffcc00;
+            color: #003366;
+        }
+
+        button:hover {
+            background: #f0bd00;
+        }
+
+        .back {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        @media(max-width: 500px) {
+            .buttons {
+                flex-direction: column;
+            }
+
+            .form-box {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>ثبت مشتری جدید</h1>
+        <p>فرم ثبت اطلاعات مشتری در سامانه هوشمند پست پرو</p>
+    </div>
+
+    <div class="form-box">
+
+        <form action="/admin/customers/new" method="POST">
+
+            <div class="form-group">
+                <label>نام و نام خانوادگی *</label>
+                <input
+                    type="text"
+                    name="fullName"
+                    placeholder="مثلاً محمد رضایی"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>کد ملی</label>
+                <input
+                    type="text"
+                    name="nationalCode"
+                    placeholder="کد ملی ۱۰ رقمی"
+                    maxlength="10"
+                    pattern="[0-9]{10}"
+                    inputmode="numeric"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>شماره تلفن *</label>
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="مثلاً 09120000000"
+                    maxlength="20"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>آدرس مشتری</label>
+                <textarea
+                    name="address"
+                    placeholder="آدرس کامل مشتری را وارد کنید..."
+                    maxlength="500"
+                ></textarea>
+            </div>
+
+            <div class="buttons">
+                <button type="submit">ثبت اطلاعات مشتری</button>
+                <a href="/admin/customers" class="back">بازگشت</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

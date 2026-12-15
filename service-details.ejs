@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات خدمت | پست پرو</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #003366, #00509e);
+            color: white;
+            padding: 30px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .details {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.06);
+        }
+
+        .detail-item {
+            padding: 20px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-item strong {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .detail-item span {
+            color: #003366;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .description {
+            line-height: 2;
+            font-weight: normal !important;
+            color: #475569 !important;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 12px !important;
+        }
+
+        .active {
+            background: #dcfce7;
+            color: #166534 !important;
+        }
+
+        .inactive {
+            background: #fee2e2;
+            color: #991b1b !important;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .btn-edit {
+            background: #ffcc00;
+            color: #003366;
+            font-weight: bold;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .details {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/theme-runtime.css">
+    <script src="/js/theme-runtime.js" defer></script></head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📦 جزئیات خدمت پستی</h1>
+        <p>مشاهده اطلاعات کامل خدمت انتخاب‌شده در سامانه پست پرو</p>
+    </div>
+
+    <div class="details">
+
+        <div class="detail-item">
+            <strong>شناسه خدمت:</strong>
+            <span><%= service.ServiceID %></span>
+        </div>
+
+        <div class="detail-item">
+            <strong>نام خدمت:</strong>
+            <span><%= service.ServiceName %></span>
+        </div>
+
+        <div class="detail-item">
+            <strong>هزینه پایه:</strong>
+            <span>
+                <%= Number(service.BasePrice || 0).toLocaleString('fa-IR') %>
+                تومان
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <strong>توضیحات:</strong>
+            <span class="description">
+                <%= service.Description || 'توضیحاتی ثبت نشده است.' %>
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <strong>وضعیت خدمت:</strong>
+
+            <% if (service.IsActive) { %>
+                <span class="status active">فعال</span>
+            <% } else { %>
+                <span class="status inactive">غیرفعال</span>
+            <% } %>
+        </div>
+
+        <div class="buttons">
+            <a href="/admin/services/<%= service.ServiceID %>/edit"
+               class="btn btn-edit">
+                ✏️ ویرایش خدمت
+            </a>
+
+            <a href="/admin/services" class="btn btn-back">
+                بازگشت به خدمات
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

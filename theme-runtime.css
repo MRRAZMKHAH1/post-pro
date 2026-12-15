@@ -1,0 +1,238 @@
+/* =====================================
+   POST PRO GLOBAL THEME ENGINE
+===================================== */
+
+:root {
+    --pp-accent: #00d4ff;
+    --pp-bg: #071629;
+    --pp-panel: #102b48;
+    --pp-panel-light: #173b5c;
+    --pp-text: #f5f9ff;
+    --pp-muted: #91a8c4;
+    --pp-border: rgba(255,255,255,.10);
+    --pp-shadow: 0 16px 38px rgba(0,0,0,.20);
+
+    --bg: var(--pp-bg);
+    --panel: var(--pp-panel);
+    --panel-light: var(--pp-panel-light);
+    --primary: var(--pp-accent);
+    --cyan: var(--pp-accent);
+    --text: var(--pp-text);
+    --muted: var(--pp-muted);
+    --border: var(--pp-border);
+}
+
+/* Ocean */
+html[data-postpro-theme="ocean"] {
+    color-scheme: dark;
+    --pp-bg: #071629;
+    --pp-panel: #102b48;
+    --pp-panel-light: #173b5c;
+    --pp-text: #f5f9ff;
+    --pp-muted: #91a8c4;
+    --pp-border: rgba(0,212,255,.15);
+    --pp-accent: #00d4ff;
+}
+
+/* Violet */
+html[data-postpro-theme="violet"] {
+    color-scheme: dark;
+    --pp-bg: #130d23;
+    --pp-panel: #25183d;
+    --pp-panel-light: #392550;
+    --pp-text: #fff5ff;
+    --pp-muted: #c0a6d4;
+    --pp-border: rgba(206,145,255,.18);
+    --pp-accent: #ce91ff;
+}
+
+/* Emerald */
+html[data-postpro-theme="emerald"] {
+    color-scheme: dark;
+    --pp-bg: #081f1a;
+    --pp-panel: #123d31;
+    --pp-panel-light: #1d5543;
+    --pp-text: #effff7;
+    --pp-muted: #9bcab6;
+    --pp-border: rgba(96,219,165,.18);
+    --pp-accent: #60dba5;
+}
+
+/* Sunset */
+html[data-postpro-theme="sunset"] {
+    color-scheme: dark;
+    --pp-bg: #29151b;
+    --pp-panel: #4a2628;
+    --pp-panel-light: #63352e;
+    --pp-text: #fff7e8;
+    --pp-muted: #d8b8a4;
+    --pp-border: rgba(255,211,78,.20);
+    --pp-accent: #ffd34e;
+}
+
+/* Crystal */
+html[data-postpro-theme="crystal"] {
+    color-scheme: light;
+    --pp-bg: #edf3fb;
+    --pp-panel: #ffffff;
+    --pp-panel-light: #e1eaf5;
+    --pp-text: #17304e;
+    --pp-muted: #71839a;
+    --pp-border: rgba(40,123,234,.17);
+    --pp-accent: #287bea;
+}
+
+/* Graphite */
+html[data-postpro-theme="graphite"] {
+    color-scheme: dark;
+    --pp-bg: #101012;
+    --pp-panel: #29282d;
+    --pp-panel-light: #39373d;
+    --pp-text: #fff4f5;
+    --pp-muted: #b4a7aa;
+    --pp-border: rgba(255,89,108,.20);
+    --pp-accent: #ff596c;
+}
+
+/* Custom accent supplied by user */
+html[data-postpro-accent] {
+    --pp-accent: var(--postpro-custom-accent, var(--pp-accent));
+    --primary: var(--pp-accent);
+    --cyan: var(--pp-accent);
+}
+
+/* Global page colors */
+html[data-postpro-theme] body {
+    color: var(--pp-text);
+    background-color: var(--pp-bg);
+}
+
+/* Common surfaces across Post Pro pages */
+html[data-postpro-theme] body .sidebar,
+html[data-postpro-theme] body .topbar,
+html[data-postpro-theme] body .header,
+html[data-postpro-theme] body .card,
+html[data-postpro-theme] body .panel,
+html[data-postpro-theme] body .stat-card,
+html[data-postpro-theme] body .dashboard-card,
+html[data-postpro-theme] body .tracking-card,
+html[data-postpro-theme] body .form-card,
+html[data-postpro-theme] body .content-card,
+html[data-postpro-theme] body .table-container,
+html[data-postpro-theme] body .table-wrapper,
+html[data-postpro-theme] body .profile,
+html[data-postpro-theme] body .welcome,
+html[data-postpro-theme] body .info-card,
+html[data-postpro-theme] body .shipment-card,
+html[data-postpro-theme] body .permission-card {
+    background-color: var(--pp-panel);
+    border-color: var(--pp-border);
+}
+
+/* Shared text */
+html[data-postpro-theme] body {
+    color: var(--pp-text);
+}
+
+html[data-postpro-theme] body h1,
+html[data-postpro-theme] body h2,
+html[data-postpro-theme] body h3,
+html[data-postpro-theme] body h4,
+html[data-postpro-theme] body strong {
+    color: inherit;
+}
+
+html[data-postpro-theme] body small,
+html[data-postpro-theme] body .muted {
+    color: var(--pp-muted);
+}
+
+/* Shared interactive accents */
+html[data-postpro-theme] body .primary-btn,
+html[data-postpro-theme] body .btn-primary,
+html[data-postpro-theme] body .button-primary,
+html[data-postpro-theme] body .submit-btn {
+    border-color: var(--pp-accent);
+}
+
+html[data-postpro-theme] body a:hover {
+    border-color: var(--pp-accent);
+}
+
+/* Tables */
+html[data-postpro-theme] body table th {
+    border-color: var(--pp-border);
+}
+
+html[data-postpro-theme] body table td {
+    border-color: var(--pp-border);
+}
+
+/* Glass style */
+html[data-postpro-style="glass"] body .card,
+html[data-postpro-style="glass"] body .panel,
+html[data-postpro-style="glass"] body .sidebar,
+html[data-postpro-style="glass"] body .topbar,
+html[data-postpro-style="glass"] body .profile,
+html[data-postpro-style="glass"] body .stat-card {
+    backdrop-filter: blur(18px);
+    box-shadow: var(--pp-shadow);
+}
+
+/* Neon style */
+html[data-postpro-style="neon"] body .card,
+html[data-postpro-style="neon"] body .panel,
+html[data-postpro-style="neon"] body .tracking-card,
+html[data-postpro-style="neon"] body .stat-card {
+    border-color: var(--pp-accent);
+    box-shadow: 0 0 19px color-mix(in srgb, var(--pp-accent) 20%, transparent);
+}
+
+/* Minimal style */
+html[data-postpro-style="minimal"] body .card,
+html[data-postpro-style="minimal"] body .panel,
+html[data-postpro-style="minimal"] body .tracking-card,
+html[data-postpro-style="minimal"] body .stat-card {
+    box-shadow: none;
+    backdrop-filter: none;
+    border-radius: 6px;
+}
+
+/* 3D style */
+html[data-postpro-style="depth3d"] body .card,
+html[data-postpro-style="depth3d"] body .panel,
+html[data-postpro-style="depth3d"] body .stat-card {
+    box-shadow: 0 14px 0 color-mix(in srgb, var(--pp-bg) 85%, black),
+                0 20px 35px rgba(0,0,0,.25);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+html[data-postpro-style="depth3d"] body .card:hover,
+html[data-postpro-style="depth3d"] body .panel:hover,
+html[data-postpro-style="depth3d"] body .stat-card:hover {
+    transform: translateY(-5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-postpro-theme] *,
+    html[data-postpro-theme] *::before,
+    html[data-postpro-theme] *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* POST PRO - GLOBAL FORM TEXT VISIBILITY FIX */
+html[data-postpro-theme] body input:not([type="checkbox"]):not([type="radio"]),
+html[data-postpro-theme] body select,
+html[data-postpro-theme] body textarea,
+html[data-postpro-theme] body select option {
+    color: #183451 !important;
+    -webkit-text-fill-color: #183451;
+}
+
+html[data-postpro-theme] body input::placeholder,
+html[data-postpro-theme] body textarea::placeholder {
+    color: #718096 !important;
+    -webkit-text-fill-color: #718096;
+}
+
