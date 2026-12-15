@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061d38">
+<title>رهگیری هوشمند | پست پرو</title>
+<style>
+:root{--primary:#061d38;--primary2:#0b4778;--accent:#12b7f1;--gold:#f5c451;--success:#20b879;--light:#f3f7fb;--text:#24364b;--muted:#6b7c90;--danger:#dc4c55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,"Segoe UI",sans-serif;background:var(--light);color:var(--text);line-height:1.9;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.navbar{position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:15px clamp(18px,7vw,100px);background:#ffffffed;backdrop-filter:blur(15px);box-shadow:0 7px 25px #06244812}
+.logo{font-size:1.55rem;font-weight:900;color:var(--primary);letter-spacing:1px}.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}.nav-links a{font-size:.92rem;font-weight:700;transition:.25s}.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.menu-toggle{display:none;border:0;background:var(--primary);color:#fff;border-radius:11px;padding:9px 13px;font-size:1.2rem;cursor:pointer}
+.tracking-hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;padding:90px 20px 115px;background:linear-gradient(115deg,rgba(2,20,43,.94),rgba(0,79,139,.8)),url("https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1800&q=85") center/cover}
+.tracking-hero:before,.tracking-hero:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff35;border-radius:50%;width:320px;height:320px;top:-190px;right:8%;animation:rotate 20s linear infinite}.tracking-hero:after{width:440px;height:440px;top:auto;right:auto;left:-180px;bottom:-320px}
+.hero-content{animation:rise .8s both}.hero-tag{display:inline-block;border:1px solid #ffffff55;background:#ffffff18;padding:6px 16px;border-radius:40px;font-size:.85rem;margin-bottom:17px;backdrop-filter:blur(8px)}
+.tracking-hero h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:10px;text-shadow:0 8px 25px #0005}.tracking-hero p{color:#e0f1ff;font-size:1.05rem}
+.tracking-shell{max-width:850px;margin:-55px auto 60px;padding:0 20px;position:relative;z-index:2}
+.search-container{background:#fff;padding:25px;border-radius:22px;box-shadow:0 18px 50px #0828491c;display:flex;gap:12px;border:1px solid #eaf0f6}
+.input-wrap{position:relative;flex:1}.input-wrap input{width:100%;height:56px;padding:0 18px;border:2px solid #e8eef4;border-radius:13px;font:inherit;font-size:1rem;outline:none;transition:.25s;direction:ltr;text-align:left}.input-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 4px #12b7f11b}
+.search-btn{min-width:145px;border:0;border-radius:13px;background:linear-gradient(135deg,#12b7f1,#087bb9);color:#fff;font:inherit;font-weight:900;padding:0 24px;cursor:pointer;box-shadow:0 10px 25px #12a9e83b;transition:.25s}.search-btn:hover{transform:translateY(-3px);filter:brightness(1.05)}.search-btn:disabled{opacity:.7;cursor:wait;transform:none}
+.hint{font-size:.8rem;color:var(--muted);margin:10px 5px 0}
+.error-msg{display:none;background:#fff0f0;border:1px solid #ffd4d4;color:var(--danger);padding:13px 17px;border-radius:12px;margin-top:16px;text-align:center}
+.tracking-results{display:none;margin-top:28px;animation:rise .5s both}
+.result-head{background:linear-gradient(120deg,#082747,#0b4b7b);color:#fff;padding:22px 25px;border-radius:19px 19px 0 0;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.result-head h2{font-size:1.15rem}.tracking-code{direction:ltr;font-weight:900;color:var(--gold);letter-spacing:1px}
+.status-pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff20;border:1px solid #ffffff35;border-radius:30px;padding:5px 12px;font-size:.78rem}
+.progress-card{background:#fff;padding:24px;border-radius:0 0 19px 19px;box-shadow:0 15px 35px #0828490d}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.86rem;margin-bottom:10px}.progress-track{height:9px;background:#e9f0f5;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:50%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--success));transition:width 1s ease}
+.timeline{position:relative;list-style:none;padding:26px 0 5px}
+.timeline:before{content:"";position:absolute;right:15px;top:30px;bottom:25px;width:3px;background:#e2eaf1;border-radius:5px}
+.timeline-item{position:relative;padding:0 52px 27px 0;min-height:75px}.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;right:5px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff;border:4px solid #cbd7e2;z-index:1;transition:.3s}
+.timeline-item.completed .timeline-dot{background:var(--success);border-color:var(--success);box-shadow:0 0 0 5px #20b8791a}
+.timeline-content{background:#f9fbfd;border:1px solid #edf1f5;padding:13px 17px;border-radius:13px;transition:.3s}.timeline-item.completed .timeline-content{border-color:#d8f3e7;background:#fbfffd}
+.timeline-content h4{color:var(--primary);font-size:.98rem}.timeline-content p{font-size:.84rem;color:var(--muted);margin-top:3px}
+.timeline-item.pending .timeline-content{opacity:.7}
+.disclaimer{font-size:.78rem;color:var(--muted);margin-top:18px;text-align:center}
+footer{background:#04172d;color:#d8e7f6;text-align:center;padding:28px 20px;margin-top:50px}footer strong{color:#fff}
+.back-top{position:fixed;left:20px;bottom:20px;width:47px;height:47px;border:0;border-radius:14px;background:var(--primary);color:#fff;font-size:1.3rem;box-shadow:0 8px 25px #001b3540;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;z-index:900}.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes rotate{to{transform:rotate(360deg)}}
+@media(max-width:650px){.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;right:15px;left:15px;background:#fff;padding:18px;border-radius:15px;box-shadow:0 15px 35px #09284920;flex-direction:column;align-items:stretch;gap:14px}.nav-links.open{display:flex}.nav-links li{margin:0}.tracking-hero{padding:75px 18px 95px}.search-container{margin:0;flex-direction:column;padding:18px}.search-btn{height:52px}.tracking-shell{margin-top:-42px}.result-head{align-items:flex-start;flex-direction:column}.progress-card{padding:18px}.timeline-item{padding-right:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="index.html">POST <span>PRO</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="smart-tracking.html" class="active">رهگیری</a></li>
+    <li><a href="security.html">امنیت</a></li>
+    <li><a href="services.html">خدمات</a></li>
+  </ul>
+</nav>
+
+<header class="tracking-hero">
+  <div class="hero-content">
+    <span class="hero-tag">📦 سامانه پیگیری مرسولات POST PRO</span>
+    <h1>رهگیری هوشمند مرسوله</h1>
+    <p>کد رهگیری را وارد کنید و مراحل ثبت‌شده ارسال را مشاهده کنید.</p>
+  </div>
+</header>
+
+<main class="tracking-shell">
+  <form class="search-container" id="trackingForm" novalidate>
+    <div class="input-wrap">
+      <input type="text" id="trackInput" placeholder="مثال: PP-123456" autocomplete="off" spellcheck="false" aria-label="کد رهگیری مرسوله">
+      <p class="hint">برای آزمایش نمایشی، کدی با قالب PP- و حداقل ۶ رقم وارد کنید.</p>
+    </div>
+    <button class="search-btn" id="searchBtn" type="submit">🔎 رهگیری مرسوله</button>
+  </form>
+
+  <div id="errorMsg" class="error-msg" role="alert">کد رهگیری معتبر نیست. قالب صحیح نمونه: PP-123456</div>
+
+  <section class="tracking-results" id="results" aria-live="polite">
+    <div class="result-head">
+      <div><h2>وضعیت مرسوله</h2><div class="tracking-code" id="resultCode">PP-123456</div></div>
+      <span class="status-pill" id="statusPill">● در حال پردازش</span>
+    </div>
+    <div class="progress-card">
+      <div class="progress-meta"><span>پیشرفت مراحل ارسال</span><strong id="progressText">۵۰٪</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <ol class="timeline">
+        <li class="timeline-item completed">
+          <span class="timeline-dot"></span>
+          <div class="timeline-content"><h4>ثبت سفارش</h4><p>مرسوله در سامانه ثبت شده است.</p></div>
+        </li>
+        <li class="timeline-item completed">
+          <span class="timeline-dot"></span>
+          <div class="timeline-content"><h4>دریافت در مرکز پردازش</h4><p>مرسوله برای آماده‌سازی ارسال دریافت شده است.</p></div>
+        </li>
+        <li class="timeline-item" id="step3">
+          <span class="timeline-dot"></span>
+          <div class="timeline-content"><h4>در مسیر ارسال</h4><p>مرسوله در انتظار ثبت مرحله بعدی است.</p></div>
+        </li>
+        <li class="timeline-item" id="step4">
+          <span class="timeline-dot"></span>
+          <div class="timeline-content"><h4>تحویل به گیرنده</h4><p>هنوز تحویل نهایی ثبت نشده است.</p></div>
+        </li>
+      </ol>
+      <p class="disclaimer">این صفحه نسخه نمایشی رابط رهگیری است؛ اطلاعات واقعی مرسوله فقط با اتصال به سامانه و پایگاه داده پستی نمایش داده می‌شود.</p>
+    </div>
+  </section>
+</main>
+
+<footer><p><strong>POST PRO</strong> | سامانه هوشمند رهگیری مرسولات</p></footer>
+<button class="back-top" id="backTop" aria-label="بازگشت به بالا">↑</button>
+
+<script>
+const form=document.getElementById('trackingForm');
+const input=document.getElementById('trackInput');
+const results=document.getElementById('results');
+const error=document.getElementById('errorMsg');
+const searchBtn=document.getElementById('searchBtn');
+const step3=document.getElementById('step3');
+const step4=document.getElementById('step4');
+const progressFill=document.getElementById('progressFill');
+const progressText=document.getElementById('progressText');
+const statusPill=document.getElementById('statusPill');
+let progressTimer;
+
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const code=input.value.trim().toUpperCase();
+  clearTimeout(progressTimer);
+  const valid=/^PP-\d{6,18}$/.test(code);
+  if(!valid){
+    results.style.display='none';
+    error.style.display='block';
+    input.setAttribute('aria-invalid','true');
+    input.focus();
+    return;
+  }
+  error.style.display='none';
+  input.removeAttribute('aria-invalid');
+  results.style.display='block';
+  document.getElementById('resultCode').textContent=code;
+  step3.classList.remove('completed');
+  step4.classList.remove('completed');
+  step3.classList.add('pending');
+  step4.classList.add('pending');
+  progressFill.style.width='50%';
+  progressText.textContent='۵۰٪';
+  statusPill.textContent='● در حال پردازش';
+  searchBtn.disabled=true;
+  searchBtn.textContent='در حال بررسی...';
+  results.scrollIntoView({behavior:'smooth',block:'start'});
+
+  progressTimer=setTimeout(()=>{
+    step3.classList.add('completed');
+    step3.classList.remove('pending');
+    progressFill.style.width='75%';
+    progressText.textContent='۷۵٪';
+    statusPill.textContent='● در مسیر ارسال';
+    searchBtn.disabled=false;
+    searchBtn.textContent='🔎 رهگیری مرسوله';
+  },1200);
+});
+
+input.addEventListener('input',()=>{error.style.display='none';input.removeAttribute('aria-invalid');});
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰';});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+const backTop=document.getElementById('backTop');
+window.addEventListener('scroll',()=>backTop.classList.toggle('show',window.scrollY>400));
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>

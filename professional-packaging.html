@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بسته‌بندی حرفه‌ای | پست پرو</title>
+<style>
+:root{--navy:#062344;--gold:#d4af37;--light:#f4f7fb;--ink:#26364a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,sans-serif;color:var(--ink);line-height:1.9}
+a{text-decoration:none;color:inherit}
+nav{position:sticky;top:0;z-index:9;background:#fffffff0;backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:15px 8%;box-shadow:0 4px 20px #001b3820}
+.logo{font-size:1.5rem;font-weight:bold;color:var(--navy)}.logo span{color:var(--gold)}
+.links{display:flex;gap:25px;list-style:none}.links a{font-weight:bold}.links a:hover{color:#b18b19}
+.menu{display:none;border:0;border-radius:8px;padding:8px 12px;background:var(--navy);color:white;font-size:1.2rem}
+.hero{position:relative;overflow:hidden;text-align:center;color:white;padding:110px 8%;background:linear-gradient(110deg,#03172de8,#003d70c9),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #d4af3760;border-radius:50%;width:380px;height:380px;animation:spin 25s linear infinite}.hero:before{top:-260px;right:-80px}.hero:after{bottom:-300px;left:-80px}
+.hero-content{position:relative;z-index:1;max-width:850px;margin:auto;animation:rise .8s both}.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.5;margin:15px 0}.hero h1 span{color:#f3d978}.hero p{font-size:1.15rem;color:#e1eaf4}
+.pill,.btn{display:inline-block;padding:10px 22px;border-radius:40px;font-weight:bold}.pill{border:1px solid #d4af37;color:#f3d978}.btn{background:linear-gradient(135deg,#f5df91,#d4af37);color:#08213d;box-shadow:0 8px 22px #d4af3740;transition:.25s}.btn:hover{transform:translateY(-4px);box-shadow:0 14px 28px #d4af3760}
+section{padding:75px 8%}.heading{text-align:center;max-width:700px;margin:0 auto 38px}.heading h2{color:var(--navy);font-size:2rem;margin:5px}.heading p{color:#68788a}.gold{color:#a78313;font-weight:bold}
+.features{background:var(--light)}.grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1000px}
+.feature{background:white;border-radius:20px;padding:32px 25px;text-align:center;border:1px solid #e6ebf1;box-shadow:0 12px 30px #102c4b0b;transform-style:preserve-3d;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.feature:before{content:"";height:4px;position:absolute;inset:0 0 auto;background:linear-gradient(90deg,var(--gold),#f8e8aa,var(--gold))}
+.feature:hover{box-shadow:0 24px 45px #102c4b22}.ico{display:grid;place-items:center;width:80px;height:80px;margin:0 auto 15px;border-radius:23px;background:#fff5d7;font-size:2.6rem;box-shadow:7px 9px 18px #b18b1920;transform:translateZ(30px)}
+.feature h3{color:var(--navy);transform:translateZ(18px)}.feature p{color:#68788a;transform:translateZ(10px)}
+.compare-grid{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}.compare{padding:28px;border-radius:20px;transition:.3s}.compare:hover{transform:translateY(-7px)}.bad{background:#fff1f2;border:1px dashed #e66b75}.good{background:#effaf4;border:1px solid #75c99a}.compare h3{color:var(--navy)}.compare p{margin:10px 0}.bad p:before{content:"✕";color:#d84b55;margin-left:10px}.good p:before{content:"✓";color:#16845b;margin-left:10px}
+.steps{background:var(--navy);color:white}.steps .heading h2{color:white}.steps .heading p{color:#c3d0df}.step-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{padding:23px 15px;text-align:center;border:1px solid #ffffff28;border-radius:17px;background:#ffffff0c;transition:.3s}.step:hover{transform:translateY(-8px);border-color:var(--gold)}.number{width:42px;height:42px;display:grid;place-items:center;margin:auto;border-radius:13px;background:var(--gold);color:var(--navy);font-weight:bold}
+.cta{text-align:center;background:#faf7ed}.cta h2{color:var(--navy)}footer{text-align:center;background:#03172e;color:#dbe5f0;padding:25px}footer strong{color:#f2d77b}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.step-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){nav{padding:12px 5%;flex-wrap:wrap}.menu{display:block}.links{display:none;width:100%;padding:12px 0 0;flex-direction:column;gap:5px}.links.open{display:flex}.links li{padding:7px}.hero{padding:85px 6%}section{padding:55px 6%}.grid,.compare-grid,.step-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="index.html">POST <span>PRO</span></a><button class="menu" aria-label="منو" aria-expanded="false">☰</button>
+<ul class="links"><li><a href="index.html">خانه</a></li><li><a href="smart-tracking.html">رهگیری</a></li><li><a href="security.html">امنیت</a></li><li><a href="#features">خدمات بسته‌بندی</a></li></ul>
+<a class="btn" href="express.html">ارسال سریع</a></nav>
+<header class="hero"><div class="hero-content"><span class="pill">محافظت حرفه‌ای از مرسوله</span><h1>بسته‌بندی هوشمند،<br><span>ارسالی مطمئن‌تر</span></h1><p>با انتخاب روش بسته‌بندی مناسب، از کالا در برابر خطرهای رایج مسیر محافظت کنید.</p><a class="btn" href="#features">مشاهده ویژگی‌ها</a></div></header>
+<section class="features" id="features"><div class="heading reveal"><span class="gold">جزئیات مهم، محافظت بیشتر</span><h2>ویژگی‌های بسته‌بندی پست پرو</h2><p>با توجه به نوع کالا، ابعاد و حساسیت آن از لایه‌های محافظ مناسب استفاده کنید.</p></div>
+<div class="grid">
+<article class="feature reveal"><span class="ico">📦</span><h3>محافظت چندلایه</h3><p>کارتن مناسب، ضربه‌گیر و فضای پرکننده برای کاهش حرکت کالا و احتمال آسیب.</p></article>
+<article class="feature reveal"><span class="ico">💧</span><h3>محافظت در برابر رطوبت</h3><p>پوشش‌های مناسب برای کاهش تماس مرسوله با رطوبت و آلودگی محیط.</p></article>
+<article class="feature reveal"><span class="ico">🛡️</span><h3>بسته‌بندی ایمن</h3><p>پلمب و نوارهای امنیتی قابل بررسی برای شناسایی بازشدگی یا دست‌کاری بسته.</p></article>
+</div></section>
+<section><div class="heading reveal"><span class="gold">یک انتخاب هوشمندانه</span><h2>چرا بسته‌بندی اصولی اهمیت دارد؟</h2><p>بسته‌بندی مناسب می‌تواند ریسک آسیب‌دیدگی کالا را در مسیر کاهش دهد.</p></div>
+<div class="compare-grid"><article class="compare bad reveal"><h3>بسته‌بندی غیراصولی</h3><p>بسته‌بندی نامتناسب با وزن و ابعاد کالا</p><p>فضای خالی زیاد و حرکت کالا داخل کارتن</p><p>چسب‌کاری و محافظت ناکافی</p></article><article class="compare good reveal"><h3>بسته‌بندی پیشنهادی پست پرو</h3><p>انتخاب کارتن متناسب با نوع مرسوله</p><p>استفاده از ضربه‌گیر و پرکننده مناسب</p><p>بستن اصولی درزها و بررسی نهایی بسته</p></article></div></section>
+<section class="steps"><div class="heading reveal"><span class="gold">از آماده‌سازی تا تحویل</span><h2>چهار مرحله برای بسته‌بندی بهتر</h2><p>یک روند ساده برای آماده‌سازی مطمئن‌تر مرسوله.</p></div>
+<div class="step-grid"><article class="step reveal"><div class="number">۱</div><h3>شناخت کالا</h3><p>بررسی وزن، ابعاد و حساسیت کالا</p></article><article class="step reveal"><div class="number">۲</div><h3>انتخاب محافظ</h3><p>انتخاب کارتن و ضربه‌گیر مناسب</p></article><article class="step reveal"><div class="number">۳</div><h3>بسته‌بندی</h3><p>مهار کالا و بستن دقیق درزها</p></article><article class="step reveal"><div class="number">۴</div><h3>کنترل نهایی</h3><p>بررسی استحکام و درج نشانی گیرنده</p></article></div></section>
+<section class="cta"><h2>مرسوله‌ات آماده ارسال است؟</h2><p>پس از آماده‌سازی بسته، از خدمات ارسال و رهگیری پست پرو استفاده کن.</p><a class="btn" href="express.html">مشاهده خدمات ارسال</a></section>
+<footer><strong>POST PRO</strong><p>بسته‌بندی اصولی، تجربه ارسال مطمئن‌تر</p></footer>
+<script>
+const menu=document.querySelector('.menu'),links=document.querySelector('.links');
+menu.addEventListener('click',()=>{let open=links.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'✕':'☰'});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const io=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('show');io.unobserve(item.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.feature').forEach(card=>{card.addEventListener('pointermove',e=>{let r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*-7}deg) translateY(-5px)`});card.addEventListener('pointerleave',()=>card.style.transform='')})}
+</script>
+</body></html>

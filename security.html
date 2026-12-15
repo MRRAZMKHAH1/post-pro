@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b35">
+<title>امنیت و تضمین | پست پرو</title>
+<style>
+:root{--primary:#061b35;--primary2:#0b3159;--accent:#16b8f3;--gold:#e5b84b;--success:#20b879;--light:#f4f7fb;--text:#243247;--muted:#65758b;--glass:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,"Segoe UI",sans-serif;background:var(--light);color:var(--text);line-height:1.9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.navbar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,7vw,100px);background:rgba(255,255,255,.91);backdrop-filter:blur(16px);box-shadow:0 8px 30px #09284912}
+.logo{font-size:1.55rem;font-weight:900;color:var(--primary);letter-spacing:1px}.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}.nav-links a{font-weight:700;font-size:.92rem;transition:.25s}.nav-links a:hover,.nav-links a.active{color:#079edb}
+.menu-toggle{display:none;border:0;background:var(--primary);color:#fff;border-radius:12px;padding:9px 13px;font-size:1.2rem;cursor:pointer}
+.security-hero{position:relative;isolation:isolate;min-height:510px;display:grid;place-items:center;text-align:center;color:white;padding:100px 20px 130px;background:linear-gradient(115deg,rgba(3,19,40,.92),rgba(0,76,130,.72)),url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1800&q=85") center/cover fixed;overflow:hidden}
+.security-hero:before,.security-hero:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff30;border-radius:50%;width:360px;height:360px;animation:orbit 18s linear infinite;top:10%;left:-100px}.security-hero:after{width:500px;height:500px;top:auto;left:auto;right:-180px;bottom:-300px;animation-direction:reverse}
+.hero-content{max-width:850px;animation:rise .9s both}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #ffffff55;background:#ffffff16;padding:7px 17px;border-radius:50px;font-size:.85rem;margin-bottom:20px;backdrop-filter:blur(10px)}
+.security-hero h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.4;margin-bottom:14px;text-shadow:0 8px 30px #0008}.security-hero p{font-size:clamp(1rem,2vw,1.25rem);color:#e5f4ff;max-width:700px;margin:auto}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:13px;font-weight:800;transition:.25s;cursor:pointer}.btn-primary{background:linear-gradient(135deg,var(--accent),#087dbd);color:#fff;box-shadow:0 10px 25px #00a8ff44}.btn-outline{border:1px solid #ffffff80;color:#fff;background:#ffffff12}.btn:hover{transform:translateY(-4px);filter:brightness(1.08)}
+.security-container{max-width:1180px;margin:-70px auto 70px;padding:0 22px;position:relative;z-index:2}
+.security-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.security-card{position:relative;overflow:hidden;background:#fff;padding:34px 27px;border-radius:22px;text-align:center;box-shadow:0 18px 45px #0a2c4d12;border:1px solid #eaf0f6;border-top:4px solid var(--accent);transform-style:preserve-3d;transition:transform .18s,box-shadow .25s}
+.security-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#14b8f322,transparent 70%);top:-95px;left:-70px}
+.security-card:hover{box-shadow:0 25px 55px #0a2c4d20}
+.icon-wrap{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#e4f7ff,#f2f9ff);font-size:2.3rem;box-shadow:inset 5px 5px 12px #c9e3f0,inset -5px -5px 12px #fff;transform:translateZ(25px)}
+.security-card h3{color:var(--primary);font-size:1.18rem;margin-bottom:10px;transform:translateZ(15px)}.security-card p{color:var(--muted);font-size:.92rem;transform:translateZ(10px)}
+.assurance-section{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;background:#fff;margin:65px 0;padding:clamp(28px,5vw,60px);border-radius:28px;box-shadow:0 18px 55px #0a2c4d0c}
+.badge{display:inline-block;background:#e5fbf1;color:#078553;padding:6px 15px;border-radius:50px;font-size:.8rem;font-weight:700;margin-bottom:14px}
+.assurance-text h2{font-size:2rem;color:var(--primary);margin-bottom:15px}.assurance-text p{color:var(--muted);margin-bottom:20px}
+.check-list{list-style:none;display:grid;gap:12px}.check-list li{display:flex;gap:10px;align-items:flex-start}.check-list li span{color:var(--success);font-weight:900}
+.assurance-image{position:relative;perspective:1000px}.assurance-image img{width:100%;max-width:470px;display:block;margin:auto;border-radius:22px;box-shadow:0 25px 50px #071e3830;transform:rotateY(-5deg) rotateX(2deg);transition:.5s}.assurance-image:hover img{transform:rotateY(0) rotateX(0) translateY(-7px)}
+.image-caption{position:absolute;bottom:18px;right:18px;background:#061b35df;color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;backdrop-filter:blur(8px)}
+.process{padding:25px 0 65px;text-align:center}.section-title{color:var(--primary);font-size:2rem;margin-bottom:8px}.section-subtitle{color:var(--muted);margin-bottom:32px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step{background:#fff;border:1px solid #e8eef5;border-radius:18px;padding:24px 16px;box-shadow:0 12px 30px #0a2c4d09;transition:.3s}.step:hover{transform:translateY(-7px)}.step-number{width:43px;height:43px;border-radius:14px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:900;margin:0 auto 12px}.step h3{font-size:1rem;color:var(--primary);margin-bottom:6px}.step p{font-size:.86rem;color:var(--muted)}
+.security-note{background:linear-gradient(120deg,#082344,#0b4775);color:white;border-radius:22px;padding:28px 32px;margin:15px 0 65px;display:flex;gap:18px;align-items:center}.security-note .note-icon{font-size:2.2rem}.security-note p{color:#dceeff;font-size:.92rem}
+footer{background:#04172d;color:#d8e7f6;text-align:center;padding:30px 20px;margin-top:30px}footer strong{color:#fff}footer small{display:block;color:#91a8bf;margin-top:6px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.back-top{position:fixed;bottom:22px;left:22px;width:48px;height:48px;border:0;border-radius:15px;background:var(--primary);color:#fff;font-size:1.3rem;box-shadow:0 8px 25px #001b3540;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s;z-index:900}.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:850px){.security-grid{grid-template-columns:repeat(2,1fr)}.assurance-section{gap:30px}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;right:15px;left:15px;background:#fff;padding:18px;border-radius:16px;box-shadow:0 15px 35px #09284920;flex-direction:column;align-items:stretch;gap:15px}.nav-links.open{display:flex}.nav-links li{margin:0}.security-hero{min-height:440px;background-attachment:scroll}.security-grid{grid-template-columns:1fr}.security-container{margin-top:-45px}.assurance-section{grid-template-columns:1fr;text-align:center}.check-list{text-align:right}.steps{grid-template-columns:1fr 1fr}.security-note{align-items:flex-start;padding:22px}.section-title{font-size:1.6rem}}
+@media(max-width:390px){.steps{grid-template-columns:1fr}.hero-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="index.html">POST <span>PRO</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="track.html">رهگیری</a></li>
+    <li><a href="services.html">خدمات</a></li>
+    <li><a class="active" href="security.html">امنیت</a></li>
+  </ul>
+</nav>
+
+<header class="security-hero">
+  <div class="hero-content">
+    <span class="eyebrow">🛡️ امنیت هوشمند در تمام مسیر</span>
+    <h1>تضمین امنیت، اولویت ماست</h1>
+    <p>از لحظه ثبت سفارش تا تحویل مرسوله، اطلاعات و بسته شما با دقت و مسئولیت‌پذیری محافظت می‌شود.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#standards">مشاهده استانداردهای امنیتی</a>
+      <a class="btn btn-outline" href="track.html">رهگیری مرسوله</a>
+    </div>
+  </div>
+</header>
+
+<main class="security-container">
+  <section class="security-grid" id="standards">
+    <article class="security-card reveal">
+      <div class="icon-wrap">🔐</div>
+      <h3>حفاظت از اطلاعات</h3>
+      <p>اطلاعات فرستنده و گیرنده باید با دسترسی محدود و روش‌های امنیتی مناسب نگهداری شوند.</p>
+    </article>
+    <article class="security-card reveal">
+      <div class="icon-wrap">🛡️</div>
+      <h3>پوشش بیمه مرسوله</h3>
+      <p>امکان ارائه پوشش بیمه مطابق شرایط، ارزش اظهارشده و مقررات سرویس انتخابی وجود دارد.</p>
+    </article>
+    <article class="security-card reveal">
+      <div class="icon-wrap">👁️</div>
+      <h3>نظارت بر فرایند ارسال</h3>
+      <p>ثبت مراحل جابه‌جایی و کنترل فرایند تحویل، پیگیری وضعیت مرسوله را شفاف‌تر می‌کند.</p>
+    </article>
+  </section>
+
+  <section class="assurance-section reveal">
+    <div class="assurance-text">
+      <span class="badge">امنیت در هر مرحله</span>
+      <h2>چرا به پست پرو اعتماد کنید؟</h2>
+      <p>در یک فرایند ارسال استاندارد، هر مرسوله با شناسه پیگیری مشخص می‌شود و مراحل ثبت، پردازش و تحویل آن قابل بررسی است. هدف ما ایجاد تجربه‌ای شفاف و مطمئن برای فرستنده و گیرنده است.</p>
+      <ul class="check-list">
+        <li><span>✓</span> ثبت و پیگیری وضعیت مرسوله با کد رهگیری</li>
+        <li><span>✓</span> بسته‌بندی متناسب با نوع و حساسیت کالا</li>
+        <li><span>✓</span> امکان انتخاب خدمات بیمه طبق شرایط سرویس</li>
+        <li><span>✓</span> کنترل اطلاعات گیرنده هنگام تحویل</li>
+      </ul>
+    </div>
+    <div class="assurance-image">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85" alt="انبار و مرکز پردازش مرسولات پستی" loading="lazy">
+      <span class="image-caption">مدیریت هوشمند مرسولات</span>
+    </div>
+  </section>
+
+  <section class="process reveal">
+    <h2 class="section-title">امنیت مرسوله در ۴ مرحله</h2>
+    <p class="section-subtitle">از ثبت سفارش تا تحویل نهایی</p>
+    <div class="steps">
+      <article class="step"><div class="step-number">۱</div><h3>ثبت اطلاعات</h3><p>ثبت مشخصات و دریافت شناسه پیگیری</p></article>
+      <article class="step"><div class="step-number">۲</div><h3>بسته‌بندی</h3><p>انتخاب بسته‌بندی متناسب با محتویات</p></article>
+      <article class="step"><div class="step-number">۳</div><h3>پردازش و ارسال</h3><p>ثبت مراحل جابه‌جایی و کنترل مرسوله</p></article>
+      <article class="step"><div class="step-number">۴</div><h3>تحویل نهایی</h3><p>بررسی اطلاعات و ثبت وضعیت تحویل</p></article>
+    </div>
+  </section>
+
+  <aside class="security-note reveal">
+    <div class="note-icon">ℹ️</div>
+    <div><strong>یک نکته مهم درباره بیمه و تضمین</strong><p>جزئیات پوشش بیمه، سقف جبران خسارت و موارد استثنا به مقررات شرکت حمل‌ونقل و نوع سرویس بستگی دارد. پیش از ارسال کالای ارزشمند، شرایط بیمه را بررسی کنید.</p></div>
+  </aside>
+</main>
+
+<footer>
+  <p><strong>POST PRO</strong> | سامانه مدیریت و پیگیری مرسولات پستی</p>
+  <small>امنیت، شفافیت و اعتماد در مسیر ارسال</small>
+</footer>
+<button class="back-top" id="backTop" aria-label="بازگشت به بالا">↑</button>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  const opened = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(opened));
+  menuToggle.textContent = opened ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+}));
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 450));
+backTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.security-card').forEach(card => {
+    card.addEventListener('mousemove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-5px)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+}
+</script>
+</body>
+</html>

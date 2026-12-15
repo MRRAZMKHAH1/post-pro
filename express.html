@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="محاسبه و ثبت درخواست ارسال اکسپرس POST PRO">
+<title>ارسال اکسپرس | POST PRO</title>
+<style>
+:root{--primary:#00509e;--accent:#ffcc00;--dark:#002244;--light:#f2f7fb;--cyan:#00d4ff;--ink:#18334d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 8% 25%,#d9f3ff 0,transparent 25%),var(--light);color:#263746;overflow-x:hidden}
+a{color:inherit}
+.navbar{height:auto;min-height:76px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,8vw,120px);box-shadow:0 5px 22px #00224412;position:relative;z-index:20}
+.logo{font-size:1.55rem;font-weight:900;color:var(--primary);text-decoration:none;letter-spacing:.5px}
+.logo span{color:#e5aa00}
+.nav-links{list-style:none;display:flex;gap:clamp(12px,2.3vw,30px);align-items:center;margin:0;padding:0;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:#34495e;font-size:.9rem;font-weight:bold;transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--primary)}
+.nav-links a.active:after{content:"";display:block;height:3px;border-radius:5px;background:var(--accent);margin-top:6px}
+.express-hero{min-height:340px;padding:75px 20px 105px;text-align:center;color:#fff;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 18% 20%,#087db5 0,transparent 28%),linear-gradient(125deg,#00152d,#003e78 55%,#007c9e)}
+.express-hero:before{content:"";position:absolute;inset:-50%;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 65px,#ffffff0d 66px 68px);transform:translateX(-8%);animation:speed 12s linear infinite}
+.express-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff24;border-radius:50%;top:-260px;right:8%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;z-index:-1}
+.hero-icon{font-size:48px;margin-bottom:12px;display:inline-block;filter:drop-shadow(8px 12px 8px #00152d80);animation:float 3.5s ease-in-out infinite}
+.express-hero h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 16px;text-shadow:0 8px 25px #00152d70}
+.express-hero p{font-size:clamp(.95rem,2vw,1.15rem);color:#d7efff;margin:0;line-height:2}
+.hero-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.hero-tags span{padding:9px 15px;border:1px solid #ffffff45;border-radius:30px;background:#ffffff13;font-size:.8rem;backdrop-filter:blur(8px)}
+.calculator-container{width:min(960px,calc(100% - 36px));margin:-58px auto 55px;display:grid;grid-template-columns:1.1fr .9fr;position:relative;z-index:5;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 25px 65px #00224424,0 5px 15px #0022440d;transform-style:preserve-3d;animation:rise .8s ease both}
+.calc-form{padding:clamp(25px,4vw,42px);background:linear-gradient(145deg,#fff,#f8fbff)}
+.calc-form h2{margin:0 0 8px;color:var(--dark);font-size:1.5rem}
+.form-intro{color:#8091a2;font-size:.85rem;margin:0 0 28px;line-height:1.8}
+.form-group{margin-bottom:21px}
+.form-group label{display:block;margin-bottom:9px;font-weight:bold;font-size:.9rem;color:#344d65}
+.form-group select,.form-group input{width:100%;padding:14px 15px;border:1.5px solid #dce6ef;border-radius:13px;background:#fbfdff;color:#263746;font:inherit;outline:none;transition:.25s;box-shadow:inset 2px 2px 6px #dce6ef55,inset -2px -2px 6px #fff}
+.form-group select:focus,.form-group input:focus{border-color:#00a9d7;box-shadow:0 0 0 4px #00a9d71b;transform:translateY(-2px)}
+.field-note{display:block;color:#8b9aaa;font-size:.73rem;margin-top:7px}
+.weight-control{display:flex;gap:9px;align-items:center}
+.weight-control input{flex:1;min-width:0}
+.weight-control span{color:#7a8b9b;font-size:.85rem}
+.calc-result{padding:clamp(28px,4vw,44px);background:radial-gradient(circle at 80% 10%,#087da0 0,transparent 35%),linear-gradient(145deg,#004a88,#002b58);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.calc-result:before{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06;bottom:-175px;left:-90px}
+.result-label{font-size:1rem;color:#d8efff}
+.price-display{font-size:clamp(2.5rem,5vw,3.4rem);font-weight:900;color:var(--accent);margin:14px 0 4px;text-shadow:0 8px 22px #00152d80;direction:ltr}
+.currency{font-size:.9rem;color:#d8efff}
+.result-divider{width:75%;height:1px;background:#ffffff2b;margin:25px 0}
+.delivery-time{background:#ffffff18;border:1px solid #ffffff35;padding:12px 18px;border-radius:30px;font-size:.86rem;backdrop-filter:blur(8px)}
+.result-details{margin-top:17px;color:#c9e6f8;font-size:.78rem;line-height:2}
+.btn-order{width:100%;margin-top:23px;border:0;border-radius:14px;padding:15px 20px;background:linear-gradient(135deg,#ffe36a,#ffbd00);color:#332600;font:inherit;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 7px 0 #c28b00,0 14px 25px #001b3d40;transition:.2s}
+.btn-order:hover{transform:translateY(-3px);box-shadow:0 10px 0 #c28b00,0 18px 28px #001b3d50}
+.btn-order:active{transform:translateY(4px);box-shadow:0 3px 0 #c28b00}
+.features-grid{width:min(1120px,calc(100% - 36px));margin:0 auto 70px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature-mini{background:linear-gradient(145deg,#fff,#f8fbff);padding:28px 22px;border-radius:20px;text-align:center;border:1px solid #e6eef5;box-shadow:8px 10px 25px #00224410,inset 1px 1px 1px #fff;transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
+.feature-mini:hover{transform:translateY(-9px) rotateX(3deg) rotateY(-3deg);box-shadow:15px 20px 35px #0022441b}
+.feature-mini span{width:62px;height:62px;margin:0 auto 15px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#e4f8ff,#fff);box-shadow:6px 7px 15px #00509e17,inset 1px 1px 2px #fff;font-size:2rem}
+.feature-mini h3{margin:0 0 10px;color:var(--dark);font-size:1rem}
+.feature-mini p{margin:0;color:#7a8b9b;font-size:.85rem;line-height:1.9}
+.order-modal{position:fixed;inset:0;background:#00152dcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:100;backdrop-filter:blur(7px)}
+.order-modal.open{display:flex}
+.modal-card{width:min(470px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 25px 70px #0006;animation:rise .3s ease}
+.modal-card h2{margin:0 0 10px;color:var(--dark)}
+.modal-card p{color:#718398;line-height:1.9;font-size:.88rem}
+.modal-actions{display:flex;gap:10px;margin-top:22px}
+.modal-actions button{flex:1;border:0;border-radius:11px;padding:12px;font:inherit;font-weight:bold;cursor:pointer}
+.confirm-btn{background:var(--primary);color:#fff}.cancel-btn{background:#edf2f7;color:#40566b}
+.toast{position:fixed;bottom:22px;left:22px;max-width:min(420px,calc(100% - 44px));padding:15px 18px;border-radius:13px;background:#123b5b;color:#fff;box-shadow:0 12px 30px #00152d50;z-index:120;opacity:0;transform:translateY(15px);pointer-events:none;transition:.3s;font-size:.86rem;line-height:1.8}
+.toast.show{opacity:1;transform:translateY(0)}
+footer{background:linear-gradient(110deg,#00152d,#00345e);color:#d8eafa;text-align:center;padding:28px 15px;font-size:.85rem}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes speed{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+@keyframes rise{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){.navbar{padding:15px 20px;align-items:flex-start;gap:12px;flex-direction:column}.nav-links{gap:13px;flex-wrap:wrap}.nav-links a{font-size:.82rem}.express-hero{padding:60px 18px 85px}.calculator-container{grid-template-columns:1fr;margin-top:-45px}.calc-result{min-height:300px}.features-grid{grid-template-columns:1fr;max-width:480px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <a class="logo" href="index.html">POST <span>PRO</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="track.html">رهگیری</a></li>
+        <li><a href="services.html">خدمات</a></li>
+        <li><a class="active" href="express.html">ارسال اکسپرس</a></li>
+    </ul>
+</nav>
+
+<header class="express-hero">
+    <div class="hero-icon" aria-hidden="true">🚀</div>
+    <h1>ارسال اکسپرس؛ فراتر از سرعت</h1>
+    <p>مسیر کوتاه‌تر، تحویل سریع‌تر و تجربه‌ای مطمئن‌تر برای ارسال مرسوله‌های شما</p>
+    <div class="hero-tags"><span>⚡ اولویت در ارسال</span><span>📦 بسته‌بندی امن</span><span>📍 امکان رهگیری</span></div>
+</header>
+
+<main>
+<section class="calculator-container" aria-label="محاسبه هزینه ارسال اکسپرس">
+    <div class="calc-form">
+        <h2>محاسبه هزینه ارسال</h2>
+        <p class="form-intro">مشخصات مرسوله را انتخاب کنید تا هزینه و زمان تخمینی تحویل محاسبه شود.</p>
+        <div class="form-group">
+            <label for="packageType">نوع بسته</label>
+            <select id="packageType">
+                <option value="1">مستندات و نامه</option>
+                <option value="1.5">بسته معمولی</option>
+                <option value="2.5">اشیاء حساس / شکننده</option>
+                <option value="3">بسته خنک‌شونده</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="weight">وزن تقریبی</label>
+            <div class="weight-control"><input type="number" id="weight" value="1" min="0.1" max="50" step="0.1" inputmode="decimal"><span>کیلوگرم</span></div>
+            <small class="field-note">وزن مجاز در این محاسبه‌گر: ۰٫۱ تا ۵۰ کیلوگرم</small>
+        </div>
+        <div class="form-group">
+            <label for="destination">مقصد ارسال</label>
+            <select id="destination">
+                <option value="1">داخل شهر</option>
+                <option value="2">بین‌شهری (فاصله کوتاه)</option>
+                <option value="4">بین‌شهری (فاصله دور)</option>
+                <option value="10">بین‌المللی</option>
+            </select>
+        </div>
+        <button type="button" class="btn-order" id="orderButton">ثبت درخواست ارسال فوری</button>
+    </div>
+    <aside class="calc-result">
+        <div class="result-label">هزینه تخمینی مرسوله شما</div>
+        <div class="price-display" id="totalPrice">۵٬۰۰۰</div>
+        <div class="currency">تومان</div>
+        <div class="result-divider"></div>
+        <div class="delivery-time" id="timeLabel">زمان تحویل: ۲ تا ۴ ساعت</div>
+        <div class="result-details" id="resultDetails">برآورد بر اساس وزن و نوع بسته</div>
+    </aside>
+</section>
+
+<section class="features-grid" aria-label="مزایای ارسال اکسپرس">
+    <article class="feature-mini"><span>⚡</span><h3>تحویل سریع</h3><p>اولویت‌بندی مرسوله‌ها برای کاهش زمان انتقال و تحویل.</p></article>
+    <article class="feature-mini"><span>📍</span><h3>رهگیری مرسوله</h3><p>امکان مشاهده وضعیت مرسوله از طریق بخش رهگیری سامانه.</p></article>
+    <article class="feature-mini"><span>💎</span><h3>مراقبت از بسته</h3><p>توجه ویژه به بسته‌های حساس و شکننده در فرآیند جابه‌جایی.</p></article>
+</section>
+</main>
+
+<footer><p>ارسال اکسپرس پست پرو | سرعت در خدمت کیفیت © ۲۰۲۶</p></footer>
+
+<div class="order-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+        <h2 id="modalTitle">تأیید درخواست ارسال</h2>
+        <p id="modalSummary"></p>
+        <p>این نسخه نمایشی است؛ برای ثبت واقعی سفارش باید سامانه به سرور و سیستم ثبت مرسولات متصل شود.</p>
+        <div class="modal-actions">
+            <button class="confirm-btn" id="confirmOrder" type="button">تأیید نمایشی</button>
+            <button class="cancel-btn" id="cancelOrder" type="button">بازگشت</button>
+        </div>
+    </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+    const packageType = document.getElementById('packageType');
+    const weightInput = document.getElementById('weight');
+    const destination = document.getElementById('destination');
+    const totalPrice = document.getElementById('totalPrice');
+    const timeLabel = document.getElementById('timeLabel');
+    const resultDetails = document.getElementById('resultDetails');
+    const modal = document.getElementById('orderModal');
+    const modalSummary = document.getElementById('modalSummary');
+    const toast = document.getElementById('toast');
+    let currentTotal = 0;
+
+    const faNumber = value => Number(value).toLocaleString('fa-IR');
+    const destinationTimes = {
+        "1": "زمان تحویل تخمینی: ۲ تا ۴ ساعت",
+        "2": "زمان تحویل تخمینی: ۶ تا ۱۲ ساعت",
+        "4": "زمان تحویل تخمینی: ۱۲ تا ۲۴ ساعت",
+        "10": "زمان تحویل تخمینی: ۲ تا ۵ روز کاری"
+    };
+
+    function calculatePrice() {
+        const weight = Number.parseFloat(weightInput.value);
+        const validWeight = Number.isFinite(weight) && weight >= 0.1 && weight <= 50;
+        weightInput.setCustomValidity(validWeight || weightInput.value === '' ? '' : 'وزن باید بین ۰٫۱ تا ۵۰ کیلوگرم باشد.');
+
+        if (!validWeight) {
+            totalPrice.textContent = '—';
+            timeLabel.textContent = 'وزن معتبر وارد کنید';
+            resultDetails.textContent = 'وزن باید بین ۰٫۱ تا ۵۰ کیلوگرم باشد.';
+            currentTotal = 0;
+            return false;
+        }
+
+        const typeMultiplier = Number(packageType.value);
+        const destMultiplier = Number(destination.value);
+        currentTotal = Math.round(weight * typeMultiplier * destMultiplier * 5000);
+        totalPrice.textContent = faNumber(currentTotal);
+        timeLabel.textContent = destinationTimes[destination.value];
+        resultDetails.textContent = `وزن: ${faNumber(weight)} کیلوگرم | ضریب نوع بسته: ${faNumber(typeMultiplier)} | ضریب مقصد: ${faNumber(destMultiplier)}`;
+        return true;
+    }
+
+    [packageType, weightInput, destination].forEach(control => {
+        control.addEventListener('input', calculatePrice);
+        control.addEventListener('change', calculatePrice);
+    });
+
+    document.getElementById('orderButton').addEventListener('click', () => {
+        if (!calculatePrice()) {
+            weightInput.reportValidity();
+            weightInput.focus();
+            return;
+        }
+        const packageName = packageType.options[packageType.selectedIndex].text;
+        const destinationName = destination.options[destination.selectedIndex].text;
+        modalSummary.textContent = `نوع بسته: ${packageName} | وزن: ${faNumber(weightInput.value)} کیلوگرم | مقصد: ${destinationName} | هزینه تخمینی: ${faNumber(currentTotal)} تومان`;
+        modal.classList.add('open');
+        document.getElementById('confirmOrder').focus();
+    });
+
+    function closeModal() {
+        modal.classList.remove('open');
+        document.getElementById('orderButton').focus();
+    }
+    document.getElementById('cancelOrder').addEventListener('click', closeModal);
+    document.getElementById('confirmOrder').addEventListener('click', () => {
+        closeModal();
+        toast.textContent = 'درخواست شما در حالت نمایشی تأیید شد. برای ثبت سفارش واقعی، اتصال به بک‌اند لازم است.';
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 4500);
+    });
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    calculatePrice();
+})();
+</script>
+</body>
+</html>

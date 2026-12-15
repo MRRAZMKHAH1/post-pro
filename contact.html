@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ارتباط با پشتیبانی POST PRO">
+    <title>تماس با ما | POST PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --contact-primary: var(--primary-color, #003366);
+            --contact-secondary: var(--secondary-color, #ffcc00);
+            --contact-accent: #00c8f0;
+            --contact-ink: #18334d;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { min-height: 100vh; }
+        .contact-page { overflow: hidden; position: relative; padding-bottom: 55px; }
+        .contact-page::before, .contact-page::after {
+            content: ""; position: absolute; border-radius: 50%; filter: blur(2px);
+            pointer-events: none; z-index: -1; opacity: .45;
+        }
+        .contact-page::before { width: 330px; height: 330px; top: 260px; right: -170px; background: radial-gradient(circle, #00c8f055, transparent 70%); }
+        .contact-page::after { width: 390px; height: 390px; top: 650px; left: -190px; background: radial-gradient(circle, #ffcc0050, transparent 70%); }
+
+        .contact-hero {
+            position: relative; text-align: center; padding: 78px 20px 90px; color: #fff;
+            background: radial-gradient(circle at 18% 20%, #0b80b9 0, transparent 30%),
+                        linear-gradient(135deg, #061b36, #064b7b 58%, #087d9c);
+            isolation: isolate;
+        }
+        .contact-hero::before {
+            content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18;
+            background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 25px 25px;
+        }
+        .hero-orbit {
+            width: 105px; height: 105px; margin: 0 auto 22px; display: grid; place-items: center;
+            border: 1px solid #ffffff65; border-radius: 30px; font-size: 48px;
+            background: linear-gradient(145deg, #ffffff35, #ffffff08);
+            box-shadow: 12px 12px 28px #00132680, -8px -8px 25px #ffffff18, inset 1px 1px 2px #ffffff70;
+            transform: rotate(-8deg); animation: floatIcon 4s ease-in-out infinite;
+        }
+        .contact-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 14px; }
+        .contact-hero p { color: #d8efff; font-size: 1.05rem; margin: 0 auto; max-width: 650px; line-height: 2; }
+        .hero-chip { display: inline-flex; gap: 8px; align-items: center; margin-top: 25px; padding: 9px 17px; border: 1px solid #ffffff40; border-radius: 30px; background: #ffffff14; color: #fff; font-size: .85rem; }
+        .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #5cffb1; box-shadow: 0 0 0 5px #5cffb126; }
+
+        .contact-wrapper {
+            width: min(1120px, calc(100% - 36px)); margin: -38px auto 0; position: relative; z-index: 2;
+            display: grid; grid-template-columns: .9fr 1.35fr; gap: 26px; align-items: stretch;
+        }
+        .contact-info, .contact-form-container {
+            border-radius: 25px; padding: clamp(24px, 4vw, 42px);
+            transform-style: preserve-3d; transition: transform .35s ease, box-shadow .35s ease;
+        }
+        .contact-info {
+            color: #fff; background: linear-gradient(145deg, #07345f, #005a88 65%, #087b9b);
+            box-shadow: 16px 18px 38px #002b4b38, inset 1px 1px 1px #ffffff45, inset -2px -2px 8px #001a3550;
+            position: relative; overflow: hidden;
+        }
+        .contact-info::after {
+            content: ""; position: absolute; width: 220px; height: 220px; border: 1px solid #ffffff20;
+            border-radius: 50%; left: -90px; bottom: -100px; box-shadow: 0 0 0 22px #ffffff08, 0 0 0 45px #ffffff06;
+        }
+        .contact-info h2, .contact-form-container h2 { margin: 0 0 10px; font-size: 1.55rem; }
+        .info-intro { color: #c8e6f6; line-height: 1.9; margin: 0 0 30px; font-size: .92rem; }
+        .info-item {
+            display: flex; align-items: center; gap: 15px; margin: 0 0 17px; padding: 14px;
+            border: 1px solid #ffffff20; border-radius: 16px; background: #ffffff0d;
+            transition: transform .25s, background .25s, border-color .25s;
+            position: relative; z-index: 1;
+        }
+        .info-item:hover { transform: translateX(-6px) translateZ(10px); background: #ffffff19; border-color: #8deaff75; }
+        .info-icon {
+            width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center;
+            border-radius: 14px; font-size: 1.35rem; color: #fff;
+            background: linear-gradient(145deg, #ffffff35, #ffffff0b);
+            box-shadow: 5px 5px 12px #001a3540, inset 1px 1px 1px #ffffff55;
+        }
+        .info-text h3 { color: #ffdc59; font-size: .98rem; margin: 0 0 5px; }
+        .info-text p, .info-text a { color: #e6f5ff; font-size: .88rem; margin: 0; line-height: 1.8; text-decoration: none; overflow-wrap: anywhere; }
+        .info-text a:hover { color: #ffdf62; }
+        .contact-social { display: flex; gap: 10px; margin-top: 25px; position: relative; z-index: 1; }
+        .contact-social a { color: white; text-decoration: none; border: 1px solid #ffffff40; border-radius: 12px; padding: 9px 13px; font-size: .8rem; transition: .25s; }
+        .contact-social a:hover { background: #ffffff20; transform: translateY(-4px); }
+
+        .contact-form-container {
+            background: linear-gradient(145deg, #fff, #f5faff); color: var(--contact-ink);
+            box-shadow: 12px 15px 38px #0a31501c, inset 1px 1px 1px #fff, inset -1px -1px 2px #dce8f2;
+        }
+        .form-subtitle { margin: 0 0 27px; color: #718398; font-size: .9rem; line-height: 1.8; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 17px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { display: block; margin: 0 0 8px; color: #34516b; font-weight: 700; font-size: .88rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; border: 1.5px solid #dce6ef; border-radius: 13px; padding: 14px 15px;
+            color: #18334d; background: #fafdff; font: inherit; font-size: .9rem; outline: none;
+            box-shadow: inset 3px 3px 7px #dce6ef55, inset -3px -3px 7px #ffffff;
+            transition: border-color .25s, box-shadow .25s, transform .25s, background .25s;
+        }
+        .form-group textarea { min-height: 145px; resize: vertical; line-height: 1.9; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: #00a9d7; background: #fff; transform: translateY(-2px);
+            box-shadow: 0 0 0 4px #00a9d71a, 5px 7px 15px #0b4a6b12;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: #a2b1bf; }
+        .field-hint { display: flex; justify-content: space-between; color: #8a9aaa; font-size: .75rem; margin-top: 6px; }
+        .submit-btn {
+            width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px;
+            border: 0; border-radius: 14px; padding: 16px; color: #062747; font: inherit; font-weight: 800;
+            cursor: pointer; background: linear-gradient(135deg, #ffdc58, #ffb900);
+            box-shadow: 0 8px 0 #c98b00, 0 14px 22px #bd850033; transition: transform .2s, box-shadow .2s, filter .2s;
+        }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #c98b00, 0 18px 28px #bd850044; filter: saturate(1.08); }
+        .submit-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #c98b00; }
+        .submit-btn:disabled { opacity: .7; cursor: wait; }
+        .form-status { display: none; margin-top: 17px; padding: 13px 15px; border-radius: 12px; font-size: .87rem; line-height: 1.8; }
+        .form-status.show { display: block; animation: popIn .3s ease; }
+        .form-status.success { color: #12643c; background: #e8fff2; border: 1px solid #b6efd0; }
+        .form-status.error { color: #9b2929; background: #fff0f0; border: 1px solid #f2caca; }
+        .contact-bottom { width: min(1120px, calc(100% - 36px)); margin: 30px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .mini-card { padding: 23px; border-radius: 18px; background: #ffffffc9; border: 1px solid #e5edf4; box-shadow: 0 9px 25px #0b31500d; }
+        .mini-card h3 { margin: 0 0 8px; color: var(--contact-primary); font-size: 1rem; }
+        .mini-card p { margin: 0; color: #718398; font-size: .86rem; line-height: 1.9; }
+        .mini-card a { color: #007da8; font-weight: 700; text-decoration: none; }
+        .contact-footer { text-align: center; padding: 24px 15px; color: #718398; font-size: .85rem; }
+        .reveal { opacity: 0; transform: translateY(25px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @keyframes floatIcon { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-10px) rotate(-3deg); } }
+        @keyframes popIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 850px) {
+            .contact-wrapper { grid-template-columns: 1fr; margin-top: -30px; }
+            .contact-info { order: 2; }
+            .contact-form-container { order: 1; }
+        }
+        @media (max-width: 560px) {
+            .contact-hero { padding: 55px 17px 75px; }
+            .contact-wrapper, .contact-bottom { width: min(100% - 24px, 520px); }
+            .form-grid, .contact-bottom { grid-template-columns: 1fr; }
+            .contact-info, .contact-form-container { padding: 24px 19px; border-radius: 19px; }
+            .info-item { align-items: flex-start; }
+        }
+
+        /* هدر و منوی اختصاصی صفحه تماس؛ مستقل از استایل عمومی style.css */
+        .contact-header {
+            position: sticky !important; top: 0 !important; z-index: 10000 !important;
+            width: 100%; background: rgba(4, 27, 53, .97) !important;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+            box-shadow: 0 8px 28px rgba(0,20,45,.18);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        }
+        .contact-navbar {
+            width: min(1180px, calc(100% - 40px)); min-height: 76px; margin: 0 auto;
+            display: flex !important; align-items: center; justify-content: space-between;
+            gap: 24px; position: relative; padding: 12px 0;
+        }
+        .contact-logo {
+            color: #fff !important; text-decoration: none !important; font-size: 1.55rem;
+            font-weight: 900; letter-spacing: .5px; white-space: nowrap;
+            text-shadow: 0 4px 18px #00c8f055;
+        }
+        .contact-logo span { color: #ffcc00 !important; }
+        .contact-nav-links {
+            display: flex !important; align-items: center; justify-content: flex-end;
+            gap: 8px; list-style: none !important; margin: 0 !important; padding: 0 !important;
+        }
+        .contact-nav-links li { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+        .contact-nav-links a {
+            display: block; color: #eaf5ff !important; text-decoration: none !important;
+            font-size: .92rem; font-weight: 600; padding: 10px 17px; border-radius: 12px;
+            transition: background .25s, color .25s, transform .25s; white-space: nowrap;
+        }
+        .contact-nav-links a:hover, .contact-nav-links a.active {
+            color: #ffdc58 !important; background: rgba(255,255,255,.12);
+            transform: translateY(-2px);
+        }
+        .contact-menu-toggle {
+            display: none; width: 46px; height: 44px; border: 1px solid #ffffff35;
+            border-radius: 12px; background: #ffffff12; cursor: pointer;
+            align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+        }
+        .contact-menu-toggle span {
+            display: block; width: 21px; height: 2px; border-radius: 3px;
+            background: #fff; transition: transform .25s, opacity .25s;
+        }
+        .contact-menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+        .contact-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .contact-menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+        @media (max-width: 760px) {
+            .contact-navbar { width: calc(100% - 30px); min-height: 68px; }
+            .contact-menu-toggle { display: flex; }
+            .contact-nav-links {
+                display: none !important; position: absolute; top: calc(100% + 8px); right: 0; left: 0;
+                flex-direction: column; align-items: stretch; gap: 5px; padding: 10px !important;
+                background: #08294d; border: 1px solid #ffffff20; border-radius: 16px;
+                box-shadow: 0 18px 40px #00152f55;
+            }
+            .contact-nav-links.is-open { display: flex !important; }
+            .contact-nav-links a { padding: 12px 15px; }
+            .contact-nav-links a:hover, .contact-nav-links a.active { transform: none; }
+        }
+        @media (min-width: 761px) {
+            .contact-nav-links { display: flex !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+<header class="contact-header">
+    <nav class="contact-navbar" aria-label="منوی اصلی">
+        <a class="contact-logo" href="index.html" aria-label="POST PRO - صفحه اصلی">POST <span>PRO</span></a>
+        <button class="contact-menu-toggle" id="contactMenuToggle" type="button"
+                aria-label="باز کردن منو" aria-controls="contactNavLinks" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="contact-nav-links" id="contactNavLinks">
+            <li><a href="index.html">خانه</a></li>
+            <li><a href="track.html">رهگیری</a></li>
+            <li><a href="services.html">خدمات</a></li>
+            <li><a href="contact.html" class="active" aria-current="page">تماس با ما</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="contact-page">
+    <section class="contact-hero">
+        <div class="hero-orbit" aria-hidden="true">✉️</div>
+        <h1>ارتباط با POST PRO</h1>
+        <p>صدای شما برای ما مهم است. سوال، پیشنهاد یا انتقاد خود را ارسال کنید تا در کنار شما باشیم.</p>
+        <div class="hero-chip"><span class="pulse-dot"></span> آماده پاسخگویی به شما هستیم</div>
+    </section>
+
+    <section class="contact-wrapper" aria-label="اطلاعات تماس و فرم پیام">
+        <aside class="contact-info reveal">
+            <h2>راه‌های ارتباطی</h2>
+            <p class="info-intro">برای پیگیری درخواست‌ها و دریافت راهنمایی، از راه‌های زیر با ما در ارتباط باشید.</p>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-text"><h3>آدرس دفتر مرکزی</h3><p>تهران، خیابان آزادی، پلاک ۱۲۳، ساختمان پست</p></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div class="info-text"><h3>شماره پشتیبانی</h3><p><a href="tel:+982112345678" dir="ltr">۰۲۱-۱۲۳۴۵۶۷۸</a></p></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div class="info-text"><h3>ایمیل رسمی</h3><p><a href="mailto:support@postpro.ir">support@postpro.ir</a></p></div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">⏰</div>
+                <div class="info-text"><h3>ساعات کاری</h3><p>شنبه تا چهارشنبه: ۸:۰۰ تا ۱۷:۰۰</p></div>
+            </div>
+            <div class="contact-social">
+                <a href="mailto:support@postpro.ir">ارسال ایمیل</a>
+                <a href="tel:+982112345678">تماس مستقیم</a>
+            </div>
+        </aside>
+
+        <section class="contact-form-container reveal">
+            <h2>ارسال پیام مستقیم</h2>
+            <p class="form-subtitle">فرم زیر را تکمیل کنید. فیلدهای ستاره‌دار الزامی هستند.</p>
+            <form id="contactForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">نام و نام خانوادگی *</label>
+                        <input id="fullName" name="fullName" type="text" placeholder="مثلاً: علی علوی" autocomplete="name" required minlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">آدرس ایمیل *</label>
+                        <input id="email" name="email" type="email" placeholder="example@mail.com" autocomplete="email" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="subject">موضوع پیام *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">موضوع پیام را انتخاب کنید</option>
+                            <option>پیگیری مرسوله</option>
+                            <option>شکایت از خدمات</option>
+                            <option>پیشنهاد و انتقاد</option>
+                            <option>همکاری با POST PRO</option>
+                            <option>سایر موارد</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label for="message">متن پیام *</label>
+                        <textarea id="message" name="message" maxlength="1000" minlength="10" required placeholder="پیام خود را با جزئیات بنویسید..."></textarea>
+                        <div class="field-hint"><span>حداقل ۱۰ نویسه</span><span id="charCount">۰ / ۱۰۰۰</span></div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn"><span>ارسال پیام</span><span aria-hidden="true">➤</span></button>
+                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </section>
+
+    <section class="contact-bottom">
+        <div class="mini-card reveal"><h3>پاسخگویی سریع</h3><p>برای موضوعات فوری می‌توانید در ساعات کاری با شماره پشتیبانی تماس بگیرید.</p></div>
+        <div class="mini-card reveal"><h3>پیام شما محفوظ است</h3><p>اطلاعات فرم فقط برای نمایش و پردازش درخواست در این نمونه رابط کاربری استفاده می‌شود.</p></div>
+    </section>
+</main>
+
+<footer class="contact-footer">
+    <p>تمامی حقوق برای اداره پست محفوظ است © ۲۰۲۶</p>
+</footer>
+
+<script>
+(() => {
+
+    // منوی واکنش‌گرای بالای صفحه
+    const menuToggle = document.getElementById('contactMenuToggle');
+    const navMenu = document.getElementById('contactNavLinks');
+
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!isOpen));
+            navMenu.classList.toggle('is-open', !isOpen);
+            menuToggle.setAttribute('aria-label', isOpen ? 'باز کردن منو' : 'بستن منو');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'باز کردن منو');
+            });
+        });
+
+        document.addEventListener('click', event => {
+            if (!menuToggle.contains(event.target) && !navMenu.contains(event.target)) {
+                navMenu.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'باز کردن منو');
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 760) {
+                navMenu.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    const form = document.getElementById('contactForm');
+    const message = document.getElementById('message');
+    const count = document.getElementById('charCount');
+    const status = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // شمارنده زنده متن پیام
+    const updateCount = () => {
+        const length = message.value.length;
+        count.textContent = `${length.toLocaleString('fa-IR')} / ۱۰۰۰`;
+    };
+    message.addEventListener('input', updateCount);
+    updateCount();
+
+    // نمایش تدریجی کارت‌ها هنگام اسکرول
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => observer.observe(item));
+    } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    // اعتبارسنجی و بازخورد فرم (بدون سرور)
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        status.className = 'form-status';
+        status.textContent = '';
+
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        const subject = document.getElementById('subject');
+
+        if (!fullName.value.trim() || fullName.value.trim().length < 3) {
+            showError('لطفاً نام و نام خانوادگی را کامل وارد کنید.');
+            fullName.focus();
+            return;
+        }
+        if (!email.validity.valid || !email.value.trim()) {
+            showError('لطفاً یک آدرس ایمیل معتبر وارد کنید.');
+            email.focus();
+            return;
+        }
+        if (!subject.value) {
+            showError('لطفاً موضوع پیام را انتخاب کنید.');
+            subject.focus();
+            return;
+        }
+        if (message.value.trim().length < 10) {
+            showError('متن پیام باید حداقل ۱۰ نویسه داشته باشد.');
+            message.focus();
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'در حال آماده‌سازی...';
+
+        // این نسخه نمایشی است؛ برای ارسال واقعی باید فرم به بک‌اند/API متصل شود.
+        window.setTimeout(() => {
+            status.className = 'form-status show success';
+            status.textContent = 'اطلاعات فرم با موفقیت بررسی شد. برای ارسال واقعی پیام، باید این فرم به سرور یا سرویس ایمیل متصل شود.';
+            form.reset();
+            updateCount();
+            submitBtn.disabled = false;
+            submitBtn.querySelector('span').textContent = 'ارسال پیام';
+        }, 650);
+    });
+
+    function showError(text) {
+        status.className = 'form-status show error';
+        status.textContent = text;
+    }
+})();
+</script>
+</body>
+</html>
